@@ -1,7 +1,7 @@
 protograf Changes
 =================
 
-2026-00-00 (0.6.3)
+2026-11-29 (0.6.3)
 ------------------
 - Updates to XX18Board features
 - Updates to XX18Board map example
