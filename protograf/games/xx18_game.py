@@ -7,7 +7,7 @@ Credits:
       and are licensed under CC BY 3.0; see resources/xx18/symbols/CREDITS.md
 
 Notes:
-    * all arrays, such the cells of a board, are (col,row) with 1-based values
+    * all arrays, such the hexagons of a board, are (col,row) with 1-based values
 
 Summary of functions:
 
@@ -144,10 +144,15 @@ DEFAULT_SETTINGS = {
     "XX18_REVENUE_DIAMETER": 0.8,  # cm
     "XX18_REVENUE_STROKE": "black",
     "XX18_REVENUE_FILL": "white",
+    "XX18_TRACK_DASHED_WIDTH": 0.3,  # cm
     "XX18_TRACK_INNER_WIDTH": 0.4,  # cm
     "XX18_TRACK_OUTER_WIDTH": 0.5,  # cm
+    "XX18_TRACK_INNER_THIN_WIDTH": 0.1,  # cm
+    "XX18_TRACK_OUTER_THIN_WIDTH": 0.15,  # cm
     "XX18_TRACK_INNER_FILL": "black",
     "XX18_TRACK_OUTER_FILL": "white",
+    "XX18_TRACK_DASHED_FILL": "white",
+    "XX18_TRACK_DASHED_RATIO": 2.0 / 3.0,  # ratio of width:height
     "XX18_MOUNTAIN_SIDE": 0.6,  # cm; side of triangle
     "XX18_MOUNTAIN_FILL": "black",  # inside triangle
     "XX18_SPIKE_FRACTION_SHORT": 0.1,  # fraction of hex
@@ -658,7 +663,7 @@ class XX18GameObject(CoreGameObject):
         )
         # print(f'&&& -XX18 BOARD {self.board_layout.cells.keys()=}')
 
-        # ---- * track non-blank cells
+        # ---- * track non-blank hexagons
         for row in range(1, self.rows + 1):
             non_blank = []
             for col in range(1, self.cols + 1):
@@ -714,7 +719,7 @@ class XX18GameObject(CoreGameObject):
                     self.cells[cell_id] = cell_geo
                 except Exception as err:
                     feedback(
-                        f"Unable to process hex cell: {col=} {row=} ({err})",
+                        f"Unable to process hexagon at: {col=} {row=} ({err})",
                         True,
                         True,
                     )
@@ -723,7 +728,8 @@ class XX18GameObject(CoreGameObject):
         """Extract one or more location(s) from a string.
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
+            name (str): the name of the feature at the location(s)
         """
         if not location:
             return []
@@ -785,11 +791,11 @@ class XX18GameObject(CoreGameObject):
         """Process a feature from its tuple
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
 
         Notes:
             * The feature (tuple) can contain in this order:
-                  * cellID (str): the alphanumeric grid coordinate of the hex
+                  * cellID (str): the alphanumeric grid coordinate of the hexagon
                   * position (tuple | str):
                       either a tuple of
                         direction (float): optional, degrees
@@ -852,7 +858,7 @@ class XX18GameObject(CoreGameObject):
                     feature[2], hexagon=fhexagon
                 )
             else:
-                fdirection = feature[2]  # mix of cells and edges
+                fdirection = feature[2]  # mix of hexagons and edges
         if len(feature) >= 4:
             flabel = str(feature[3])
         if len(feature) >= 5 and ftype in ["phase_revenue", "phase-revenue"]:
@@ -949,11 +955,10 @@ class XX18GameObject(CoreGameObject):
                     **kwargs,
                 )
             case "track_curve" | "track-curve":
+                height = None
                 if len(feature) >= 4:
                     if feature[3] is not None:
                         height = tools.as_float(feature[3], "height", default=0.0)
-                else:
-                    height = None
                 self.track_curve(
                     location=fhexagon,
                     direction=fdirection,
@@ -1111,13 +1116,13 @@ class XX18GameObject(CoreGameObject):
 
         Args:
             geo (ShapeGeometry):  hexagon geometry
-            edge (str): the compass direction of the egde
+            edge (str): the compass direction of the hexagon edge
             feature (str): the name of the feature requesting the geometries
 
         Returns:
-            tuple: start, end and mid-point of the edge line
+            tuple: start, end and middle points of the edge line
         """
-        start, end = None, None
+        start, end, mid = None, None, None
         if self.orientation == HexOrientationName.POINTY.value:
             match _lower(edge):
                 case "ne":
@@ -1260,6 +1265,37 @@ class XX18GameObject(CoreGameObject):
             return the_color
         return None
 
+    def process_text_size(self, text_size: float | str = None) -> float:
+        """Create a valid font size from a name or value.
+
+        Args:
+            size (float|str): the size name or value
+        """
+        if isinstance(text_size, (float, int)):
+            font_size = text_size
+        else:
+            match text_size:
+                case "tiny" | "i" | "xs" | "xsmall" | "extrasmall":
+                    font_size = self.xxs["XX18_TEXT_XS"]
+                case "small" | "s":
+                    font_size = self.xxs["XX18_TEXT_SMALL"]
+                case "medium" | "m" | "med" | None:
+                    font_size = self.xxs["XX18_TEXT_MEDIUM"]
+                case "large" | "l":
+                    font_size = self.xxs["XX18_TEXT_LARGE"]
+                case "extra" | "e" | "x" | "xl" | "xlarge" | "extralarge":
+                    font_size = self.xxs["XX18_TEXT_XL"]
+                case "tower" | "towering" | "o" | "xxl" | "xxlarge":
+                    font_size = self.xxs["XX18_TEXT_XXL"]
+                case _:
+                    font_size = 0.0
+                    feedback(
+                        f'The text, or label, size "{text_size}" is not available.',
+                        True,
+                        True,
+                    )
+        return font_size
+
     def process_label(
         self,
         label: str,
@@ -1272,25 +1308,10 @@ class XX18GameObject(CoreGameObject):
         label_mx = 0.0
         heading, title, _label = "", "", ""
         label_align = "centre"
-        match text_size:
-            case "tiny" | "i" | "xs":
-                font_size = self.xxs["XX18_TEXT_XS"]
-            case "small" | "s":
-                font_size = self.xxs["XX18_TEXT_SMALL"]
-            case "medium" | "m":
-                font_size = self.xxs["XX18_TEXT_MEDIUM"]
-            case "large" | "l":
-                font_size = self.xxs["XX18_TEXT_LARGE"]
-            case "extra" | "e" | "x" | "xl":
-                font_size = self.xxs["XX18_TEXT_XL"]
-            case "tower" | "towering" | "o" | "xxl":
-                font_size = self.xxs["XX18_TEXT_XXL"]
-            case _:
-                raise ValueError(
-                    f'Text size "{text_size}" is not available for label processing.',
-                )
+        font_size = self.process_text_size(text_size)
+
         if label:
-            shift = base_shift + self.label_size / self.units / 3.0
+            shift = base_shift + font_size / self.units / 3.0
             match location:
                 case RelativeLocation.ABOVE.value:
                     heading = label
@@ -1471,6 +1492,35 @@ class XX18GameObject(CoreGameObject):
                     rotation = 300
         return direction, distance, rotation
 
+    def process_track_style(self, style: str = None) -> tuple:
+        """Determine what size / width a track should be.
+
+        Args:
+            style (str): the name of the style to use for the track; thin or dashed
+
+        Returns:
+            tuple (float, float): inner and outer width of track
+        """
+        inner, outer, dashed = None, None, None
+        if style is None:
+            inner = self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units
+            outer = self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units
+        elif isinstance(style, str) and _lower(style) in ["t", "thin"]:
+            inner = self.xxs["XX18_TRACK_INNER_THIN_WIDTH"] * self.units
+            outer = self.xxs["XX18_TRACK_OUTER_THIN_WIDTH"] * self.units
+        elif isinstance(style, str) and _lower(style) in ["d", "dash", "dashed"]:
+            inner = self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units
+            outer = self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units
+            dashed = self.xxs["XX18_TRACK_DASHED_WIDTH"] * self.units
+        else:
+            feedback(
+                f'The track style "{style}" is not one that is available; use "dashed" or "thin".',
+                True,
+                True,
+            )
+
+        return inner, outer, dashed
+
     def track(
         self,
         location: str = None,
@@ -1478,16 +1528,18 @@ class XX18GameObject(CoreGameObject):
         position: str = None,
         town: str = None,
         color: str = None,
+        style: str = None,
         **kwargs,
     ):
         """Draw track between hexsides at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             position (str): hex edge compass reference or references
             label (str): the text to be drawn above/below the line
             town (str): position of a town "block" on the track; middle, start or end
             color (str): the name of color to use for the track
+            style (str): the name of the style to use for the track; thin or dashed
         """
         from protograf.protos import Hexagon, Rectangle
 
@@ -1497,6 +1549,7 @@ class XX18GameObject(CoreGameObject):
         _positions = tools.split(position, separator=" ", clean=True, no_blanks=True)
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
+        width_inner, width_outer, width_dashed = self.process_track_style(style)
         paths = []
         perbii = ""
 
@@ -1539,13 +1592,11 @@ class XX18GameObject(CoreGameObject):
                         stroke_transparency=100,
                         orientation=self.orientation,
                         paths_stroke=track_outer_fill,
-                        paths_stroke_width=self.xxs["XX18_TRACK_OUTER_WIDTH"]
-                        * self.units,
+                        paths_stroke_width=width_outer,
                         paths=paths,
                         perbii=perbii,
                         perbii_stroke=track_outer_fill,
-                        perbii_stroke_width=self.xxs["XX18_TRACK_OUTER_WIDTH"]
-                        * self.units,
+                        perbii_stroke_width=width_outer,
                         **kwargs,
                     )
                     # ---- town-on-track
@@ -1554,12 +1605,14 @@ class XX18GameObject(CoreGameObject):
                             self.process_track_town_position(hxw, [start, end])
                         )
                         ccentre = self.feature_location(geo, direction, distance)
+                        label_size = kwargs.get("label_size", "medium")
                         _label_loc = kwargs.get("label_location", "above")
                         relative_location = self.relative_location(_label_loc)
                         lwargs = self.process_label(
                             label,
                             relative_location,
                             self.xxs["XX18_TOWN_DIAMETER"] / 2.0,
+                            label_size,
                         )
                         Rectangle(
                             cxy=ccentre,
@@ -1579,15 +1632,36 @@ class XX18GameObject(CoreGameObject):
                         stroke_transparency=100,
                         orientation=self.orientation,
                         paths_stroke=track_inner_fill,
-                        paths_stroke_width=self.xxs["XX18_TRACK_INNER_WIDTH"]
-                        * self.units,
+                        paths_stroke_width=width_inner,
                         paths=paths,
                         perbii=perbii,
                         perbii_stroke=track_inner_fill,
-                        perbii_stroke_width=self.xxs["XX18_TRACK_INNER_WIDTH"]
-                        * self.units,
+                        perbii_stroke_width=width_inner,
                         **kwargs,
                     )
+                    if width_dashed is not None:
+                        a_dash = (
+                            self.xxs["XX18_TRACK_DASHED_RATIO"]
+                            * self.xxs["XX18_TRACK_DASHED_WIDTH"]
+                        )
+                        Hexagon(  # overlying dashed
+                            cxy=geo.centre,
+                            height=self.hex_height,
+                            fill=None,
+                            stroke="white",
+                            stroke_width=0.1,
+                            stroke_transparency=100,
+                            orientation=self.orientation,
+                            paths_stroke=self.xxs["XX18_TRACK_DASHED_FILL"],
+                            paths_stroke_width=width_dashed,
+                            paths_dashed=[a_dash, a_dash],
+                            paths=paths,
+                            perbii=perbii,
+                            perbii_stroke=self.xxs["XX18_TRACK_DASHED_FILL"],
+                            perbii_stroke_width=width_dashed,
+                            perbii_dashed=[a_dash, a_dash],
+                            **kwargs,
+                        )
                     if town:
                         Rectangle(
                             cxy=ccentre,  # as set for white above
@@ -1613,22 +1687,25 @@ class XX18GameObject(CoreGameObject):
         distance: float = None,
         height: float = None,
         color: str = None,
+        style: str = None,
         **kwargs,
     ):
         """Draw curve track between at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
             height (float): height of the curve above the baseline joining end points
             color (str): the name of color to use for the track
+            style (str): the name of the style to use for the track; thin or dashed
         """
         from protograf.protos import Line
 
         _locations = self.process_locations(location, "track_curve")
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
+        width_inner, width_outer, width_dashed = self.process_track_style(style)
         if height is None:
             height = 0.0
         if not isinstance(height, float):
@@ -1648,7 +1725,7 @@ class XX18GameObject(CoreGameObject):
                 xy=bcentre,
                 xy1=ccentre,
                 stroke=track_outer_fill,
-                stroke_width=self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units,
+                stroke_width=width_outer,
                 curve=height,
                 **kwargs,
             )
@@ -1656,10 +1733,24 @@ class XX18GameObject(CoreGameObject):
                 xy=bcentre,
                 xy1=ccentre,
                 stroke=track_inner_fill,
-                stroke_width=self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units,
+                stroke_width=width_inner,
                 curve=height,
                 **kwargs,
             )
+            if width_dashed is not None:
+                a_dash = (
+                    self.xxs["XX18_TRACK_DASHED_RATIO"]
+                    * self.xxs["XX18_TRACK_DASHED_WIDTH"]
+                )
+                Line(  # overlying dashed
+                    xy=bcentre,
+                    xy1=ccentre,
+                    stroke=self.xxs["XX18_TRACK_DASHED_FILL"],
+                    stroke_width=width_dashed,
+                    curve=height,
+                    dashed=[a_dash, a_dash],
+                    **kwargs,
+                )
 
     def track_edge(
         self,
@@ -1669,17 +1760,19 @@ class XX18GameObject(CoreGameObject):
         distance: float = None,
         height: float = None,
         color: str = None,
+        style: str = None,
         **kwargs,
     ):
         """Draw track between a hexside and a point at a hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             position (str): hex edge compass reference for start point
             direction (float): degrees clockwise from East to end point
             distance (float): distance from hex centre to end point
             height (float): height of the curve above the baseline joining its points
             color (str): the name of color to use for the track
+            style (str): the name of the style to use for the track; thin or dashed
         """
         from protograf.protos import Line
 
@@ -1689,6 +1782,8 @@ class XX18GameObject(CoreGameObject):
         _positions = tools.split(position, separator=" ", clean=True, no_blanks=True)
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
+        width_inner, width_outer, width_dashed = self.process_track_style(style)
+
         # ---- validate allowed track position
         for pos in _positions:
             self.validate_edge("track_edge", location, pos)
@@ -1709,12 +1804,15 @@ class XX18GameObject(CoreGameObject):
                         pos = "w" + pos
                 end = getattr(geo, pos, None)
                 # print(f"&&& track point {location=} {pos=} {end=}")
+                width_inner, width_outer, width_dashed = self.process_track_style(
+                    style=style
+                )
                 # ---- draw curve track
                 Line(  # underlying white
                     xy=start,
                     xy1=end,
                     stroke=track_outer_fill,
-                    stroke_width=self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units,
+                    stroke_width=width_outer,
                     curve=height,
                     **kwargs,
                 )
@@ -1722,10 +1820,24 @@ class XX18GameObject(CoreGameObject):
                     xy=start,
                     xy1=end,
                     stroke=track_inner_fill,
-                    stroke_width=self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units,
+                    stroke_width=width_inner,
                     curve=height,
                     **kwargs,
                 )
+                if width_dashed is not None:
+                    a_dash = (
+                        self.xxs["XX18_TRACK_DASHED_RATIO"]
+                        * self.xxs["XX18_TRACK_DASHED_WIDTH"]
+                    )
+                    Line(  # overlying dashed
+                        xy=start,
+                        xy1=end,
+                        stroke=self.xxs["XX18_TRACK_DASHED_FILL"],
+                        stroke_width=width_dashed,
+                        curve=height,
+                        dashed=[a_dash, a_dash],
+                        **kwargs,
+                    )
 
     def river_line(
         self,
@@ -1775,6 +1887,7 @@ class XX18GameObject(CoreGameObject):
 
         # loop-through-points
         for _pos in _positions[1:]:
+            hexagon, edge = None, None
             result = tools.split(_pos, separator=",", clean=True, no_blanks=True)
             if len(result) < 2:
                 feedback(
@@ -1832,7 +1945,7 @@ class XX18GameObject(CoreGameObject):
         """Draw Town shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the name of the town
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -1855,9 +1968,13 @@ class XX18GameObject(CoreGameObject):
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
             label_location = kwargs.get("label_location", "below")
+            label_size = kwargs.get("label_size", "medium")
             relative_location = self.relative_location(label_location)
             lwargs = self.process_label(
-                label, relative_location, self.xxs["XX18_TOWN_DIAMETER"] / 2.0
+                label,
+                relative_location,
+                self.xxs["XX18_TOWN_DIAMETER"] / 2.0,
+                label_size,
             )
             # ---- style
             if not isinstance(style, str):
@@ -1905,7 +2022,7 @@ class XX18GameObject(CoreGameObject):
         """Draw City shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the name of the city
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -1931,8 +2048,9 @@ class XX18GameObject(CoreGameObject):
                     label_location = "below"
             if city_count == 3:
                 label_location = "below"
+            label_size = kwargs.get("label_size", "medium")
             relative_location = self.relative_location(label_location)
-            lwargs = self.process_label(label, relative_location, _radius, "medium")
+            lwargs = self.process_label(label, relative_location, _radius, label_size)
             cwargs = {}
             cwargs["radius"] = _radius
             cwargs["fill"] = "white"
@@ -2137,7 +2255,7 @@ class XX18GameObject(CoreGameObject):
         """Draw Revenue shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the value of the revenue
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -2147,6 +2265,9 @@ class XX18GameObject(CoreGameObject):
 
         _locations = self.process_locations(location, "revenue")
         revenue_fill = self.process_color(color, self.xxs["XX18_REVENUE_FILL"])
+        text_size = kwargs.get("label_size", self.xxs["XX18_TEXT_MEDIUM"])
+        label_size = self.process_text_size(text_size)
+
         for _loc in _locations:
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
@@ -2157,27 +2278,24 @@ class XX18GameObject(CoreGameObject):
                 stroke=self.xxs["XX18_REVENUE_STROKE"],
                 stroke_width=self.stroke_width_xx,
                 label=label if label else "",
-                label_size=self.xxs["XX18_TEXT_MEDIUM"],
+                label_size=label_size,
             )
 
     def spike(
         self,
         location: str = None,
         position: str = None,
-        stroke: object = None,
         size: str = None,
-        breadth: float = None,  # TODO - set this
-        color: str = None,  # TODO - set this
+        color: str = None,
         **kwargs,
     ):
-        """Draw thin inset triangle(s) on hexside(s) at hex location(s).
+        """Draw inset triangle(s) on hexside(s) at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             position (str): hex edge compass reference or references
-            stroke (str): the name of a color (defaults to white)
             size (str): short, medium or long (defaults to medium)
-            breadth (float): the base width of the spike (in cm)
+            color (str): the inner color of the spike
         """
         from protograf.protos import Hexagon
 
@@ -2206,8 +2324,7 @@ class XX18GameObject(CoreGameObject):
             elif self.orientation == HexOrientationName.FLAT.value:
                 position = ["n", "ne", "se", "s", "sw", "nw"]
         _positions = tools.split(position, separator=" ", clean=True)
-        stroke = stroke if stroke else "white"
-        # stroke_color = colrs.get_color(stroke)
+        spike_fill = color or self.xxs["XX18_TRACK_INNER_FILL"]
         height_shrink = (
             self.xxs["XX18_TRACK_OUTER_WIDTH"] - self.xxs["XX18_TRACK_INNER_WIDTH"]
         )
@@ -2247,8 +2364,8 @@ class XX18GameObject(CoreGameObject):
                 stroke_transparency=100,
                 orientation=self.orientation,
                 spikes=_positions,
-                spikes_stroke="black",
-                spikes_fill="black",
+                spikes_stroke=spike_fill,
+                spikes_fill=spike_fill,
                 spikes_width=self.xxs["XX18_SPIKE_BASE_INNER"],
                 spikes_height=-(height - height_shrink),
             )
@@ -2263,7 +2380,7 @@ class XX18GameObject(CoreGameObject):
         """Draw thick line on hexside(s) at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             position (str): hex edge compass reference or references
             stroke: the name of a color (defaults to self.barrier)
         """
@@ -2284,11 +2401,14 @@ class XX18GameObject(CoreGameObject):
                 start, end, _ = self.geo_from_location(geo, edge, "block line")
                 if start and end:
                     kwargs["stroke_ends"] = "rounded"
+                    if kwargs.get("stroke_width"):
+                        kwargs["stroke_width"] = kwargs.get("stroke_width")
+                    else:
+                        kwargs["stroke_width"] = self.xxs["XX18_STROKE_WIDTH_BLOCK"]
                     Line(
                         xy=start,
                         xy1=end,
                         stroke=block_stroke,
-                        stroke_width=self.xxs["XX18_STROKE_WIDTH_BLOCK"],
                         **kwargs,
                     )
 
@@ -2304,7 +2424,7 @@ class XX18GameObject(CoreGameObject):
         """Draw Tile Letter at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the character for the tile letter
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -2314,6 +2434,8 @@ class XX18GameObject(CoreGameObject):
 
         _locations = self.process_locations(location, "tile_letter")
         letter_stroke = self.process_color(stroke, self.xxs["XX18_TEXT_STROKE"])
+        text_size = kwargs.get("label_size", self.xxs["XX18_TEXT_XXL"])
+        label_size = self.process_text_size(text_size)
 
         for _loc in _locations:
             geo = self.cells.get(_loc)
@@ -2324,7 +2446,7 @@ class XX18GameObject(CoreGameObject):
                 xy=ccentre,
                 stroke=letter_stroke,
                 stroke_width=self.stroke_width_xx,
-                font_size=self.xxs["XX18_TEXT_XXL"],
+                font_size=label_size,
                 font_name=self.xxs["XX18_TEXT_FONT_BOLD"],
             )
 
@@ -2337,7 +2459,7 @@ class XX18GameObject(CoreGameObject):
         """Fill in a hexagon with a single color at grid location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             color (color): a color reference
         """
         from protograf.protos import Hexagon
@@ -2378,7 +2500,7 @@ class XX18GameObject(CoreGameObject):
         """Draw an inner outline hexagon in color at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             color (color): a color reference (default to 18XX yellow)
             width (float): stroke width in points
         """
@@ -2416,7 +2538,7 @@ class XX18GameObject(CoreGameObject):
         """Draw Mountain shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the cost of the mountain
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -2424,13 +2546,18 @@ class XX18GameObject(CoreGameObject):
         from protograf.protos import Triangle
 
         _locations = self.process_locations(location, "mountain")
+        label_size = kwargs.get("label_size", "small")
+
         for _loc in _locations:
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
             label_location = kwargs.get("label_location", "below")
             relative_location = self.relative_location(label_location)
             lwargs = self.process_label(
-                label, relative_location, self.xxs["XX18_MOUNTAIN_SIDE"] / 2.0, "small"
+                label,
+                relative_location,
+                self.xxs["XX18_MOUNTAIN_SIDE"] / 2.0,
+                label_size,
             )
             Triangle(
                 cx=ccentre.x,
@@ -2454,7 +2581,7 @@ class XX18GameObject(CoreGameObject):
         """Draw a Phase Revenue table at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             income (str): the phase revenue incomes (two to four values)
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -2589,6 +2716,7 @@ class XX18GameObject(CoreGameObject):
         label: str = None,
         label_location: str = None,
         color: str = None,
+        curve: float = None,
         **kwargs,
     ):
         """Draw a Private Railroad at hex location(s).
@@ -2603,6 +2731,7 @@ class XX18GameObject(CoreGameObject):
             label (str): the name of the Private Railroad
             label_location (str): the relative location of the label
             color (str): fill color name for the Private Railroad circles
+            curve (float): height of the Private Railroad above the horizontal
         """
         from protograf.protos import Circle, Line, text
 
@@ -2622,17 +2751,19 @@ class XX18GameObject(CoreGameObject):
             # left: above line; right: below line;
             pce_heading, pce_title, pcs_heading, pcs_title = "", "", "", ""
             relative_label_location = None
+            text_size = kwargs.get("label_size", self.xxs["XX18_TEXT_SMALL"])
+            label_size = self.process_text_size(text_size)
             text_offset = self.xxs["XX18_TEXT_SMALL"] / self.units * 0.75
             lwargs = {}
             if label:
                 lwargs["font_name"] = self.xxs["XX18_TEXT_FONT"]
-                lwargs["font_size"] = self.xxs["XX18_TEXT_SMALL"]
+                lwargs["font_size"] = label_size
                 kwargs["stroke"] = self.xxs["XX18_TEXT_STROKE"]
                 lwargs["heading_font"] = self.xxs["XX18_TEXT_FONT"]
-                lwargs["heading_size"] = self.xxs["XX18_TEXT_SMALL"]
+                lwargs["heading_size"] = label_size
                 kwargs["heading_stroke"] = self.xxs["XX18_TEXT_STROKE"]
                 lwargs["title_font"] = self.xxs["XX18_TEXT_FONT"]
-                lwargs["title_size"] = self.xxs["XX18_TEXT_SMALL"]
+                lwargs["title_size"] = label_size
                 kwargs["title_stroke"] = self.xxs["XX18_TEXT_STROKE"]
 
                 relative_label_location = self.relative_location(label_location)
@@ -2696,12 +2827,14 @@ class XX18GameObject(CoreGameObject):
                         centre_shapes=[text(label, **lwargs)],
                         centre_shapes_offset=text_offset,
                         centre_shapes_rotated=True,
+                        curve=curve or 0.0,
                         **lwargs,
                     )
                 case RelativeLocation.RIGHT.value | RelativeLocation.LEFT.value | None:
                     Line(
                         links=[pcs, pce],
                         stroke_width=self.stroke_width_xx,
+                        curve=curve or 0.0,
                         **lwargs,
                     )
 
@@ -2717,11 +2850,12 @@ class XX18GameObject(CoreGameObject):
         """Draw a symbol/shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the label for the symbol
             direction (float): degrees clockwise from East
-            distance (float): distance from hex centre
-            name (str): the name the symbol
+            distance (float): distance from hexagon centre
+            name (str): the name of the symbol
+            label_size
         """
         from protograf.protos import Image
 
@@ -2778,10 +2912,13 @@ class XX18GameObject(CoreGameObject):
         for _loc in _locations:
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
+            label_size = kwargs.get("label_size", "small")
             label_location = kwargs.get("label_location", "below")
-            offset = 0.5
             relative_label_location = self.relative_location(label_location)
-            lwargs = self.process_label(label, relative_label_location, offset, "small")
+            offset = 0.5
+            lwargs = self.process_label(
+                label, relative_label_location, offset, label_size
+            )
             Image(_file, cxy=ccentre, **{**kwargs, **lwargs})
 
     def figure(
@@ -2796,7 +2933,7 @@ class XX18GameObject(CoreGameObject):
         """Draw a protograf shape at hex location(s).
 
         Args:
-            location (str): grid reference or references for one or more cells
+            location (str): grid reference or references for one or more hexagons
             label (str): the label for the symbol
             direction (float): degrees clockwise from East
             distance (float): distance from hex centre
@@ -2816,13 +2953,12 @@ class XX18GameObject(CoreGameObject):
             if position is not None:
                 _positions = tools.split(position, separator=" ", clean=True)
                 for edge in _positions:
-                    # breakpoint()
                     _, _, mid = self.geo_from_location(geo, edge, "figure")
                     cx = (mid.x + self.margin_left) * globals.units
                     cy = (mid.y + self.margin_top) * globals.units
-                    thing.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True, **kwargs)
+                    thing.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
             else:
                 ccentre = self.feature_location(geo, direction, distance)
                 cx = (ccentre.x + self.margin_left) * globals.units
                 cy = (ccentre.y + self.margin_top) * globals.units
-                thing.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True, **kwargs)
+                thing.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)

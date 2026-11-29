@@ -1,11 +1,12 @@
-======================
-XX18Game and XX18State
-======================
+============================
+XX18 Commands for 18xx-games
+============================
 
 .. |dash| unicode:: U+2014 .. EM DASH SIGN
 
-The ``XX18Game`` and ``XX18State`` are two of a number of commands
-used to create what are termed :doc:`Compound Objects <index>`.
+The *XX18* commands |dash| ``XX18Game``, ``XX18Market`` and ``XX18State``
+|dash| are some of a number of commands used to create what are termed
+:doc:`Compound Objects <index>`.
 
 This section assumes you are very familiar with the concepts, terms and ideas
 for :doc:`protograf <../index>`  as presented in the
@@ -19,19 +20,30 @@ will also help with understanding how an 18xx game board is created and used.
 
 - `Background`_
 - `Overview`_
-- `Features`_
 - `XX18Game Command`_
 
+    - `XX18Game Summary`_
     - `XX18Game Properties`_
     - `XX18Game Board Grid`_
     - `XX18Game Features`_
     - `XX18Game JSON Styles`_
     - `XX18Game Functions`_
     - `XX18Game AdHoc Drawing with a Map`_
+    - `XX18Game Style Settings`_
+    - `XX18Game Function Options`_
+
+- `XX18Market Command`_
+
+    -  `18xx Stock Markets`_
+    - `XX18Market Summary`_
+    - `XX18Market Properties`_
+    - `XX18Market Values`_
+    - `XX18Market Value Attributes`_
+    - `XX18Market Value Color`_
+    - `XX18Market Examples`_
 
 - `XX18State Command`_
-- `XX18Game Style Settings`_
-- `XX18Game Function Options`_
+
 - `18xx Resources`_
 
 
@@ -41,46 +53,89 @@ Background
 ==========
 `↑ <xx18Index_>`_
 
-**protograf** is a general purpose tool and is not designed to produce prototypes
-for specific games.  However, there are hundreds of games in the 18xx series of
-railroad board games, and so it seemed worthwhile developing custom functionality
-to allow this type of game to be more easily prototyped.
+**protograf** is a general purpose tool and is not designed to specifically
+support the production of prototypes for particular games.  However, there are
+hundreds of games in the 18xx series of railroad board games, and so it seemed
+worthwhile developing custom functionality to allow this type of game to be
+more easily prototyped.
 
 The very first game in the series was *1829*, designed by Francis Tresham, and
 published in 1974.  It was the forerunner to the series, but the game that has
-really provided the foundation for all the ones that came after was *1830*,
+really provided the foundation for most of the ones that came after was *1830*,
 developed by The Avalon Hill Game Company in collaboration with Francis Tresham.
 
 *1830* also set the style for the graphic design that has been used in many of
 the games in the series and the prototyping capability provided here is modeled
-after that design.
+after that.
 
-.. _xx18Over:
+
+.. _xx18Overview:
 
 Overview
 ========
 `↑ <xx18Index_>`_
 
-The aim of the ``XX18Game`` and ``XX18State`` commands is to allow
-diagrams for many of the 18Xx series of games to be easily created.
+The aim of the ``XX18Game``, ``XX18Market`` and ``XX18State`` commands
+is to allow some of the components for typical games in the 18Xx series
+to be easily created.
 
 The ``XX18Game`` command allows for the details of the board and features
-for such a game to be specified.  However, an ``XX18Game`` is **not**
+for an 18xx-type game to be specified.  However, an ``XX18Game`` is **not**
 designed to be drawn |dash| it can be thought of as the game being
 "still in the box".
 
 The ``XX18State`` command will, when supplied with a previously defined
 ``XX18Game``, draw the board, along with all its features.
 
-.. _xx18game-features:
+The ``XX18Market`` command allows for the details of the Stock Market
+for an 18xx-type game to be specified.  However, an ``XX18Market`` is
+**not** designed to be drawn |dash| it can be thought of as the game
+being "still in the box".
 
-Features
-========
+The ``XX18State`` command will, when supplied with a previously defined
+``XX18Game``, draw the board, along with all its features. Similarly,
+when supplied with a previously defined ``XX18Market``, it will draw the
+Stock Market grid.
+
+.. IMPORTANT::
+
+    Unlike almost all other elements in **protograf**, the ones in the
+    XX18 set are all designed to be drawn using ``cm``.  If you switch
+    to another type of unit, there is no guarantee that they will be drawn
+    correctly.
+
+
+.. _xx18game-command:
+
+XX18Game Command
+================
 `↑ <xx18Index_>`_
 
-Below is a short summary of the features available.
+The ``XX18Game()`` command defines the parts of an 18xx game; primarily
+the construction and styling, of the board and features, as well the use
+of its functions for more extensive control of features.
 
-The ``XX18Game()`` command can depict:
+Topics covered are:
+
+- `XX18Game Summary`_
+- `XX18Game Properties`_
+- `XX18Game Board Grid`_
+- `XX18Game Features`_
+- `XX18Game JSON Styles`_
+- `XX18Game Functions`_
+- `XX18Game AdHoc Drawing with a Map`_
+- `XX18Game Style Settings`_
+- `XX18Game Function Options`_
+
+
+.. _xx18game-summary:
+
+XX18Game Summary
+----------------
+`^ <xx18game-command_>`_
+
+Below is a short summary of the map features the ``XX18Game()`` command
+can depict:
 
 * towns as filled-in, black circles, or rectangles
 * cities (different sizes) as white circles; may include
@@ -131,25 +186,6 @@ not handled directly by the ``XX18Game()`` command.  There is simply too much
 variation in how such areas are drawn to use a common formula.  What **is**
 possible is to use the grid references and hexagon geometry to set the
 vertices of such shapes relative to the board.
-
-
-.. _xx18game-command:
-
-XX18Game Command
-================
-`↑ <xx18Index_>`_
-
-The ``XX18Game()`` command defines the parts of an 18xx game; primarily
-the construction and styling, of the board and features.
-
-Topics covered are:
-
-- `XX18Game Properties`_
-- `XX18Game Board Grid`_
-- `XX18Game Features`_
-- `XX18Game JSON Styles`_
-- `XX18Game Functions`_
-- `XX18Game AdHoc Drawing with a Map`_
 
 
 .. _xx18GameProperties:
@@ -408,16 +444,16 @@ Example 6. Styled Board
 
 In this case, the 18xx board is further styled by setting:
 
-- *rows* - the number of rows in the grid
-- *cols* - the number of columns in the grid
-- *x* and *y* - set the offset of the grid's top-left from the page margins
-- *label* - if ``True``, the labels will be drawn
-- *label_locations* - where the labels are drawn at the grid edges;
+* *rows* - the number of rows in the grid
+* *cols* - the number of columns in the grid
+* *x* and *y* - set the offset of the grid's top-left from the page margins
+* *label* - if ``True``, the labels will be drawn
+* *label_locations* - where the labels are drawn at the grid edges;
   in this case below (``B``) and to the left (``L``)
-- *label_size* - the point height of the labels
-- *fill* - the default color of the hexagons
-- *stroke* - the default color for lines and labels
-- *stroke_width* - the default width of lines
+* *label_size* - the point height of the labels
+* *fill* - the default color of the hexagons
+* *stroke* - the default color for lines and labels
+* *stroke_width* - the default width of lines
 
 
 Example 7. Pattern Grid
@@ -526,15 +562,15 @@ General Feature Specification
 `^ <xx18GameFeatures_>`_
 
 Each feature contains two or more pieces of information as a *set* of values
-enclosed in round brackets ``( ... )``. The **order of these items is vital**
-and must follow the sequence below.
+enclosed in round brackets ``( ... )``. The **order** of these items is vital
+and **must** follow the sequence below.
 
 1. Feature **location**: this is a grid reference of one or more hexagons,
-   with each reference separated by a space; for example ``A1 B4```.  In a
+   with each reference separated by a space; for example ``A1 B4``.  In a
    pointy hexagons grid, the letter is the row identifier, and in a grid
    with flat hexagons, the letter is the column identifier.
-2. Feature **name**: the lowercase name of the feature, such as town, city,
-   track etc.
+2. Feature **name**: the lowercase name of the feature, such as ``town``,
+   ``city``, ``track``, ``symbol``, ``private``, etc.
 3. Feature **offset**: by default, a feature is drawn in the centre of the
    hexagon.  By specifying an offset, the feature can be drawn elsewhere in
    the hexagon. The offset is defined by a pair of comma-separated numbers
@@ -550,13 +586,13 @@ and must follow the sequence below.
    the name of a city, or the cost associated with a mountain.
 5. Feature **label location**: the place where the label is drawn relative
    to the feature, by default it is drawn below it.  Possible label locations
-   are: above, below, left, or right.
+   are: ``above``, ``below``, ``left``, or ``right``.
 
 
 This general pattern of feature specification is changed somewhat for the
-following features: *hex_fill*, *highlight*, *private railroads*, and
+following features: *hex_fill*, *highlight*, *private* railroads, and
 *track_edge*.  See the specific feature examples and description below for
-details of these changes.
+details of the differences.
 
 
 Construction of Examples
@@ -638,7 +674,7 @@ A city is depicted by large circle, usually white, with a black border.
 
 A city is by default drawn at the centre of the hexagon, or hexagons,
 in which it is located (``A1`` in this example).  To shift the position,
-set values for ``(direction, distance)`` offset; for example, in ``A5``.
+set values for the ``(direction, distance)`` offset; for example, see ``A5``.
 
 The city label and the relative label position can also be set, as shown
 for ``A3`` and ``A5``.
@@ -742,14 +778,18 @@ This example shows how to add railroad track to the board.
 Railroad track is depicted as a thick line, straight or curved, usually
 with a white border, that typically connects two edges of a hexagon.
 
-The name of this feature is ``track``, and it should be followed by
-the track settings.  These are the compass location of one or more
-pairs of edges, separated by a comma.  Each pair should be separated
-by a space.
+.. HINT::
+
+   The track's appearance can be changed by setting it's *style*;
+   see `Example 2: Track Styling Functions`_ for details.
+
+The feature name ``track`` should be followed by the track settings.
+These are the compass location of one or more pairs of edges, separated
+by a comma.  Each pair should be separated by a space.
 
 Note that for a board comprised of ``pointy`` hexagons, the available
 compass location of edges are: ``ne``, ``nw``, ``se``, ``sw``, ``e``,
-and ``w``; while for one comprised of ``dlat`` hexagons, the available
+and ``w``; while for one comprised of ``flat`` hexagons, the available
 compass location of edges are: ``ne``, ``se``, ``nw``, ``sw``, ``n``,
 and ``s``.  Using other values will trigger an error such as:
 
@@ -893,7 +933,13 @@ As with towns and cities, the symbols are drawn by default in the
 centre of the hexagon, but can be offset from the centre by setting
 the values for ``(direction, distance)``.
 
-The feature label and the relative label position can also be set.
+The feature label and the relative label position can also be set;
+this is shown in various other examples.
+
+.. HINT::
+
+    The *size* of a symbol can be changed; see
+    `Example 1: Assorted Functions`_.
 
 
 Feature #7. Colored Hexagons
@@ -1041,8 +1087,8 @@ The colors for the table cells are from a "yellow, green, brown, grey"
 sequence or, for the case of two income values, a "yellow, brown"
 sequence. This can be seen for hexagons ``C1`` and ``D4`` respectively.
 
-A fifth item in the specifications can be added to define a custom set
-of different colors to be used, as can be seen for hexagon ``A5``. Note
+A fifth item in the specifications can optionally be added to define a custom
+set of different colors to be used, as can be seen for hexagon ``A5``. Note
 that there must be a matching color for each value in the income "label".
 
 For a board grid with "pointy" orientation of the hexagons, the income
@@ -1262,6 +1308,37 @@ The ``XX18Game()`` command comes with functions that allow creation of
 features without using the ``features`` property itself.  These functions,
 in some cases, allow further customisation than is otherwise possible.
 
+The full list of functions, and their allowed properties, are supplied in
+`XX18Game Function Options`_.
+
+Functions should be accessed **after** the ``XX18State()`` in the script.
+
+Functions are the sections of code that ``XX18Game()`` uses internally to
+draw the various features; essentially, the *features* property just passes
+in the correct values to those functions.
+
+The way to reference these functions is by appending their name to the name
+assigned to the ``XX18Game()`` command; so, for example,
+``xgffn.hex_fill()``.  The properties for that function are then supplied
+between the ``()`` brackets; these values should look similar to the ones
+already described earlier for that feature.
+
+Functions can also support additional properties that would normally
+be assigned to their "underlying" shape.  For example:
+
+* The size of a ``symbol`` can be changed by altering its *height* and/or
+  *width* properties.
+* The size of feature labels can be changed by setting their *label_size*
+  property; either a descriptive name |dash| ``xsmall``, ``small``,
+  ``medium``, ``large``,  ``xlarge``, ``xxlarge`` |dash| or an actual
+  point size value.
+
+Below are two examples showing how functions can be used.
+
+
+Example 1: Assorted Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 .. |xgn| image:: ../images/objects/xx18_functions.png
    :width: 330
 
@@ -1280,12 +1357,11 @@ in some cases, allow further customisation than is otherwise possible.
         XX18State(board=xgffn)
 
         xgffn.hex_fill('C5', 'xoffboard')
+        xgffn.spike('C5', 'nw sw', "medium", color='green')
         xgffn.phase_revenue(
             'C5', '30 40 50', 0, 0.3, 'vertical',
             colors=['xbrown','xgrey','pink'])
-        xgffn.block(
-            'B4', 'ne n nw',
-            dotted=True)
+
         xgffn.track(
             'A5 B6',
             position='ne,sw',
@@ -1293,39 +1369,123 @@ in some cases, allow further customisation than is otherwise possible.
         xgffn.track_edge(
             'A3', 'nw', 30, .3, 0,
             color='purple'),
+
+        xgffn.block(
+            'B4', 'ne n nw',
+            dotted=True)
+        xgffn.block(
+            'C7', 'sw nw n',
+            stroke="sienna",
+            stroke_width=15,
+            stroke_transparency="50")
+
         xgffn.private(
-            'B2', 15, 0.7,  'B2', 140, 0.4, 'R&R', 'left',
-            color='orange')
+            'A1', 15, 0.7, 'A1', 160, 0.5, 'A&B', 'below', curve=0.2)
+        xgffn.private(
+            'B2', 15, 0.7,  'B2', 140, 0.4, 'C&C', 'left',
+            color="orange",
+            label_size="xlarge")
         xgffn.private(
             'B2', 15, 0.7, 'C3', 280, 0.6,
-            color='orange')
+            color="orange")
+
+        xgffn.symbol(
+            location='A7', name='desert',
+            height=2.5, width=2.5,
+            label="$20", label_size="large")
+        xgffn.symbol(
+            location='B8', name='tunnel',
+            height=2.5, width=2.5,
+            label="$40", label_size=20)
 
 ===== ======
 
-Functions should be accessed **after** the ``XX18State()`` in the script.
-
-Functions are the sections of code that ``XX18Game()`` uses internally to
-draw the various features; essentially, the *features* property just feeds
-in the correct values to those functions.
-
-The way to reference these functions is by appending their name to the name
-assigned to the ``XX18Game()`` command; so, for example,
-``xgffn.hex_fill()``.  The properties for that function are then supplied
-between the ``()`` brackets; these values should look similar to the ones
-already described earlier for that feature.
-
-Functions can also support additional properties that would normally
-be assigned to their "underlying" shape. For example, the *block* in
-``B4`` is a just a :ref:`line <line-command>` and so its style can be
-changed |dash| in this case to ``dotted``.
+The ``spike`` color can be changed as shown in ``C5``.
 
 For the ``track`` and ``track_edge`` functions, use of the color property
 allows the track's default color |dash| usually ``black`` |dash| to be
-overridden. This is also possible to color the ``private`` railroads
-circles, as is shown in ``B2`` and ``C3``.
+overridden.
 
-The full list of functions, and their allowed properties, are supplied in
-`XX18Game Function Options`_
+The ``block`` function used for ``B4`` actually just references a
+:ref:`line <line-command>`, and so its style can be changed |dash|
+in this case to ``dotted``.  In addition, other line properties can
+be set, as can be seen in ``C7``; here the *stroke*, *stroke_width*,
+and *stroke_transparency* are all used to create a different looking
+``block`` along the hexagon edge.
+
+The ``private`` functions shows how the *label_size* for that feature
+can made larger, and how the fill colors for the railroads circles can
+be set by the *color* property, as is shown in ``B2`` and ``C3``.
+
+The ``private`` function for ``A1`` shows how the line can be made to
+"bend" by setting the ``curve`` value to indicate the height of the
+bend.  A negative value will invert the direction of the bend; but be
+aware that this property setting may clash with the label placement.
+
+The ``symbol`` function allows the image size to be changed by altering the
+*height* and/or *width* properties.  Similarly, the *label_size* can be set.
+
+
+.. _xx18GameTrackStylingFunctions:
+
+Example 2: Track Styling Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. |xgs| image:: ../images/objects/xx18_functions_track_style.png
+   :width: 330
+
+===== ======
+|xgs| This example shows using feature functions for an ``XX18Game``:
+
+      .. code:: python
+
+        xgtsf = XX18Game(
+            rows=4, cols=3,
+            fill='berylgreen',
+            label=True,
+            label_size=18,
+            orientation='flat',
+        )
+        XX18State(board=xgtsf)
+
+        xgtsf.track(
+            'A1 B2', position='nw,se', style="dashed")
+        xgtsf.track(
+            'C3', position='ne,n', color="blue", style="dashed")
+        xgtsf.track_edge(
+            'A3', 'nw', 30, .3, 0, style="dashed")
+        xgtsf.track(
+            'B4', position='sw,ne', town="middle", color=None, style="dashed")
+
+        xgtsf.track(
+            'A5 B6', position='nw,se', style="thin")
+        xgtsf.track(
+            'C7', position='ne,n', style="thin")
+        xgtsf.track_edge(
+            'A7', 'nw', 30, .3, 0, color="red", style="thin")
+        xgtsf.track(
+            'B8', position='sw,ne', town="middle", color=None, style="thin")
+
+===== ======
+
+For the ``track`` and ``track_edge`` functions, in addition to the use of the
+*color* property to override the track's default color, the *style* can also
+be set.
+
+The top half of the examples here show when "normal" track is set to be
+``dashed`` by setting ``style="dashed"``. This effectively adds a series of
+equally spaced blocks which, by default, are ``white``. The example in ``C3``
+shows how setting the *color* to override the track's default demonstrates
+that it is the color of the "gap" between the blocks that is visible.
+
+The lower half of the examples here show when "normal" track is set to be
+``thin`` by setting ``style="thin"``.  This simply changes the width of
+the outer |dash| usually ``white`` |dash| and the inner |dash| usually
+``black`` |dash| lines used to draw the track. The example in ``A7``
+shows how setting the *color* will also override a thin track's default.
+
+It can be seen that size of the town rectangle drawn on the track does not
+change when its *style* is set to ``thin``.
 
 
 .. _xx18GameAdHocDrawing:
@@ -1343,7 +1503,9 @@ exceptions.  For these cases, you need to fall back to using
 
    This example assumes you already understand all of the
    :doc:`Additional Concepts <../additional_concepts>` and that you are
-   comfortable working with  :doc:`Shapes <../core_shapes>`.
+   comfortable working with  :doc:`Shapes <../core_shapes>`., including
+   :ref:`Images <image-command>`, :ref:`Polyshapes <polyshape-command>`,
+   :ref:`Tables <table-command>`, and :ref:`Text <text-command>`.
 
 
 .. |xgm| image:: ../images/objects/xx18_map.png
@@ -1423,6 +1585,7 @@ exceptions.  For these cases, you need to fall back to using
             rows=7,
             cols=4,
             label=True,
+            label_size=21,
             fill=None,
             pattern=map_pattern,
             features=[
@@ -1431,10 +1594,42 @@ exceptions.  For these cases, you need to fall back to using
                 ('C3 D4', plot),
             ]
         )
+
+        # "on map"
+        Text("Togo", xy=xgf.B8.c, stroke="white", font_size=18)
+
+        # "off map"
         Text(
-          'Togo',
-          xy=xgf.B8.c,
-          stroke='white', font_size=18)
+          "Map: https://simplemaps.com/svg/country/gh#all",
+          x=xgf.F8.s.x, y=24.75, font_size=8)
+        Text(
+           wrap=True,
+           x=xgf.G5.se.x + 1,
+           y=xgf.G5.se.y,
+           width=6, height=3,
+           box_stroke="black",
+           box_stroke_width=4,
+           box_fill="white",
+           valign="middle",
+           align="centre",
+           font_name="Georgia",
+           font_size=36,
+           text='18Ghana'
+        )
+
+        tt = Table(
+          y=xgf.G1.s.y + 0.4,
+          x=xgf.G1.w.x,
+          cols=[3, 1.5, 1.5, 1.5, 1.5],
+          rows=[0.5, 0.5, 0.5],
+          fill="pearl",
+          stroke_width=1,
+        )
+        start = [
+          ["No. of Players", "2", "3", "4", "5"],
+          ["Starting Capital", "$600", "$400", "$300", "$250"],
+          ["Certificate Limit", "30", "20", "15", "12"]]
+        Text(data=start, grid=tt, align="centre", valign="centre")
 
         XX18State(board=xgf)
 
@@ -1447,8 +1642,8 @@ supplement the ``XX18Game()`` command for the creation of a map-enhanced board.
 .. HINT::
 
     The SVG for the map of Ghana shown here is sourced from
-    https://simplemaps.com/svg/country/gh#all - a very useful resource
-    for simple, scalable country outlines.
+    https://simplemaps.com/svg/country/gh#all |dash| the website is a
+    very useful resource for simple, scalable country outlines.
 
 There are effectively six main layers in this board creation process, with
 each layer being drawn over the one before:
@@ -1482,9 +1677,14 @@ the ``x`` or ``y`` value of that vertex.  So, for example, the position
 vertex of the hexagon at grid location ``D8`` of the XX18 grid named ``xgh``.
 
 The :ref:`Text <text-command>` that is displayed at grid location ``D8`` also
-makes uses of the geometry available for that hexagon; in this case it is using
-the ``.c`` (short for ``centre``) property to locate where the text is
-displayed.
+makes uses of the geometry available for that hexagon; in this case it is
+using the ``c`` (short for ``centre``) property of the hexagon to locate where
+the text is displayed.
+
+The other ``Text`` and :ref:`Table <table-command>` commands are added to
+illustrate how the additional elements of a more complete map can be
+created with **protograf**.
+
 
 Python Functions
 ~~~~~~~~~~~~~~~~
@@ -1509,33 +1709,11 @@ define these properties in its own definition.
 
 
 
-.. _xx18state-command:
-
-XX18State Command
-==================
-`↑ <xx18Index_>`_
-
-The ``XX18State()`` command will create a display of a board and its pieces
-that have been defined in an :ref:`XX18Game <xx18game-command>`. This
-display represents a given point during the play of an abstract game |dash| a
-situation commonly referred to as "the game state".
-
-In the current version of the software, there are no other specific settings
-for the ``XX18State()`` command other than the *board* property, which refers
-to the name assigned to the ``XX18Game()``.
-
-.. code:: python
-
-    xx_game = XX18Game()
-    XX18State(board=xx_game)
-
-
-
-.. _xx18StyleSettings:
+.. _xx18GameStyleSettings:
 
 XX18Game Style Settings
-=======================
-`↑ <xx18Index_>`_
+-----------------------
+`^ <xx18game-command_>`_
 
 The following are the "internal" settings for styles and sizes used by
 the ``XX18Game()`` command, that be changed in a JSON file; see
@@ -1559,18 +1737,23 @@ the ``XX18Game()`` command, that be changed in a JSON file; see
 * ``"XX18_REVENUE_STROKE"`` - default is ``black"``; in-hex revenue circle stroke color
 * ``"XX18_REVENUE_FILL"`` - default is ``None``; in-hex revenue circle fill color
 * ``"XX18_TRACK_INNER_WIDTH"`` - default is ``0.4`` cm; width of outer, white track
-* ``"XX18_TRACK_OUTER_WIDTH"`` - default is ``0.5`` cm; width of black track
-* ``"XX18_TRACK_OUTER_FILL"`` - default is ```white``; edge color
+* ``"XX18_TRACK_OUTER_WIDTH"`` - default is ``0.5`` cm; width of inner, black track
+* ``"XX18_TRACK_DASHED_WIDTH"`` - default is ``0.3`` cm; width of dashed track
+* ``"XX18_TRACK_INNER_THIN_WIDTH"`` - default is ``0.1`` cm; width of outer, white, thin track
+* ``"XX18_TRACK_OUTER_THIN_WIDTH"`` - default is ``0.15`` cm; width of inner, black thin track
+* ``"XX18_TRACK_INNER_FILL"`` - default is ``black``; track inner color
+* ``"XX18_TRACK_OUTER_FILL"`` - default is ``white``; track outer color
+* ``"XX18_TRACK_DASHED_FILL"`` - default is ``white``; track dashes color
 * ``"XX18_MOUNTAIN_SIDE"`` - default is ``0.6`` cm; side of the triangle
 * ``"XX18_MOUNTAIN_FILL"`` - default is ``black``; color inside the triangle
 * ``"XX18_SPIKE_FRACTION_SHORT"`` - default is ``0.1``; fraction of hexagon diameter
-    for a short spike
+  for a short spike
 * ``"XX18_SPIKE_FRACTION_MEDIUM"`` - default is ``0.25``; fraction of hexagon diameter
-    for a medium spike
+  for a medium spike
 * ``"XX18_SPIKE_FRACTION_LONG"`` - default is ``0.45``; fraction of hexagon diameter
-    for a long spike
+  for a long spike
 * ``"XX18_SPIKE_BASE_INNER"`` - default is ``0.4`` cm; matches width of black track
-* ``"XX18_SPIKE_BASE_OUTER"`` - default is ``0.5`` cm; matches width of black track
+* ``"XX18_SPIKE_BASE_OUTER"`` - default is ``0.5`` cm; matches width of white track
 * ``"XX18_PHASE_REVENUE_BOX"`` - default is ``0.7`` cm; default width of single cell
 * ``"XX18_RIVER_LINE_WAVE_HEIGHT"`` - default is ``0.15`` cm; wave height in feature river_line
 * ``"XX18_RIVER_LINE"`` - default is ``#01A0D6``; river_line feature color
@@ -1595,24 +1778,26 @@ the ``XX18Game()`` command, that be changed in a JSON file; see
 * ``"XX18_TEXT_FONT_BOLD"`` - default is ``Times-Bold``; font name for tile_letter
 
 
-.. _xx18FunctionOptions:
+
+.. _xx18GameFunctionOptions:
 
 XX18Game Function Options
-=========================
-`↑ <xx18Index_>`_
+-------------------------
+`^ <xx18game-command_>`_
 
-The section on `XX18Game Functions`_ illustrates example of how to use
-the built-in functions of the ``XX18Game()`` command. Below are the details
-of all available properties and which function(s) make use of them.
+The section on `XX18Game Functions`_ illustrates examples of how to use
+the built-in functions of the ``XX18Game()`` command.
+
+Below are the details of all available properties and which function(s)
+make use of them.
 
 Available Properties
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 The following are the properties that can be used when making use of the
 built-in functions.
 
 * *breadth* - the "thickness" of a line or shape e.g. a river in ``points``
-  or a spike in ``cm``
 * *color* - a color name
 * *colors* - a list of color names
 * *count* - how many of the feature to draw e.g. number of cities in a group
@@ -1623,6 +1808,8 @@ built-in functions.
   letters or numbers or symbols
 * *label_location* - where a label is drawn, relative to the feature; this can
   be ``left``, ``right``, ``above``, ``below``
+* *label_size* - how large or small the label for a feature should be (if
+  different from its default value)
 * *location* - the hexagon grid reference where a feature is to be drawn;
   usually multiple references can be used unless not appropriate
 * *position* - a hexagon edge ``compass`` reference or references; for example
@@ -1633,15 +1820,17 @@ built-in functions.
 * *size* - the length of a spike; this can be ``short``, ``medium`` (default)
   or ``long``
 * *stroke* - the color name for a line
-* *style* - the shape used to draw a town; this can be ``circle`` (default)
-  or ``rectangle``
+* *style* - this is an additional option |dash| used when drawing a town,
+  it can be ``circle`` (default) or ``rectangle``; used when drawing track,
+  or track_curve, it can be ``thin`` or ``dashed`` (no default)
 * *thing* - a **protograf** :doc:`shape <../core_shapes>`
 * *town* - where a town "block" should appear on a track; this can
   be ``middle``, ``start`` or ``end``
 * *width* - stroke width in ``points``
 
+
 Function Properties
--------------------
+~~~~~~~~~~~~~~~~~~~
 
 The following list shows which `Available Properties`_ are applicable for
 which functions.
@@ -1674,19 +1863,698 @@ then switch that out with a substitute /fallback value.
 * ``figure(location, direction, distance, position, thing)``
 * ``hex_fill(location, color)``
 * ``highlight(location, color, width)``
-* ``mountain(location, label, direction, distance)``
+* ``mountain(location, label, direction, distance, label_size)``
 * ``phase_revenue(location, income, direction, distance, orientation, colors)``
 * ``private(location, direction, distance, location1,
-  direction1, distance1, label, label_location, color)``
-* ``revenue(location, label, direction, distance, color)``
+  direction1, distance1, label, label_location, color, label_size)``
+* ``revenue(location, label, direction, distance, color, label_size)``
 * ``river_line(location, position, stroke, breadth, color)``
-* ``spike(location, position, stroke, size, breadth, color)``
-* ``symbol(location, label, direction, distance, name)``
-* ``tile_letter(location, label, direction, distance, stroke)``
-* ``town(location, label, direction, distance, style, rotation, color, stroke)``
-* ``track(location, label, position, town, color)``
-* ``track_curve(location, direction, distance, height, color)``
+* ``spike(location, position, size, color)``
+* ``symbol(location, label, direction, distance, name, label_size)``
+* ``tile_letter(location, label, direction, distance, stroke, label_size)``
+* ``town(location, label, direction, distance, style, rotation, color, stroke, label_size)``
+* ``track(location, label, position, town, color, style)``
+* ``track_curve(location, direction, distance, height, color, style)``
 * ``track_edge(location, position, direction, distance, height, color)``
+
+
+.. _xx18market-command:
+
+XX18Market Command
+==================
+`↑ <xx18Index_>`_
+
+The ``XX18Market()`` command defines the Stock Market for an 18xx game.
+
+- `18xx Stock Markets`_
+- `XX18Market Summary`_
+- `XX18Market Properties`_
+- `XX18Market Values`_
+- `XX18Market Value Attributes`_
+- `XX18Market Value Color`_
+- `XX18Market Examples`_
+
+
+.. _xx18StockMarket:
+
+18xx Stock Markets
+------------------
+`^ <xx18market-command_>`_
+
+An 18xx-style Stock Market chart is a **grid**, consisting of adjacent rows of
+rectangular, outlined **cells**. Rows are of variable length, with some being
+offset from the left, and each cell contains a number. However, there is
+no specific pattern of numbers across different 18xx games.
+
+The grid is created such that:
+
+* the stock value is at a specific location inside each cell,
+* some cells are colored-in, with different colors in different areas,
+* some cells are outlined with a thicker line of a different color,
+* some cells contain an arrow; either pointing up |dash| typically in
+  cells on the right side of the grid, or down |dash| typically in
+  cells on the left side of the grid.
+
+Stock Markets in different 18xx games have different:
+
+* fonts
+* arrow styles
+* set of colors
+
+Cells in the grid can sometimes be annotated with a marker or text.
+
+
+.. _xx18MarketSummary:
+
+XX18Market Summary
+------------------
+`^ <xx18market-command_>`_
+
+To create an 18xx-style Stock Market, the ``XX18Market()`` command
+can set:
+
+* a list of values for each of the Stock Market rows
+* fill and stroke color to be associated with specific cells
+* which cells require a border drawn around them
+* which cells should have an arrow (up or down) drawn in them.
+
+The command can accept the usual font settings to display the
+text values, as well as settings for the grid line colors and cells' size.
+
+Default arrow styles are "built-in", but it is possible to define custom
+:ref:`arrows <arrow-command>` and use these instead.
+
+Additional annotation, or construction of features, for a specific cell or
+cells in the grid can be done using cell geometry. This allow the cells'
+vertices to be used to position shapes at locations relative to the board.
+
+
+.. _xx18MarketProperties:
+
+XX18Market Properties
+---------------------
+`^ <xx18market-command_>`_
+
+The properties that can be set for an ``XX18Market()`` command are:
+
+* *values* - a list with rows of values contained within strings
+* *values_direction* - where to locate the value within a cell; typically a
+  compass direction (defaults to the cell ``centre``)
+* *values_separator* - a single character used to separate individual values
+  in the *values* list (defaults to a space)
+* *market_colors* - a list of ``(number, fill, stroke)`` values, used to
+  define what colors may be used to fill cells and color the text
+* *x* and *y* - set the location for the grid's top-left position
+* *height* - height of a rectangular cell in the grid (defaults to ``1`` cm)
+* *width* - width of a rectangular cell in the grid (defaults to ``1`` cm)
+* *stroke_width* - the default stroke width of a rectangular cell in the grid
+* *fill* - the fill color of a rectangular cell in the grid (defaults to ``white``)
+* *outline_stroke* - the stroke color for an outline of a rectangular cell
+* *outline_width* - the stroke width for an outline of a rectangular cell
+* *font_stroke* - the font color for the values drawn in the cells
+* *font_size* - the font size for the values drawn in the cells
+* *font_name* - the font family for the values drawn in the cells
+* *arrow_up* - a **protograf** shape to use for arrows pointing up
+  (defaults to a simple line-with-arrowhead)
+* *arrow_down* - a **protograf** shape to use for arrows pointing down
+  (defaults to a simple line-with-arrowhead)
+* *arrow* - a **protograf** shape to use for other arrows (no default)
+
+
+.. _xx18MarketValues:
+
+XX18Market Values
+-----------------
+`^ <xx18market-command_>`_
+
+The key property for an ``XX18Market()`` command is that of *values*.
+
+The values must be supplied as a list of strings of values.
+
+A simple list could look like:
+
+.. code:: python
+
+    values = [
+        "50  55  60  65  70  75  80",
+        "40  50  55  60  65  70",
+        "30  40  50  55  60",
+    ]
+
+As can be seen, each value in a row of values is separated by a space (or
+spaces; it does not matter).  A row of values like this will be split up and
+each value will then appear in a different **cell** in the Stock Market grid.
+
+It is also possible to use another character for the separator. This needs
+to be supplied as the *values_separator* property. For example, here the
+separator is set to be a semi-colon:
+
+.. code:: python
+
+    values_separator=';',
+    values = [
+        "50;55;60;65;70;75;80",
+        "40;50;55;60;65;70",
+        "30;40;50;55;60",
+    ]
+
+The start of some rows is offset.  In this case, you need to supply a "dummy"
+character to indicate that there are cells that do not contain a value and
+should not be drawn. The dummy character can be a ``0`` or a ``~`` (tilde).
+For example, here the first two rows are offset:
+
+.. code:: python
+
+    values = [
+        " ~  ~ 60 65 70 75 80",
+        " ~ 50 55 60 65 70",
+        "30 40 50 55 60",
+    ]
+
+The values are usually numeric, but do not have to be and this is not
+enforced in any way; a value of ``$20`` could be used as well as the more
+common ``20``.
+
+
+.. _xx18MarketValueAttributes:
+
+XX18Market Value Attributes
+---------------------------
+`^ <xx18market-command_>`_
+
+While many cells in an 18xx-type Stock Market grid simply contain a value,
+there are others whose display is "enhanced" in some way.
+
+The ``XX18Market()`` command supports three kinds of cell attributes to create
+this "enhancement":
+
+- *color* - the fill (and, optional, stroke) color for the cell
+- *arrow* - draw an arrow inside the cell
+- *border* - draw an outline around the cell
+
+These three attributes can be remembered by the acronymn **"CAB"** |dash| for
+**c**\ olor; **a**\ rrow, and **b**\ order.
+
+To set a color, the ``XX18Market()`` command will require the *market_colors*
+property to be set so that a number can be used for |dash| see the details for
+this is in `XX18Market Value Color`_.
+
+To draw an arrow, either use the character ``u`` for an up-arrow, or
+``d`` for a down-arrow.  The arrow will either be drawn in the default style,
+as can be seen in `Example 4. Default Arrows for Stock Market`_
+or it can reference a custom-created one, as can be seen in
+`Example 5. Custom Arrows for Stock Market`_.
+
+To draw a border, simply use the ``o`` character. The color and thickness
+can be set by ``outline_stroke`` and ``outline_width`` respectively.
+
+The cell attributes are added as a short list of values, separated by commas,
+directly after the value itself. The list can be shorter than all three if
+only the color is needed; but must include the commas if, say, only a border
+is needed.
+
+For example, for just a color:
+
+.. code:: python
+
+    values = [
+        "30,1 40 45 55 60",
+        "20,2 25 35 40 50",
+    ]
+
+Here the ``30`` has the color number ``1`` and  ``20`` has the color
+number ``2`` assigned.
+
+For example, for a border or border and color:
+
+.. code:: python
+
+    values = [
+        "30,,,o 40 45 55 60",
+        "20,2,,o 25 35 40 50",
+    ]
+
+Here the ``30`` has a border activated via the ``o`` and ``20`` has the color
+number ``2`` assigned and also has a border activated.  In both cases, three
+commas are needed.
+
+
+.. _xx18MarketValueColor:
+
+XX18Market Value Color
+----------------------
+`^ <xx18market-command_>`_
+
+As described in `XX18Market Value Attributes`_, different colors can be
+set for different cells, by assigning them a number attribute.
+
+This number must be defined by the *market_colors* property, which is
+a list of ``(number, fill, stroke)`` values, used to specify what colors
+may be used to fill-in the cells and also the color of the font used for
+the value text.
+
+The ``stroke`` value is optional, but the ``fill`` value should always
+be supplied. For example:
+
+.. code:: python
+
+    market_colors=[(1, "lime"), (2, "sienna", "white"), (3, "gold")]
+
+As can be seen *market_colors* set consists of a number (an integer), and
+at least one color value.  The first color is to fill the cell; the second
+is the one used for the font stroke of the value of that cell.
+
+For this example:
+
+* the color set of ``(1, "line")`` means that all cells
+  referring to ``1`` will be filled with a green color; and
+* the color set of ``(2, "sienna", "white")`` means that all cells
+  referring to ``2`` will be filled with a brown color and the value
+  will be drawn with a white font color.
+
+
+.. _xx18MarketExamples:
+
+XX18Market Examples
+-------------------
+`^ <xx18market-command_>`_
+
+The basic script structure for working with an 18xx-type Stock Market
+in a script follows this pattern:
+
+.. code:: python
+
+    xgp = XX18Market()
+    XX18State(market=xgp)
+
+However; in this specific case, nothing will be seen because the *values*
+property has not been set, so there is nothing to draw!
+
+The following examples illustrate how different propeties can be set to
+style the Stock Market.
+
+- `Example 1. Unstyled Stock Market`_
+- `Example 2. Sized Stock Market`_
+- `Example 3. Colors and Borders for Stock Market`_
+- `Example 4. Default Arrows for Stock Market`_
+- `Example 5. Custom Arrows for Stock Market`_
+- `Example 6. Annotated Stock Market`_
+
+
+Example 1. Unstyled Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx1| image:: ../images/objects/xx18_market_unstyled.png
+   :width: 400
+
+===== ======
+|mx1| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        xgp = XX18Market(
+            values=[
+            " 0  0 90 100 110 120 135 150 170",
+            " 0 75 80  90 100 110 120 135 150",
+            "65 70 75  80  90 100 110 120 135",
+            "60 65 70  75  80  90 100 110 120",
+            "55 60 65  70  75  80  90",
+            "50 55 60  65  70  75  80",
+            "40 50 55  60  65  70",
+            "30 40 50  55  60",
+            ])
+        XX18State(market=xgp)
+
+===== ======
+
+For this example, the only property set is *values*.  This data is used to
+define how many rows are in the grid and how long each row is.
+
+As explained in `XX18Market Values`_, using a ``0`` at the start of a row
+results in an "empty" and undrawn cell.
+
+This grid is completely unstyled so is just drawn with the default cell sizes,
+fonts, strokes and colors.
+
+
+Example 2. Sized Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx2| image:: ../images/objects/xx18_market_sized.png
+   :width: 400
+
+===== ======
+|mx2| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        xgs = XX18Market(
+            x=0, y=0,
+            height=1.5, width=2,
+            stroke_width=1,
+            font_name='Times-Roman',
+            values=[
+                " 0  0 90 100 110 120 135 150 170",
+                " 0 75 80  90 100 110 120 135 150",
+                "65 70 75  80  90 100 110 120 135",
+                "60 65 70  75  80  90 100 110 120",
+                "55 60 65  70  75  80  90",
+                "50 55 60  65  70  75  80",
+                "40 50 55  60  65  70",
+                "30 40 50  55  60",
+            ]
+        )
+        XX18State(market=xgs)
+
+===== ======
+
+For this example, the *height* and *width* of each cell is set (in ``cm`` as
+for all XX18 commands!), and the lines for the grid are drawn with a
+*stroke_width* of ``1`` point.  The grid itself is placed to start right next
+to the left and top margins, although it may appear offset if no cells are
+drawn close to that position.
+
+The cell values are all drawn in ``Times Roman`` font.
+
+
+Example 3. Colors and Borders for Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx3| image:: ../images/objects/xx18_market_colored.png
+   :width: 400
+
+===== ======
+|mx3| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        xgs = XX18Market(
+            x=0, y=0,
+            height=1.5, width=2,
+            font_name='Times-Roman',
+            stroke_width=1,
+            fill="bisque",
+            market_colors=[(1, "sienna", "white"), (2, "lime"), (3, "gold")],
+            values_direction='sw',
+            values=[
+            " 0  0 90 100 110 120 135 150 170",
+            " 0 75 80  90,,,o 100 110 120 135 150",
+            "65 70 75  80,,,o  90 100 110 120 135",
+            "60 65 70  75,,,o  80  90 100 110 120",
+            "55,3 60 65  70,,,o  75  80  90",
+            "50,3 55,3 60  65  70  75  80",
+            "40,2 50,3 55,3  60  65  70",
+            "30,1 40,2 50,3  55,3  60   0   0  ~",
+            ],
+        )
+        XX18State(market=xgs)
+
+===== ======
+
+For this example, a number of new properties have been set:
+
+- *fill* is set to ``"bisque"`` so all cells are, by default, filled in a
+  green color
+- *market_colors* is assigned to a list of sets; the set values being wrapped
+  in ``(...)``  brackets
+
+
+Example 4. Default Arrows for Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx4| image:: ../images/objects/xx18_market_arrows_default.png
+   :width: 400
+
+===== ======
+|mx4| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        xga = XX18Market(
+            x=0, y=0,
+            height=1.5, width=2,
+            font_name='Times-Roman',
+            stroke_width=1,
+            values_direction='se',
+            values=[
+            " 0  0 90 100 110 120 135 150 170",
+            " 0 75 80  90 100 110 120 135 150,,u",
+            "65,,d 70 75  80  90 100 110 120 135,,u",
+            "60,,d 65 70  75  80  90 100 110 120,,u",
+            "55,,d 60 65  70  75  80  90,,u",
+            "50,,d 55 60  65  70  75  80,,u",
+            "40,,d 50 55  60  65  70,,u",
+            "30 40 50  55  60,,u",
+            ],
+        )
+        XX18State(market=xga)
+
+===== ======
+
+For this example, a number of cells' values have been "annotated" to draw
+arrows.
+
+The annotation follows the "CAB" style described above.  The "A" in "CAB"
+is the mnemonic for **a**\ rrow" and so it is the second item, in the
+comma-separated list attached to a value, that represents that thing.
+
+For example, ``40,,d`` - represents the *value* ``40``, followed by nothing
+for the *color*, followed by a ``d`` to signify a *down arrow*. Similarly,
+``70,,u`` represents the *value* ``70``, followed by nothing for the *color*,
+followed by a ``u`` to signify an *up arrow*.
+
+
+Example 5. Custom Arrows for Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx5| image:: ../images/objects/xx18_market_arrows_custom.png
+   :width: 400
+
+===== ======
+|mx5| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        arrows = Common(
+            fill="black",
+            height=0.6, width=0.1,
+            head_height=0.3, head_width=0.3,)
+        arr_up = arrow(
+            common=arrows,
+            offset_x=0.7, offset_y=0.6)
+        arr_down = arrow(
+            common=arrows,
+            rotation=180,
+            offset_x=-0.7, offset_y=-0.6)
+
+        xgr = XX18Market(
+            x=0, y=0,
+            height=1.5, width=2,
+            font_name='Times-Roman',
+            stroke_width=1,
+            values_direction='s',
+            arrow_up=arr_up,
+            arrow_down=arr_down,
+            values=[
+            " 0  0 90 100 110 120 135 150 170",
+            " 0 75 80  90 100 110 120 135 150,,u",
+            "65,,d 70 75  80  90 100 110 120 135,,u",
+            "60,,d 65 70  75  80  90 100 110 120,,u",
+            "55,,d 60 65  70  75  80  90,,u",
+            "50,,d 55 60  65  70  75  80,,u",
+            "40,,d 50 55  60  65  70,,u",
+            "30 40 50  55  60,,u",
+            ],
+        )
+        XX18State(market=xgr)
+
+===== ======
+
+This example builds on `Example 4. Default Arrows for Stock Market`_.
+
+In this case, the default arrows are replaced by custom ones that must
+be created and named before the ``XX18Market()`` command is used.
+
+In the example, ``arr_up`` and ``arr_down`` are created and styled using
+the **protograf** :ref:`arrow <arrow-command>` command. It can be seen that
+the :ref:`Common <the-common-command>` command is used to set the properties
+applicable to both the up- and down-arrows.
+
+Once created they can be used in ``XX18Market()`` command, by being assigned
+to the properties *arrow_up* and *arrow_down*.
+
+
+Example 6. Annotated Stock Market
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <xx18MarketExamples_>`_
+
+.. |mx6| image:: ../images/objects/xx18_market_full.png
+   :width: 400
+
+===== ======
+|mx6| This example shows an ``XX18Market`` constructed using these commands:
+
+      .. code:: python
+
+        arrows = Default(
+            fill="black",
+            height=0.6, width=0.1,
+            head_height=0.3, head_width=0.3,)
+        arr_up = arrow(
+            default=arrows,
+            offset_x=0.7, offset_y=0.6)
+        arr_down = arrow(
+            default=arrows,
+            rotation=180,
+            offset_x=-0.7, offset_y=-0.6)
+        arr = arrow(
+            default=arrows,
+            offset_x=0.7, offset_y=0.6,
+            fill=None)
+
+        xgf = XX18Market(
+            x=0, y=0,
+            height=1.5, width=2,
+            font_name='Times-Bold',
+            stroke_width=1,
+            values_direction='s',
+            fill="ivory",
+            market_colors=[(1, "sienna"), (2, "lime"), (3, "gold")],
+            arrow_up=arr_up,
+            arrow_down=arr_down,
+            arrow=arr,
+            values=[
+            " 0  0 90 100,,,o 110 120 135 150 170",
+            " 0 75 80  90,,,o 100 110 120,,a 135 150,,u",
+            "65,,d 70 75 80,,,o 90 100 110,,a 120 135,,u",
+            "60,,d 65 70 75,,,o 80 90 100,,a 110 120,,u",
+            "55,3,d 60 65  70,,,o  75  80  90,,u",
+            "50,3,d 55,3 60  65  70  75  80,,u",
+            "40,2,d 50,3 55  60  65  70,,u",
+            "30,1 40,2 50,3  55  60,,u",
+            ],
+        )
+        XX18State(market=xgf)
+
+        Polyshape(points=[
+           xgs.A1.nw,
+            xgs.B1.ne, xgs.B1.se, xgs.B1.sw,
+            xgs.A2.se, xgs.A2.sw,
+          ],
+          fill="silver",
+          stroke=None)
+        Image(
+          "images/king.png",
+          x=xgf.I1.c.x,
+          y=xgf.I1.c.y - 0.9)
+        Text(
+          "Central",
+          xy=xgf.D3.c,
+          stroke="firebrick")
+
+       # export data to CSV
+       xgf.csv_values("xgf.csv", ";")
+
+===== ======
+
+This example is a compilation of all the previous examples into a single
+"ready to use" one.
+
+The one new feature is the demonstration of the use of the *arrow* property
+to add a third type of arrow to the grid |dash| shown here as an outline.
+This is a less common use but might be needed in some cases.
+
+The other new feature is the demonstration of using **protograf** shape
+commands to overlay other items on, or next to, the grid.
+
+.. IMPORTANT::
+
+    Any shape commands that reference the grid cells' geometries can only
+    be used in the script **after** the ``XX18State()``` command is used
+    to draw that grid.
+
+The :ref:`Polyshape <polyshape-command>` command draws a series of points
+and then fills in the area with a ``silver`` color.  The *points* in this
+shape are all specified using the ``GRID.CELL.COMPASS`` notation:
+
+* ``GRID`` refers to the name assigned to the ``XX18Market`` grid |dash|
+  in this case it is ``xgf``;
+* ``CELL`` refers to a single cell in the grid using an Excel-like notation,
+  with letters for columns and numbers for rows; and
+* ``COMPASS`` references a point on the cell edge determined by a
+  :ref:`compass direction<termsDirection>` |dash| also including ``c``
+  to refer the cell's centre.
+
+.. HINT::
+
+    Even though a cell might not be drawn on the grid, its geometry is still
+    available for use with the ``GRID.CELL.COMPASS`` notation.
+
+The :ref:`Image <image-command>` command places an image at a cell location;
+in this case, slighly offset from the centre of cell ``I1``.  Here the
+``GRID.CELL.COMPASS`` point notation is extended to reference the specific
+``x`` or ``y`` value of that point.
+
+The :ref:`Text <text-command>` command simply draws text; in this case,
+centred on the centre of cell ``D3``.
+
+Bonus Feature: Export Values to CSV
++++++++++++++++++++++++++++++++++++
+
+One final "extra" shown here is that you can extract the *values* from
+those provided to ``XX18Market`` by making use of the built-in
+``csv_values`` function to save these to a CSV (comma-separated values)
+file.
+
+You can supply a filename and CSV separator if needed; otherwise
+these will default to: the name of your script but with a ``.csv``
+extension; and the use of a ``,`` for the value delimiter.
+
+The short rows will be "padded out" with null values, so that all the lines
+are the same length.
+
+For this example, the ``xgf.csv`` CSV file would contain:
+
+.. code:: text
+
+    ;;90;100;110;120;135;150;170
+    ;75;80;90;100;110;120;135;150
+    65;70;75;80;90;100;110;120;135
+    60;65;70;75;80;90;100;110;120
+    55;60;65;70;75;80;90;;
+    50;55;60;65;70;75;80;;
+    40;50;55;60;65;70;;;
+    30;40;50;55;60;;;;
+
+Note that there is no header row in the file.
+
+
+.. _xx18state-command:
+
+XX18State Command
+==================
+`↑ <xx18Index_>`_
+
+The ``XX18State()`` command will create a display of a board and its annotations
+that have been defined in an :ref:`XX18Game <xx18game-command>`. It can also
+create a display of a Stock Market grid and its annotations
+that have been defined in an :ref:`XX18Market <xx18market-command>`.
+
+In the current version of the software, there are no other specific settings
+for the ``XX18State()`` command other than the *board* property, which refers
+to the name assigned to the ``XX18Game()``, or the *market* property, which refers
+to the name assigned to the ``XX18Market()``.
+
+.. code:: python
+
+    xx_game = XX18Game()
+    xx_market = XX18Market()
+    XX18State(board=xx_game, market=xx_market)
 
 
 .. _xx18-resources:
@@ -1703,6 +2571,15 @@ The primary resource for working with 18xx games is the online tool
 written in JSON, displays them, and renders them for printing. This can
 create the game Map, Tiles and Tile Manifest, Tokens and Charters, Tokens
 (without companies) and the Stock Market.
+
+Another useful tool to generate files for Charters, Privates, Shares,
+Station Markers, Trains, and (linear) Stock Markets is *xxpaper*, which is
+available at https://pypi.org/project/xxpaper/  It could be helpful to
+read the discussions at
+https://boardgamegeek.com/thread/1023598/xxpaper-a-tool-for-generating-charters-privates-sh/
+
+For helping to build an interesting and challenging Stock Market, this tool
+may be of use: https://github.com/Galatolol/market_heatmap
 
 A comprehensive resource of available games can be found at
 http://www.fwtwr.com/18xx/index.htm and games themselves can be played at

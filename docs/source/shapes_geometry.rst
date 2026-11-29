@@ -270,19 +270,19 @@ Example 1. Named Properties
           angle_start=-30,
           fill="tomato")
 
-      The two "primary" shapes |dash| Hexagon and Circle |dash| are
-      assigned names (``hx`` and ``cc`` respectively).
-
-      These are then used to gain access to their geometric properties.
-
-      For example, the triangular Polyshape is drawn over the Hexagon by
-      referencing various of its available vertices for use in the *points*
-      property.
-
-      The Sector is drawn over the Circle by referencing both the *radius*
-      and the centre of the Circle (assigned to *cxy*).
-
 ===== ======
+
+The two "primary" shapes |dash| Hexagon and Circle |dash| are
+assigned names (``hx`` and ``cc`` respectively).
+
+These are then used to gain access to their geometric properties.
+
+For example, the triangular Polyshape is drawn over the Hexagon by
+referencing various of its available vertices for use in the *points*
+property.
+
+The Sector is drawn over the Circle by referencing both the *radius*
+and the centre of the Circle (assigned to *cxy*).
 
 Example 2. Use of Named Points for Shapes
 -----------------------------------------
@@ -341,13 +341,13 @@ Example 2. Use of Named Points for Shapes
         Dot(cxy=sh.geo.v[3], fill_stroke="yellow")
         Dot(cxy=sh.geo.v[4], fill_stroke="pink")
 
-      This example shows the "equivalence" between use of compass directions
-      for a number of different shapes.
-
-      Note that the Stadium points will lie on a curve if it has edges that
-      "bulge" in that direction;
-
 ===== ======
+
+This example shows the "equivalence" between use of compass directions
+for a number of different shapes.
+
+Note that the Stadium points will lie on a curve if it has edges that
+"bulge" in that direction.
 
 
 Example 3. Use of Vertices for Polygon
@@ -398,14 +398,14 @@ Example 3. Use of Vertices for Polygon
         Dot(cxy=p2.geo.v[4], fill_stroke="pink")
         Dot(cxy=p2.geo.v[5], fill_stroke="purple")
 
-      This example shows the "equivalence" between use of compass directions
-      versus numbered vertices (such as ``v[0]``).  The named directions can
-      only be used for these polygons because of their smaller number of sides.
-
-      Other sizes of polygons will **not** have any named locations available,
-      and to reference their vertices will require the use of numbers.
-
 ===== ======
+
+This example shows the "equivalence" between use of compass directions
+versus numbered vertices (such as ``v[0]``).  The named directions can
+only be used for these polygons because of their smaller number of sides.
+
+Other sizes of polygons will **not** have any named locations available,
+and to reference their vertices will require the use of numbers.
 
 
 Example 4. Hexagonal Vertices and Perbii
@@ -473,18 +473,18 @@ Example 4. Hexagonal Vertices and Perbii
         Dot(cxy=hx.geo.w, fill_stroke="pink")
         Dot(cxy=hx.geo.nnw, fill_stroke="purple")
 
-      These four Hexagons each show a different aspect of using named
-      locations. In all cases, a series of colored Dots are drawn, in the
-      same sequence, in a clockwise direction.
-
-      While vertices can be easily identified with primary or secondary
-      compass directions, some of the perbii can only be identified by
-      tertiary compass directions.
-
-      The compass image provides some context to see how the named locations
-      are only approximations to the actual compass directions.
-
 ===== ======
+
+These four Hexagons each show a different aspect of using named
+locations. In all cases, a series of colored Dots are drawn, in the
+same sequence, in a clockwise direction.
+
+While vertices can be easily identified with primary or secondary
+compass directions, some of the perbii can only be identified by
+tertiary compass directions.
+
+The compass image provides some context to see how the named locations
+are only approximations to the actual compass directions.
 
 
 Example 5. Circle Named and Other Points
@@ -522,24 +522,26 @@ A Circle has three different ways to locate a point on its circumference.
         Text("308", xy=cr.poc(308))
         Text("199", xy=cr.poc(199))
 
-      **NOTE** that the code shown above is abbreviated (``...``) but the
-      pattern of usage should be clear from what is here.
-
-      The *red* circle shows the use of named compass points; all sixteen are
-      available for a circle.
-
-      The *yellow* circle shows the use of named **clock** points; these are
-      referenced using a ``NAME.clock.hN`` syntax; where ``NAME`` is the name
-      assigned in the script to the Circle, and the ``hN`` is an ``h``
-      followed by a number corresponding to an hour position.
-
-      The *green* circle shows the use of **angles** to set a location.  The
-      format is ``NAME.poc(N)`` where ``NAME`` is the name assigned in the
-      script to the Circle, and the ``poc(N)`` is the method by which an
-      angle in degrees, between 0 to 360, measured counter-clockwise from
-      the east direction, can be specified.
-
 ===== ======
+
+**NOTE** that the code shown above is abbreviated (``...``) but the
+pattern of usage should be clear from what is here.
+
+The *red* circle shows the use of named compass points; all sixteen are
+available for a circle.
+
+The *yellow* circle shows the use of named **clock** points; these are
+referenced using a ``NAME.clock.hN`` syntax; where ``NAME`` is the name
+assigned in the script to the Circle, and the ``hN`` is an ``h``
+followed by a number corresponding to an hour position.
+
+The *green* circle shows the use of **angles** to set a location.  The
+format is ``NAME.poc(N)`` where ``NAME`` is the name assigned in the
+script to the Circle, and the ``poc(N)`` |dash| **poc** being a mnemonic
+for Point On Circumference |dash| is the means by which an
+angle in degrees, between 0 to 360, measured counter-clockwise from
+the east direction, can be specified.
+
 
 .. _geometryCards:
 

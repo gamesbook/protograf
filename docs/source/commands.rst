@@ -21,9 +21,9 @@ a handy cross-reference to the detailed information for that command.
   `Python packages <https://pypi.org>`_  |dash| can be used to further enhance
   your own script.
 
--  :ref:`AbstractGame <abstractgame-command>` * - definitions for the board
+-  :ref:`AbstractGame <abstractgame-command>` - definitions for the board
    and pieces of an abstract game; this *cannot* be drawn
--  :ref:`AbstractState <abstractstate-command>` * - the layout of pieces on an
+-  :ref:`AbstractState <abstractstate-command>` - the layout of pieces on a
    board defined in an AbstractGame
 -  :ref:`Arc <arc-command>` * - a geometric shape that can be drawn on a page
 -  :ref:`Arrow <arrow-command>` * - a geometric shape that can be drawn on a page
@@ -142,6 +142,12 @@ a handy cross-reference to the detailed information for that command.
 -  :doc:`TriangularLocations <layouts_triangular>`- defines an ordered series of
    row and column locations that create a triangular grid of shapes - the grid itself
    is not displayed; it is used in a :ref:`Layout <layout-command>` command
+-  :ref:`XX18Game <xx18game-command>` - layout and features for an 18xx-series
+   board game; this *cannot* be drawn
+-  :ref:`XX18Market <xx18market-command>` - layout and features for an 18xx-series
+   game's Stock Market; this *cannot* be drawn
+-  :ref:`XX18State <xx18state-command>` - draw a board and/or a market
+   defined in an XX18Game and XX18Market respectively
 
 .. IMPORTANT::
 

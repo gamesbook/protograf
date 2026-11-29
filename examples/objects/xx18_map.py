@@ -81,6 +81,7 @@ xgf = XX18Game(
     rows=7,
     cols=4,
     label=True,
+    label_size=21,
     fill=None,
     pattern=map_pattern,
     features=[
@@ -91,7 +92,39 @@ xgf = XX18Game(
 )
 XX18State(board=xgf)
 
+# "on map"
 Text("Togo", xy=xgf.B8.c, stroke="white", font_size=18)
+
+# "off map"
+Text("Map: https://simplemaps.com/svg/country/gh#all", x=xgf.F8.s.x, y=24.75, font_size=8)
+Text(
+   wrap=True,
+   x=xgf.G5.se.x + 1,
+   y=xgf.G5.se.y,
+   width=6, height=3,
+   box_stroke="black",
+   box_stroke_width=4,
+   box_fill="white",
+   valign="middle",
+   align="centre",
+   font_name="Georgia",
+   font_size=36,
+   text='18Ghana'
+)
+
+tt = Table(
+    y=xgf.G1.s.y + 0.4,
+    x=xgf.G1.w.x,
+    cols=[3.5, 1.5, 1.5, 1.5, 1.5],
+    rows=[0.5, 0.5, 0.5],
+    fill="pearl",
+    stroke_width=1,
+)
+start = [
+    ["No. of Players", "2", "3", "4", "5"],
+    ["Starting Capital", "$600", "$400", "$300", "$250"],
+    ["Certificate Limit", "30", "20", "15", "12"]]
+Text(data=start, grid=tt, align="centre", valign="centre")
 
 Save(
     output='png',

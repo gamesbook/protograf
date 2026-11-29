@@ -131,8 +131,9 @@ class BaseCanvas:
         self.shape = None
         self.shape_id = None
         self.common = None
-        self.sequence = self.defaults.get("sequence", [])
-        self.dataset = []
+        self.sequence = self.defaults.get("sequence", [])  # e.g. card numbers
+        self.data = []  # list of list data (direct or load from file e.g. CSV)
+        self.dataset = []  # list of dict data (loaded from file)
         self.members = []  # card IDs, of which current card is a member
         self.bbox = None
         self._objects = None
@@ -256,7 +257,7 @@ class BaseCanvas:
         self.style = self.defaults.get("style", None)  # HTML/CSS style
         self.wrap = self.defaults.get("wrap", False)
         self.align = self.defaults.get("align", "centre")  # centre,left,right,justify
-        self.valign = self.defaults.get("Valign", None)  # centre,top,bottom
+        self.valign = self.defaults.get("valign", None)  # centre(middle),top,bottom
         self._alignment = TEXT_ALIGN_LEFT  # see to_alignment()
         # ---- icon font
         self.icon_font_name = self.defaults.get("font_name", DEFAULT_FONT)
@@ -496,7 +497,7 @@ class BaseCanvas:
         # ---- table layout
         self.padding = self.defaults.get("padding", 0.0)  # inside cells
         # ---- grid layout
-        self.grid = None  # some Shapes can auto-generate a GridShape
+        self.grid = None  # some Shapes can auto-generate a GridShape; some load one
         self.rows = self.defaults.get("rows", 0)
         self.cols = self.defaults.get("cols", self.defaults.get("columns", 0))
         self.offset = self.defaults.get("offset", 0.0)  # from margin
@@ -880,6 +881,7 @@ class BaseShape:
         # print(f"### ACTUAL {self.canvas=} {cnv=} {base=}")
         self.shape_id = None
         self.sequence = kwargs.get("sequence", [])  # e.g. card numbers
+        self.data = []  # list of list data (direct or load from file e.g. CSV)
         self.dataset = []  # list of dict data (loaded from file)
         self.members = []  # card IDs, of which current card is a member
         self._objects = None  # used by e.g. SequenceShape
@@ -3109,7 +3111,7 @@ class BaseShape:
         return the_element  # no changes needed or made
 
     def draw_multi_string(
-        self, canvas, xm, ym, string, align=None, rotation=0, **kwargs
+        self, canvas, xm, ym, string, align=None, rotation=0, valign=None, **kwargs
     ):
         """Low-level text drawing, split string (\n) if needed, with align and rotation.
 
@@ -3118,8 +3120,9 @@ class BaseShape:
               should access globals.canvas or BaseShape.canvas
             * xm (float) and ym (float): must be in native units (i.e. points)!
             * string (str): the text to draw/write
-            * align (str): one of [centre|right|left|None] alignment of text
+            * align (str): one of [centre|right|left|None] horiz alignment of text
             * rotation (float): an angle in degrees; anti-clockwise from East
+            * valign (str): one of [top|centre|bottom|None] vert alignment of text
 
         Kwargs:
             * locale (dict): created from Locale namedtuple
@@ -3141,11 +3144,10 @@ class BaseShape:
         def move_string_start(
             text, point, font, fontsize, rotation, align, valign, absolute
         ):
-            # compute length of written text under font and fontsize:
+            # ---- compute text length bt font and fontsize
             tl = font.text_length(text, fontsize=fontsize)
             py = point.y
             px = point.x
-            # self.dot = 0.01; self.draw_dot(canvas, px, py, fill_dot="dimgrey")
             if absolute:
                 # calc rotation point
                 if rotation < 0:
@@ -3161,8 +3163,7 @@ class BaseShape:
                     py = point.y - fontsize / 3.0
                     px = point.x - tl / 2.0
                 origin = muPoint(px, py)
-                # feedback(f"### move abs {tl=} {point=} {origin=}")
-                # self.dot = 0.03; self.draw_dot(canvas, origin.x, origin.y, fill_dot="green", stroke_dot="green")
+                # feedback(f"### move absolute {point=} {origin=} {tl=} ")
             else:
                 if valign in ["centre", "center", "c"]:
                     py = point.y + fontsize / 2.0
@@ -3170,9 +3171,9 @@ class BaseShape:
                     origin = muPoint(px - tl / 2.0, py)
                 elif align in ["right", "r"]:
                     origin = muPoint(px - tl, py)
-                else:  # left
-                    origin = point
-                # feedback(f"### move relative {align=} {valign=} {point=} {origin=}")
+                else:
+                    origin = muPoint(px, py)  # left
+                # feedback(f"### move relative {point=} {origin=} {align=} {valign=}")
             return origin  # lower-left for text string
 
         if not string:
@@ -3188,6 +3189,7 @@ class BaseShape:
             string = tools.eval_template(string, _locale)
         # ---- align and font
         align = align or self.align
+        valign = valign or self.valign
         # ---- text properties
         keys = self.text_properties(**kwargs)
         # feedback(f"\n### {string=} {kwargs=} {rotation=} {kwargs.get('absolute')=}")
@@ -3207,7 +3209,7 @@ class BaseShape:
                 None,
                 True,
             )
-        elif align:
+        elif align or valign:
             point = move_string_start(
                 string,
                 muPoint(xm, ym),
@@ -3215,7 +3217,7 @@ class BaseShape:
                 keys["fontsize"],
                 rotation,
                 align,
-                self.valign,
+                valign,
                 False,
             )
         else:
@@ -3238,7 +3240,8 @@ class BaseShape:
             #     lineheight=None, fill=None, render_mode=0, miter_limit=1,
             #     border_width=1, rotate=0, morph=None, stroke_opacity=1,
             #     fill_opacity=1, oc=0)
-            # print(f'### L3233 insert_text:: {point=} {string=} {morph=} \n{keys=}')
+            # print(f'### L3245 insert_text:: {point=} {string=} {morph=} \n{keys=}')
+            # print(f'### L3245 canvas.insert_text:: {point=}')
             canvas.insert_text(point, string, morph=morph, **keys)
         except Exception as err:
             if "need font file" in str(err):

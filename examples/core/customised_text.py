@@ -28,7 +28,6 @@ Create(filename="customised_text.pdf",
 txt = Common(x=0, y=0, font_size=8, align="left")
 
 Text(common=txt, text="Text START...")
-Text(x=0, y=6, font_size=8, align="left", text=Today())
 PageBreak()
 
 
