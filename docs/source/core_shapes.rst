@@ -829,8 +829,7 @@ The basic properties that can be set are:
 .. NOTE::
 
    There is more detail about the various properties that can be defined for
-   Text in the :ref:`customised text <table-of-contents-text>`
-   doc.
+   Text in the :ref:`customised text <table-of-contents-text>` doc.
 
 
 Example 1. Default Text
@@ -4007,6 +4006,8 @@ shapes or elements within them.
 - `Example 3. Customised Table Rows and Columns`_
 - `Example 4. Customised Row and Column Colors`_
 - `Example 5. Locating shapes at a Table cell`_
+- `Example 6. Table with Plain Text`_
+- `Example 7. Table with HTML Text`_
 
 Example 1. Table Basics
 +++++++++++++++++++++++
@@ -4347,6 +4348,109 @@ It should be noted that:
 - The various geometric shapes are centred in the cells; but should they
   be assigned a larger size they would "overflow" the apparent cell
   borders.
+
+.. _tableGridTextPlain:
+
+Example 6. Table with Plain Text
+++++++++++++++++++++++++++++++++
+`^ <table-command_>`_
+
+.. |tb6| image:: images/customised/table_grid_plain.png
+   :width: 330
+
+===== ======
+|tb6| This example shows the Table constructed using the command with these
+      properties:
+
+      .. code:: python
+
+        tables = Common(
+            x=0.5, width=3, height=1.25,
+            cols=5, rows=2,
+            padding=0.05)
+        tdata = [['ac','Cc','gG','D','e'], [1,2,3,4,5]]
+
+        t1 = Table(y=0.25, common=tables)
+        Text(grid=t1, data=tdata, align="left", valign="bottom")
+
+        t2 = Table(y=1.75, common=tables)
+        Text(grid=t2, data=tdata, align="right", valign="bottom")
+
+        t3 = Table(y=3.25, common=tables)
+        Text(grid=t3, data=tdata, align="centre", valign="centre")
+
+===== ======
+
+There are three tables that share the following properties:
+
+- starts at x-position ``0.5`` cm
+- *height* and *width* of ``1.25`` cm and ``3`` cm respectively
+- ``5`` *columns* and ``2`` *rows*
+- *padding*  of ``0.05``
+
+These tables, when assigned to a name, can be referenced by
+:ref:`Text <text-command>` via the Text's *grid* property.
+
+Data, in form of a list-of-lists of text data, can be assigned to the
+corresponding rows, in order, and columns, also in order from the list.
+This text can be aligned horizontally |dash| via the *align* property,
+or vertically |dash| via the *valign* property of the ``Text``.
+
+Note that although three tables are used and referred to, that the data
+is created once and referred to multiple times by its assigned name.
+
+
+.. _tableGridTextHTML:
+
+Example 7. Table with HTML Text
++++++++++++++++++++++++++++++++
+`^ <table-command_>`_
+
+.. |tb7| image:: images/customised/table_grid_html.png
+   :width: 330
+
+===== ======
+|tb7| This example shows the Table constructed using the command with these
+      properties:
+
+      .. code:: python
+
+        tdata = [
+          ['Text','other test','Smalla Text','Extended text'],
+          [1.82, 3.14, 4.04, 5.29]]
+
+        html_text = Common(
+          box_stroke="red",
+          box_fill="yellow",
+          box_dotted=True,
+          box_transparency=50,
+          style="font-family: Courier; font-size: 7pt; color: blue;")
+
+        t1 = Table(
+          y=0.25, x=0.5,
+          width=3, height=1.25,
+          cols=4, rows=2)
+
+        Text(grid=t1, data=tdata, common=html_text)
+
+===== ======
+
+There is a single Table with the following properties:
+
+- starts at y-position ``0.25`` cm and x-position ``0.5`` cm
+- *height* and *width* of ``1.25`` cm and ``3`` cm respectively
+- has ``4`` *columns* and ``2`` *rows*
+
+A list-of-lists of text data is assigned the name ``tdata``.
+
+The data, can be assigned to the Table's rows, in order, and columns,
+also in order by using the *data* property of the ``Text``, along
+with the *grid* property to reference the Table.
+
+This text can be formatted using the *style* property of the ``Text``
+which then causes an HTML box to be drawn.  Attributes are also
+assigned to that box, which is "auto-sized" to fit completely within
+the matching cell of the Table.
 
 
 .. _shapes-common-properties:

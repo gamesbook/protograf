@@ -171,7 +171,7 @@ def open_csv(filename: str, headers: list | None = None, selected: list | None =
                 if key + 1 in selected:
                     dict_list.append(item)
     except IOError:
-        feedback('Unable to find or open CSV "%s"' % filename)
+        feedback(f'Unable to find or open CSV "{filename}"', True, True)
     return dict_list
 
 
@@ -350,7 +350,7 @@ def open_xlsx(
                     }
                     dict_list.append(item)
     except IOError:
-        feedback('Unable to find or open Excel file "%s"' % filename)
+        feedback(f'Unable to find or open Excel file "{filename}"', True, True)
     except IndexError:
         feedback('Unable to open sheet "%s"' % (sheetnumber or sheetname))
     except Exception:
@@ -448,3 +448,51 @@ def open_xls(
             'Unable to open open or process sheet "%s"' % (sheetnumber or sheetname)
         )
     return dict_list
+
+
+def load_csv(
+    filename: str,
+    delimiter: str = ",",
+    headers: list | None = None,
+    selected: list | None = None,
+):
+    """Read data from CSV file into a list of lists
+
+    Args:
+
+    - filename (str): path to CSV file
+    - delimeter (str): separator expected in CSV file
+    - headers (list): a list of strings to use instead of the first row
+    - selected (list): a list of desired rows e.g. [2,4,7]
+    """
+    if not filename:
+        feedback(
+            "A valid CSV filename must be supplied!",
+        )
+
+    data_list = []
+    _file_with_path = None
+    norm_filename = os.path.normpath(filename)
+    if not os.path.exists(norm_filename):
+        filepath = script_path()
+        _file_with_path = os.path.join(filepath, norm_filename)
+        if not os.path.exists(_file_with_path):
+            feedback(
+                f'Unable to find CSV "{filename}", including in {filepath}', True, True
+            )
+
+    try:
+        csv_filename = _file_with_path or norm_filename
+        if headers:
+            reader = csv.reader(open(csv_filename), fieldnames=headers)
+        else:
+            reader = csv.reader(open(csv_filename))
+        for key, item in enumerate(reader):
+            if not selected:
+                data_list.append(item)
+            else:
+                if key + 1 in selected:
+                    data_list.append(item)
+    except IOError:
+        feedback(f'Unable to find or open CSV "{filename}"', True, True)
+    return data_list

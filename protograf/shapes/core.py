@@ -32,8 +32,7 @@ from protograf.base import (
 from protograf.base_extended import (
     BasePolyShape,
 )
-from protograf.utils import connections
-from protograf.utils import colrs, geoms, support, tools, fonts
+from protograf.utils import connections, colrs, geoms, loadr, support, tools, fonts
 from protograf.utils.tools import _lower  # , _vprint
 from protograf.utils.messaging import feedback
 from protograf.utils.structures import (
@@ -2427,10 +2426,10 @@ class QRCodeShape(BaseShape):
             y = self._u.y + self._o.delta_y
         # ---- set canvas
         self.set_canvas_props(index=ID)
-        # ---- overrides for self.text / text value
+        # ---- overrides for the_text / text value
         _locale = kwargs.get("locale", None)
         if _locale:
-            self.text = tools.eval_template(self.text, _locale)
+            the_text = tools.eval_template(self.text, _locale)
         _text = self.textify(ID)
         # feedback(f'*** QRC {_locale=} {self.text=} {_text=}', False)
         if _text is None or _text == "":
@@ -3977,6 +3976,8 @@ class TextShape(BaseShape):
         if self.kwargs.get("cx") and self.kwargs.get("cy"):
             self.x = self.kwargs.get("cx")
             self.y = self.kwargs.get("cy") - self.points_to_value(self.font_size)
+        self.grid = self._commons("grid") or kwargs.get("grid") or None
+        self.data = self._commons("data") or kwargs.get("data") or None
         # ---- RESET UNIT PROPS (last!)
         self.set_unit_properties()
 
@@ -4046,7 +4047,9 @@ class TextShape(BaseShape):
     @property  # do NOT cache because centre needs to be changed!
     def _shape_centre(self) -> Point:
         """Centre of Text in points."""
-        x, y = self.calculate_xy()
+        ux = (self._u.x,)
+        uy = (self._u.y,)
+        x, y = self.calculate_xy(ux, uy)
         height, width = 0, 0
         if self.height:
             height = self._u.height
@@ -4077,11 +4080,11 @@ class TextShape(BaseShape):
             return vertices
         return None
 
-    def calculate_xy(self, **kwargs):
+    def calculate_xy(self, ux, uy, **kwargs):
         """Start point of Text in points."""
         # ---- convert to using units
-        x_t = self._u.x + self._o.delta_x
-        y_t = self._u.y + self._o.delta_y
+        x_t = ux + self._o.delta_x
+        y_t = uy + self._o.delta_y
         # ---- overrides if shape centred
         if self.use_abs_c:
             x_t = self._abs_cx
@@ -4094,51 +4097,43 @@ class TextShape(BaseShape):
             y_t = 1e6
         return x_t, y_t
 
-    def draw(self, cnv=None, off_x=0, off_y=0, ID=None, **kwargs):
-        """Draw Text on a given canvas.
+    def draw_text(
+        self,
+        cnv: object = None,
+        the_text: str = "",
+        height: float = 0.0,
+        width: float = 0.0,
+        x_t: float = 0.0,
+        y_t: float = 0.0,
+        ID: int = None,
+        use_align: bool = True,
+        **kwargs,
+    ):
+        """Draw a single piece of Text on the canvas.
 
         Args:
-            cnv: PyMuPDF page canvas
-            off_x: offset from left
-            off_y: offset from top
-            ID: identifier
-
-        Note:
-            * Any text in a Template should already have been rendered by
-              base.handle_custom_values()
-            * Wrap and HTML text boxes set `height_used` in user units
-            * If offpage=True in kwargs, then draw text waaay off the page!
+            cnv ():
+            the_text (str): the text string to draw
+            height (float): the height of the box around the text
+            width (float): the width of the box around the text
+            x_t (float): the left start positon of the text
+            y_t (float): the top start positon of the text
+            use_align (bool): if False, do NOT move text based on alignments
         """
-        # feedback(f'*** Text {ID=} {self.text=}')
-        kwargs = self.kwargs | kwargs
-        cnv = cnv if cnv else globals.canvas  # a new Page/Shape may now exist
-        super().draw(cnv, off_x, off_y, ID, **kwargs)  # unit-based props
-        x_t, y_t = self.calculate_xy(**kwargs)
-        # ---- calculate height & width
-        height, width = 0, 0
-        if self.height:
-            height = self._u.height
-        if self.width:
-            width = self._u.width
-        # ---- text rotation set by draw()
-        self.rotation = kwargs.get("rotation", self.rotation)
-        # ---- set canvas
-        self.set_canvas_props(index=ID)
-        # ---- overrides for self.text / text value
+
+        # ---- overrides for the_text / text value
         _locale = kwargs.get("locale", None)
-        if self.text is None or self.text == "":
-            feedback("No text supplied for the Text shape!", False, True)
-            return
         if _locale:
-            self.text = tools.eval_template(self.text, _locale)
-        _text = self.textify(ID)
-        # feedback(f'*** Text {ID=} {_locale=} {self.text=} {_text=}', False)
+            the_text = tools.eval_template(the_text, _locale)
+        _text = self.textify(index=ID, text=the_text)
+        # feedback(f'*** Text {ID=} {_locale=} {the_text=} {_text=}', False)
         if _text is None or _text == "":
             feedback("No text supplied for the Text shape!", False, True)
             return
         _text = str(_text)  # card data could be numeric
         if "\\u" in _text:
             _text = codecs.decode(_text, "unicode_escape")
+
         # ---- validations
         if self.transform is not None:
             _trans = _lower(self.transform)
@@ -4159,6 +4154,7 @@ class TextShape(BaseShape):
                 _text = _text.title()
             else:
                 feedback(f"The transform {self.transform} is unknown.", False, True)
+
         # ---- rectangle for text
         current_page = globals.doc_page
         rect = muRect(x_t, y_t, x_t + width, y_t + height)
@@ -4228,12 +4224,15 @@ class TextShape(BaseShape):
                 keys["fontname"] = keys["mu_font"]
                 keys.pop("mu_font")
                 _height_left = _measure_unused_height()
-                if self.valign == "centre" or self.valign == "bottom":
-                    _offset = (
-                        _height_left if self.valign == "bottom" else _height_left / 2
-                    )
-                    rect.y0 += _offset
-                    rect.y1 += _offset
+                if use_align and self.valign:
+                    if self.valign in ["c", "centre", "center", "bottom", "b"]:
+                        _offset = (
+                            _height_left
+                            if self.valign in ["bottom", "b"]
+                            else _height_left / 2
+                        )
+                        rect.y0 += _offset
+                        rect.y1 += _offset
                 current_page.insert_textbox(rect, _text, **keys)  # pts
                 self.height_used = self.height - self.points_to_value(_height_left)
                 # feedback(f"\n*** Text WRAP {_height_left=}  {self.height_used=}")
@@ -4324,7 +4323,11 @@ class TextShape(BaseShape):
             keys["rotation"] = self.rotation
             if self.use_abs_c:
                 keys["absolute"] = True
-            # feedback(f"\n*** Text PLAIN {_text=} {x_t=} {y_t=} {keys=}")
+            # if not use_align:
+            #     kwargs['valign'] = None
+            #     self.valign = None
+            # feedback(f"\n*** Text PLAIN {_text=} {x_t=} {y_t=}")
+            # breakpoint()
             self.draw_multi_string(
                 cnv,
                 x_t,
@@ -4333,6 +4336,146 @@ class TextShape(BaseShape):
                 **{**kwargs, **keys},
             )  # use morph to rotate
             # TODO - calculate self.height_used
+
+    def draw(self, cnv=None, off_x=0, off_y=0, ID=None, **kwargs):
+        """Draw Text on a given canvas.
+
+        Args:
+            cnv: PyMuPDF page canvas
+            off_x: offset from left
+            off_y: offset from top
+            ID: identifier
+
+        Note:
+            * Any text in a Template should already have been rendered by
+              base.handle_custom_values()
+            * Wrap and HTML text boxes set `height_used` in user units
+            * If offpage=True in kwargs, then draw text waaay off the page!
+        """
+        from protograf.shapes.layouts import TableShape
+
+        # feedback(f'*** Text {ID=} {self.text=}')
+        kwargs = self.kwargs | kwargs
+        cnv = cnv if cnv else globals.canvas  # a new Page/Shape may now exist
+        super().draw(cnv, off_x, off_y, ID, **kwargs)  # unit-based props
+        # ---- text rotation set by draw()
+        self.rotation = kwargs.get("rotation", self.rotation)
+        # ---- set canvas
+        self.set_canvas_props(index=ID)
+        if (self.text is None or self.text == "") and not self.data:
+            feedback("No text supplied for the Text shape!", False, True)
+            return
+
+        # ---- load data for grid display
+        grid_data = None
+        if self.data:
+            if isinstance(self.data, (list, tuple)):
+                grid_data = self.data
+            elif isinstance(self.data, str):
+                grid_data = loadr.load_csv(self.data)
+            else:
+                feedback(
+                    "Text data must be sourced from a CSV, by filename, or as list-of-lists",
+                    True,
+                    True,
+                )
+        if self.grid and not isinstance(self.grid, TableShape):
+            feedback("Text grid must be a protograf Table", True, True)
+
+        # ---- grid-based text
+        if self.grid and grid_data:  # list-of-lists of Text
+            # print(f"&&& Text Grid {self.grid=} {self.align=} {self.valign=}")
+            kwargs.pop("width", None)
+            kwargs.pop("height", None)
+            padding = 0
+            try:
+                padding = self.grid.padding  # will work for TableShape
+            except AttributeError:
+                pass
+            for row_num, row in enumerate(grid_data):
+                for col_num, item in enumerate(row):
+                    col_alpha = tools.as_excel(col_num + 1, False)
+                    cell_id = f"{col_alpha}{row_num + 1}"
+                    cell_geo = getattr(self.grid, cell_id)
+                    if not cell_geo:
+                        feedback(
+                            f'"{cell_id}" is not available in the Table; check available rows and columns',
+                            True,
+                            True,
+                        )
+                    # ---- * alignments
+                    match self.align:
+                        case "left" | "l":
+                            x_t = (
+                                cell_geo.w.x + self.margin_left + padding
+                            ) * globals.units
+                        case "centre" | "center" | "c" | None:
+                            x_t = (cell_geo.c.x + self.margin_left) * globals.units
+                        case "right" | "r":
+                            x_t = (
+                                cell_geo.e.x + self.margin_left - padding
+                            ) * globals.units
+                        case _:
+                            feedback(
+                                f'Unable to use a Text align of "{self.align}".',
+                                True,
+                                True,
+                            )
+                    match self.valign:
+                        case "top" | "t":
+                            y_t = (
+                                cell_geo.n.y + self.margin_top + padding
+                            ) * globals.units + self.font_size * (2 / 3)
+                        case "middle" | "m" | "centre" | "center" | "c" | None:
+                            y_t = (
+                                cell_geo.c.y + self.margin_top
+                            ) * globals.units - self.font_size * (1 / 10)
+                        case "bottom" | "b":
+                            y_t = (
+                                cell_geo.s.y + self.margin_top - padding
+                            ) * globals.units
+                        case _:
+                            feedback(
+                                f'Unable to use a Text valign of "{self.valign}".',
+                                True,
+                                True,
+                            )
+                    # ---- * HTML or box text: top-let
+                    if self.style or self.html or self.wrap:
+                        x_t = (cell_geo.w.x + self.margin_left) * globals.units
+                        y_t = (cell_geo.n.y + self.margin_top) * globals.units
+                    # ---- * draw
+                    self.draw_text(
+                        cnv=cnv,
+                        the_text=str(item),
+                        height=cell_geo.height * globals.units,
+                        width=cell_geo.width * globals.units,
+                        x_t=x_t,
+                        y_t=y_t,
+                        ID=ID,
+                        use_align=False,  # already set by above
+                        **kwargs,
+                    )
+        # ---- simple text
+        else:  # Plain Old Text
+            height, width = 0, 0
+            if self.height:
+                kwargs.pop("height", None)
+                height = self._u.height
+            if self.width:
+                kwargs.pop("width", None)
+                width = self._u.width
+            x_t, y_t = self.calculate_xy(ux=self._u.x, uy=self._u.y, **kwargs)
+            self.draw_text(
+                cnv=cnv,
+                the_text=self.text,
+                height=height,
+                width=width,
+                x_t=x_t,
+                y_t=y_t,
+                ID=ID,
+                **kwargs,
+            )
 
 
 class TrapezoidShape(BaseShape):

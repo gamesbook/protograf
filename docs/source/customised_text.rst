@@ -86,6 +86,9 @@ The more advanced properties that can be set for "box" ``Text()`` are:
   will **automatically** also set the *html* property to ``True``
 - *valign* - the default vertical alignment for text whose property is set to
   ``wrap`` is ``top``; it can be changed to be ``middle`` or ``bottom``
+- *grid* and *data* - arrange lists of data into a table layout; see
+  :ref:`Plain Text in a Table <tableGridTextPlain>` and
+  :ref:`HTML Text in a Table <tableGridTextHTML>`.
 
 
 .. _textLineOfText:
@@ -221,6 +224,14 @@ In addition, the default line width (aka *stroke_width*) has been made
 thicker for easier viewing of the small PNG images that are generated from
 the original PDF output.
 
+.. NOTE::
+
+    There are two other properties for Text that are discussed elsewhere;
+    *grid* and *data* which allow multiple texts to be easily assigned into
+    a grid-layout in a :ref:`Table <table-command>`.  For examples of these,
+    see :ref:`Plain Text in a Table <tableGridTextPlain>` and
+    :ref:`HTML Text in a Table <tableGridTextHTML>`.
+
 A number of examples also use the :ref:`Common command <the-common-command>`
 |dash| this allows shared properties to be defined once and then used by any
 number of shapes.
@@ -267,29 +278,29 @@ Example 1. Customised Text
       In this example, the use of ``wrap=True`` signifies the  use of "complex"
       multi-line text, to which various styling properties can be applied.
 
-      Complex text can have the following properties:
-
-      - *width* - width of the box in which the text appears
-      - *height* - height of the box in which the text appears
-      - *align* - can be ``left``, ``centre`` or ``right``
-      - *transform* - ``uppercase`` (``u``), ``lowercase`` (``l``) or
-        ``titlecase`` (``t``)
-      - various font related properties
-
-      The box **must** be big enough to show the text, otherwise none will be
-      displayed!
-
-      This example also shows how the text's font can be set using the ``font_name``
-      property.
-
-      .. NOTE::
-
-        If you're not using a built-in font, you **must** activate it first
-        with a ``Font`` command.
-
-        For more details see :ref:`the Font command <the-font-command>`.
-
 ===== ======
+
+Complex text can have the following properties:
+
+- *width* - width of the box in which the text appears
+- *height* - height of the box in which the text appears
+- *align* - can be ``left``, ``centre`` or ``right``
+- *transform* - ``uppercase`` (``u``), ``lowercase`` (``l``) or
+  ``titlecase`` (``t``)
+- various font related properties
+
+The box **must** be big enough to show the text, otherwise none will be
+displayed!
+
+This example also shows how the text's font can be set using the ``font_name``
+property.
+
+.. NOTE::
+
+  If you're not using a built-in font, you **must** activate it first
+  with a ``Font`` command.
+
+  For more details see :ref:`the Font command <the-font-command>`.
 
 
 Example 2. HTML-Styled Text
@@ -333,25 +344,25 @@ Example 2. HTML-Styled Text
              style="font-family: Courier; font-size: 8pt; color: blue;",
              text='HTML/CSS Courier 8pt<br/>')
 
-      In this example, the use of ``html=True`` signifies the use of "styled"
-      multi-line, HTML-formatted, text.  If the *css* property is supplied,
-      then it is not necessary to also set the *html* property.
-
-      "Styled" means that various CSS styling properties can be applied to it.
-
-      This example shows how the text's font can be set either:
-
-      - via the ``Font`` command
-      - via *style* property
-      - via the ``font-family: ...">`` embedded in the *text*; for this to
-        work, the ``Font`` command must have already been used to define
-        that font.
-
-      The last HTML text shows how the rectangular "block" that forms the
-      text boundary can itself be styled by using the various *box_*
-      properties.
-
 ===== ======
+
+In this example, the use of ``html=True`` signifies the use of "styled"
+multi-line, HTML-formatted, text.  If the *css* property is supplied,
+then it is not necessary to also set the *html* property.
+
+"Styled" means that various CSS styling properties can be applied to it.
+
+This example shows how the text's font can be set either:
+
+- via the ``Font`` command
+- via *style* property
+- via the ``font-family: ...">`` embedded in the *text*; for this to
+  work, the ``Font`` command must have already been used to define
+  that font.
+
+The last HTML text shows how the rectangular "block" that forms the
+text boundary can itself be styled by using the various *box_*
+properties.
 
 
 Example 3. Rotated Text
@@ -400,34 +411,34 @@ Example 3. Rotated Text
             text="<i>HTML text</i> - 1-by-3 - rotate 90",
             rotation=90)
 
-      This example shows how the text can be rotated using the *rotation*
-      property.
-
-      The top two examples show normal (aka "line") text rotated around
-      the mind-point of the text at the ``x`` and ``y`` location.
-
-      Be aware that even though the ``\n`` forces a line-break, the total
-      length of the line is still calculated using all the characters.
-
-      The lower two examples on the left show "text in a box" using the
-      ``wrap=True`` property.
-
-      It should be noted that the width of the
-      box is effectively also rotated, so that the width now becomes the
-      "height" (and vice-versa of course).
-
-      The lower example on the right shows "text in a box" using the
-      ``html=True`` property.
-
-      For this example, styling is via the *style*
-      property and not via the :ref:`Common command <the-common-command>`
-
-      .. IMPORTANT::
-
-        Both *wrap* and *html* text can only be rotated in increments of
-        90 (ninety) degrees!!
-
 ===== ======
+
+This example shows how the text can be rotated using the *rotation*
+property.
+
+The top two examples show normal (aka "line") text rotated around
+the mind-point of the text at the ``x`` and ``y`` location.
+
+Be aware that even though the ``\n`` forces a line-break, the total
+length of the line is still calculated using all the characters.
+
+The lower two examples on the left show "text in a box" using the
+``wrap=True`` property.
+
+It should be noted that the width of the
+box is effectively also rotated, so that the width now becomes the
+"height" (and vice-versa of course).
+
+The lower example on the right shows "text in a box" using the
+``html=True`` property.
+
+For this example, styling is via the *style*
+property and not via the :ref:`Common command <the-common-command>`
+
+.. IMPORTANT::
+
+  Both *wrap* and *html* text can only be rotated in increments of
+  90 (ninety) degrees!!
 
 
 Example 4. Wrap-styled Text
@@ -476,26 +487,27 @@ Example 4. Wrap-styled Text
              text_stroke_width=0.07,
              text="Outlined; yellow fill; text_stroke_width=0.07")
 
-      This example shows how the text can be styled using the *outlined*
-      property.
-
-      The first example shows what the text, with given font, size and color,
-      looks like without any styling applied.
-
-      The other examples show how the *outlined* property, when set to
-      ``True``, will cause the outline of the text to be drawn.
-
-      Depending on what value is set for the *fill* property, the "inside"
-      color of the text will be changed.
-
-      The last two examples show the effect of setting the *text_stroke_width*,
-      which has a default of ``0.05``, so as to make the outline stroke width
-      thicker.
-
-      The fourth example shows how this effect can be used to simulate a
-      "bold" styling for the text.
-
 ===== ======
+
+This example shows how the text can be styled using the *outlined*
+property.
+
+The first example shows what the text, with given font, size and color,
+looks like without any styling applied.
+
+The other examples show how the *outlined* property, when set to
+``True``, will cause the outline of the text to be drawn.
+
+Depending on what value is set for the *fill* property, the "inside"
+color of the text will be changed.
+
+The last two examples show the effect of setting the *text_stroke_width*,
+which has a default of ``0.05``, so as to make the outline stroke width
+thicker.
+
+The fourth example shows how this effect can be used to simulate a
+"bold" styling for the text.
+
 
 Example 5. Wrap-Aligned Text
 ++++++++++++++++++++++++++++
@@ -537,21 +549,21 @@ Example 5. Wrap-Aligned Text
              x=2.2, y=4.2,
              valign="bottom"
 
-      This example shows how the text can be styled using the *valign*
-      property.
-
-      All examples have a horizontal alignment of ``centre``.
-
-      The top row examples show what the text looks like with a *valign*
-      of ``top``.
-
-      The middle row examples show what the text looks like with a *valign*
-      of ``middle``.
-
-      The top row examples show what the text looks like with a *valign*
-      of ``bottom``.
-
 ===== ======
+
+This example shows how the text can be styled using the *valign*
+property.
+
+All examples have a horizontal alignment of ``centre``.
+
+The top row examples show what the text looks like with a *valign*
+of ``top``.
+
+The middle row examples show what the text looks like with a *valign*
+of ``middle``.
+
+The top row examples show what the text looks like with a *valign*
+of ``bottom``.
 
 
 Example 6. Custom Fonts and Fallbacks

@@ -1217,7 +1217,7 @@ PageBreak()
 
 # ---- table - styled global
 Blueprint()
-Text(common=txt, text="Table: style - global")
+Text(common=txt, text="Table: styled")
 Table(
     x=1, y=0,
     width=3, height=2.5,
@@ -1331,6 +1331,47 @@ t3 = Table(
     row_fills=["tomato", "gold", None, "lime", "pink"],
     col_fills=[None, None, "aqua"],
 )
+PageBreak()
+
+# ---- table - grid: Plain Text
+Blueprint()
+Text(common=txt, text="Table: grid data: plain text")
+
+tables = Common(
+    x=0.5, width=3, height=1.25,
+    cols=5, rows=2,
+    padding=0.05)
+tdata = [['ac','Cc','gG','D','e'], [1,2,3,4,5]]
+
+t1 = Table(y=0.25, common=tables)
+Text(grid=t1, data=tdata, align="left", valign="bottom")
+
+t2 = Table(y=1.75, common=tables)
+Text(grid=t2, data=tdata, align="right", valign="bottom")
+
+t3 = Table(y=3.25, common=tables)
+Text(grid=t3, data=tdata, align="centre", valign="centre")
+
+PageBreak()
+
+# ---- table - grid: HTML Text
+Blueprint()
+Text(common=txt, text="Table: grid data: HTML text")
+tables = Common(
+    x=0.5, width=3, height=1.25,
+    cols=4, rows=2,
+    padding=0.05)
+tdata = [
+    ['Text','other test','Smalla Text','Extended text'],
+    [1.82, 3.14, 4.04, 5.29]]
+html_text = Common(
+    box_stroke="red", box_fill="yellow",
+    box_dotted=True, box_transparency=50,
+    style="font-family: Courier; font-size: 7pt; color: blue;")
+
+t1 = Table(y=0.25, common=tables)
+Text(grid=t1, data=tdata, common=html_text)
+
 PageBreak()
 
 # ---- wave styles
@@ -1781,6 +1822,7 @@ Save(
         "shape_rotation_two",
         "shape_hatches_and_rotation",
         "table_defaults", "table_custom", "table_rows_cols", "table_cells", "table_colors",
+        "table_grid_plain", "table_grid_html",
         "perbii_styled",
         "poly_waves",
         "vertex_shapes",
