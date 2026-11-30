@@ -2060,7 +2060,8 @@ property to be set so that a number can be used for |dash| see the details for
 this is in `XX18Market Value Color`_.
 
 To draw an arrow, either use the character ``u`` for an up-arrow, or
-``d`` for a down-arrow.  The arrow will either be drawn in the default style,
+``d`` for a down-arrow, or ``l`` for a left-arrow, or ``r`` for a
+right-arrow.  The arrow will either be drawn in the default style,
 as can be seen in `Example 4. Default Arrows for Stock Market`_
 or it can reference a custom-created one, as can be seen in
 `Example 5. Custom Arrows for Stock Market`_.
@@ -2301,14 +2302,14 @@ Example 4. Default Arrows for Stock Market
             stroke_width=1,
             values_direction='se',
             values=[
-            " 0  0 90 100 110 120 135 150 170",
-            " 0 75 80  90 100 110 120 135 150,,u",
+            " 0  0 90,,l 100 110 120 135 150 170",
+            " 0 75,,l 80  90 100 110 120 135 150,,u",
             "65,,d 70 75  80  90 100 110 120 135,,u",
             "60,,d 65 70  75  80  90 100 110 120,,u",
             "55,,d 60 65  70  75  80  90,,u",
             "50,,d 55 60  65  70  75  80,,u",
             "40,,d 50 55  60  65  70,,u",
-            "30 40 50  55  60,,u",
+            "30 40,,r 50,,r  55,,r  60,,u",
             ],
         )
         XX18State(market=xga)
@@ -2325,7 +2326,8 @@ comma-separated list attached to a value, that represents that thing.
 For example, ``40,,d`` - represents the *value* ``40``, followed by nothing
 for the *color*, followed by a ``d`` to signify a *down arrow*. Similarly,
 ``70,,u`` represents the *value* ``70``, followed by nothing for the *color*,
-followed by a ``u`` to signify an *up arrow*.
+followed by a ``u`` to signify an *up arrow*. The left and right arrows are
+indicated by ``l`` and ``r``, for example ``90,,l``.
 
 
 Example 5. Custom Arrows for Stock Market

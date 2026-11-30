@@ -14,7 +14,8 @@ The grid is defined such that:
 * some cells are colored-in, with different colors in different areas
 * some cells are outlined with a thicker line of a different color
 * some cells contain an arrow; either up (on the bottom right);
-  or down (on the left)
+  or down (on the left); or left (along the bottom); or right
+  (along the top)
 
 Markets in different 18xx games have different:
 
@@ -84,6 +85,13 @@ class XX18MarketObject(CoreStateObject):
         self.arrow_up = (
             self._commons("arrow_up") or kwargs.get("arrow_up") or None
         )  # edge arrow - referenced as 'u'
+        self.arrow_left = (
+            self._commons("arrow_left") or kwargs.get("arrow_left") or None
+        )  # edge arrow - referenced as 'l'
+        self.arrow_right = (
+            self._commons("arrow_right") or kwargs.get("arrow_right") or None
+        )  # edge arrow - referenced as 'r'
+
         self.values_for_export = []  # a list-of-lists of clean values
         # ---- final check
         self.validate_settings()
@@ -135,7 +143,8 @@ class XX18MarketObject(CoreStateObject):
                 if len(acolor) != 2 and len(acolor) != 3:
                     feedback(
                         f'The color setting "{acolor}" is invalid for the XX18Market colors;'
-                        " either two or three, comma-separated values - number,color - are required.",
+                        " either two or three, comma-separated values - number,color -",
+                        " are required.",
                         True,
                         True,
                     )
@@ -167,6 +176,20 @@ class XX18MarketObject(CoreStateObject):
         if self.arrow_up and not isinstance(self.arrow_up, BaseShape):
             feedback(
                 "The arrow_up property is invalid for the XX18Market;"
+                " it must be a protograf shape.",
+                True,
+                True,
+            )
+        if self.arrow_right and not isinstance(self.arrow_right, BaseShape):
+            feedback(
+                "The arrow_right property is invalid for the XX18Market;"
+                " it must be a protograf shape.",
+                True,
+                True,
+            )
+        if self.arrow_left and not isinstance(self.arrow_left, BaseShape):
+            feedback(
+                "The arrow_left property is invalid for the XX18Market;"
                 " it must be a protograf shape.",
                 True,
                 True,
@@ -374,6 +397,8 @@ class XX18MarketObject(CoreStateObject):
         # ---- draw arrow(s)
         if cell_arrow:
             _value = _lower(cell_arrow)
+            arr_length = rect.geo.height / 2.0
+            arr_width = 1.25
             match _value:
                 case "a":
                     if not self.arrow:
@@ -388,6 +413,7 @@ class XX18MarketObject(CoreStateObject):
                     cx = (rect.geo.c.x + self.margin_left + off_x) * globals.units
                     cy = (rect.geo.c.y + self.margin_top + off_y) * globals.units
                     self.arrow.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
+                # ---- * down
                 case "d":
                     if not self.arrow_down:
                         xa = rect.geo.w.x + rect.geo.width / 10.0
@@ -401,12 +427,11 @@ class XX18MarketObject(CoreStateObject):
                             ya = rect.geo.n.y + rect.geo.height / 10.0
                         else:
                             ya = rect.geo.w.y - rect.geo.height / 10.0
-                        length = rect.geo.height / 2.0
                         Line(
                             x=xa,
                             y=ya,
-                            length=length,
-                            stroke_width=1.25,
+                            length=arr_length,
+                            stroke_width=arr_width,
                             angle=270,
                             arrow=True,
                             arrow_style="angle",
@@ -418,6 +443,7 @@ class XX18MarketObject(CoreStateObject):
                         cx = (rect.geo.c.x + self.margin_left + off_x) * globals.units
                         cy = (rect.geo.c.y + self.margin_top + off_y) * globals.units
                         self.arrow_down.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
+                # ---- * up
                 case "u":
                     if not self.arrow_up:
                         xa = rect.geo.e.x - rect.geo.width / 10.0
@@ -425,12 +451,11 @@ class XX18MarketObject(CoreStateObject):
                             ya = rect.geo.e.y + rect.geo.height / 10.0
                         else:
                             ya = rect.geo.s.y - rect.geo.height / 10.0
-                        length = rect.geo.height / 2.0
                         Line(
                             x=xa,
                             y=ya,
-                            length=length,
-                            stroke_width=1.25,
+                            length=arr_length,
+                            stroke_width=arr_width,
                             angle=90,
                             arrow=True,
                             arrow_style="angle",
@@ -441,16 +466,60 @@ class XX18MarketObject(CoreStateObject):
                         kwargs["rotation"] = getattr(self.arrow_up, "rotation", None)
                         cx = (rect.geo.c.x + self.margin_left + off_x) * globals.units
                         cy = (rect.geo.c.y + self.margin_top + off_y) * globals.units
-                        self.arrow_up.draw(
-                            _abs_cx=cx,
-                            _abs_cy=cy,
-                            use_abs_c=True,
+                        self.arrow_up.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
+                # ---- * left
+                case "l":
+                    if not self.arrow_left:
+                        ya = rect.geo.s.y - rect.geo.height / 10.0
+                        if _lower(self.values_direction) in ["sw"]:
+                            xa = rect.geo.e.x - rect.geo.height / 10.0
+                        else:
+                            xa = rect.geo.w.x + rect.geo.width / 10.0 + arr_length
+                        Line(
+                            x=xa,
+                            y=ya,
+                            length=arr_length,
+                            stroke_width=arr_width,
+                            angle=180,
+                            arrow=True,
+                            arrow_style="angle",
                         )
+                    else:
+                        off_x = getattr(self.arrow_left, "offset_x", 0.0)
+                        off_y = getattr(self.arrow_left, "offset_y", 0.0)
+                        kwargs["rotation"] = getattr(self.arrow_left, "rotation", None)
+                        cx = (rect.geo.c.x + self.margin_left + off_x) * globals.units
+                        cy = (rect.geo.c.y + self.margin_top + off_y) * globals.units
+                        self.arrow_left.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
+                # ---- * right
+                case "r":
+                    if not self.arrow_right:
+                        ya = rect.geo.n.y + rect.geo.height / 10.0
+                        if _lower(self.values_direction) in ["ne"]:
+                            xa = rect.geo.w.x - rect.geo.height / 10.0
+                        else:
+                            xa = rect.geo.e.x - rect.geo.width / 10.0 - arr_length
+                        Line(
+                            x=xa,
+                            y=ya,
+                            length=arr_length,
+                            stroke_width=arr_width,
+                            angle=0,  # default arrow direction
+                            arrow=True,
+                            arrow_style="angle",
+                        )
+                    else:
+                        off_x = getattr(self.arrow_right, "offset_x", 0.0)
+                        off_y = getattr(self.arrow_right, "offset_y", 0.0)
+                        kwargs["rotation"] = getattr(self.arrow_right, "rotation", None)
+                        cx = (rect.geo.c.x + self.margin_right + off_x) * globals.units
+                        cy = (rect.geo.c.y + self.margin_top + off_y) * globals.units
+                        self.arrow_right.draw(_abs_cx=cx, _abs_cy=cy, use_abs_c=True)
                 case None:
                     pass
                 case _:
                     feedback(
-                        f'The arrow property "{arrow}" is not valid for the XX18Market.',
+                        f'The arrow property "{cell_arrow}" is not valid for the XX18Market.',
                         True,
                         True,
                     )
