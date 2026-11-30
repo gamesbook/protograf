@@ -275,10 +275,10 @@ Example 1. Customised Text
              transform='lowercase',
              text="Times-Roman 9pt in lower case in the centre")
 
-      In this example, the use of ``wrap=True`` signifies the  use of "complex"
-      multi-line text, to which various styling properties can be applied.
-
 ===== ======
+
+In this example, the use of ``wrap=True`` signifies the  use of "complex"
+multi-line text, to which various styling properties can be applied.
 
 Complex text can have the following properties:
 

@@ -116,19 +116,17 @@ customised in a number of ways.
 
         HexHex(height=0.5)
 
-      It has the following properties that differ from the defaults:
-
-      - *height* - flat-edge to opposite flat-edge; normally a default
-        of ``1`` of each hexagon making up the grid
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *height* - flat-edge to opposite flat-edge; normally a default
+  of ``1`` of each hexagon making up the grid
 
 
 HexHex Grid with a Shape
 ========================
 `↑ <table-of-contents-hexhexg_>`_
-
-A HexHex grid can
 
 
 .. |hh3| image:: images/custom/hexhex/shape.png
@@ -148,16 +146,17 @@ A HexHex grid can
                 fill_stroke="tomato")
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins  (``2`` and ``5`` cm respectively)
-      - *height* - set hexagon height to ``1.2`` cm
-      - *rings* - set the number of rings to ``3``
-      - *shape* - the type of Shape to be drawn on the grod as well as
-        that shape's properties (in this case, a small, red Hexagon)
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins  (``2`` and ``5`` cm respectively)
+- *height* - set hexagon height to ``1.2`` cm
+- *rings* - set the number of rings to ``3``
+- *shape* - the type of Shape to be drawn on the grod as well as
+  that shape's properties (in this case, a small, red Hexagon)
+
 
 .. |hh4| image:: images/custom/hexhex/shape_pointy.png
    :width: 330
@@ -178,18 +177,18 @@ A HexHex grid can
                 orientation="pointy")
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins  (``2`` and ``5`` cm respectively)
-      - *height* - set hexagon height to ``1.1`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *shape* - the type of Shape to be drawn on the grid as well as
-        that shape's properties (in this case, a small, red, pointy
-        Hexagon)
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins  (``2`` and ``5`` cm respectively)
+- *height* - set hexagon height to ``1.1`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *shape* - the type of Shape to be drawn on the grid as well as
+  that shape's properties (in this case, a small, red, pointy
+  Hexagon)
 
 
 HexHex Grid with Numbers
@@ -215,28 +214,29 @@ HexHex Grid with Numbers
             rings=3,
             show_counter=True)
 
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *show_sequence* - set to ``True`` in order to display the
-        sequence number (starting from ``0`` in the centre)
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``6`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *show_counter* - set to ``True`` in order to display the
-        counter number (starting from ``1`` for each ring)
-
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *show_sequence* - set to ``True`` in order to display the
+  sequence number (starting from ``0`` in the centre)
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``6`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *show_counter* - set to ``True`` in order to display the
+  counter number (starting from ``1`` for each ring)
+
 
 .. |hh6| image:: images/custom/hexhex/numbered_pointy.png
    :width: 330
@@ -259,29 +259,29 @@ HexHex Grid with Numbers
             orientation="pointy",
             show_counter=True)
 
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *show_sequence* - set to ``True`` in order to display the
-        sequence number (starting from ``0`` in the centre)
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``6`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *show_counter* - set to ``True`` in order to display the
-        counter number (starting from ``1`` for each ring)
-
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *show_sequence* - set to ``True`` in order to display the
+  sequence number (starting from ``0`` in the centre)
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``6`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *show_counter* - set to ``True`` in order to display the
+  counter number (starting from ``1`` for each ring)
 
 
 HexHex Grid with Lines
@@ -315,32 +315,33 @@ HexHex Grid with Lines
             gridlines_stroke="red",
             gridlines_stroke_width=2)
 
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *gridlines* - set to ``True`` in order to display the grid lines
-
-      The upper grid also sets ``shape=None`` to turn off the display of
-      the default hexagon which is normally drawn on the grid intersections.
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``6`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *gridlines* - set to ``True`` in order to display the grid lines
-
-      The lower grid also adds additional styling for the grid: its *fill*
-      color; the *stroke* color for the lines; and the *stroke_width* for
-      the gridlines thickness.
-
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *gridlines* - set to ``True`` in order to display the grid lines
+
+The upper grid also sets ``shape=None`` to turn off the display of
+the default hexagon which is normally drawn on the grid intersections.
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``6`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *gridlines* - set to ``True`` in order to display the grid lines
+
+The lower grid also adds additional styling for the grid: its *fill*
+color; the *stroke* color for the lines; and the *stroke_width* for
+the gridlines thickness.
+
 
 .. |hh8| image:: images/custom/hexhex/lines_pointy.png
    :width: 330
@@ -371,34 +372,34 @@ HexHex Grid with Lines
             gridlines_stroke="red",
             gridlines_stroke_width=2)
 
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *gridlines* - set to ``True`` in order to display the grid lines
-
-      The upper grid also sets ``shape=None`` to turn off the display of
-      the default hexagon which is normally drawn on the grid intersections.
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``6`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``3``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *gridlines* - set to ``True`` in order to display the grid lines
-
-      The lower grid also adds additional styling for the grid: its *fill*
-      color; the *stroke* color for the lines; and the *stroke_width* for
-      the gridlines thickness.
-
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *gridlines* - set to ``True`` in order to display the grid lines
+
+The upper grid also sets ``shape=None`` to turn off the display of
+the default hexagon which is normally drawn on the grid intersections.
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``6`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``3``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *gridlines* - set to ``True`` in order to display the grid lines
+
+The lower grid also adds additional styling for the grid: its *fill*
+color; the *stroke* color for the lines; and the *stroke_width* for
+the gridlines thickness.
 
 
 HexHex Grid with Ring Layout
@@ -448,50 +449,50 @@ HexHex Grid with Ring Layout
                (3, [Yl, Br, Gr, Yl, Gr, Br]*3),
                (4, [Br, Gr, Yl, Br, Gr, Br, Yl, Gr]*3),]
         )
-            gridlines_stroke_width=2)
-
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``4``
-      - *shapes* - set the shapes to be used for each of the rings
-
-      The *shapes* property is a list of "set" values; where each set is
-      a pair of values enclosed in round brackets.  The first value is the
-      ring number and the second is a list of shapes.  In this case, the
-      shapes are defined earlier in the script (the various colored
-      ``circle`` shapes).
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``7`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``4``
-      - *shapes* - set the shapes to be used for each of the rings
-
-      The *shapes* property is a list of "set" values; where each set is
-      a pair of values enclosed in round brackets.  The first value is the
-      ring number and the second is a list of shapes.  In this case, the
-      shapes are defined earlier in the script (the various colored
-      ``hexagon`` shapes).
-
-      .. HINT::
-
-        Note the use of the ``[x]*7`` type of notation to create a list
-        with all elements repeated multiple times.
-
-        Note also that lists can be combined to form a single list by
-        using a ``+`` sign.
-
-        For example, ``[a, b]*2 + [d]*3``` results in a list that looks
-        like ``[a, b, a, b, d, d, d]``
 
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``4``
+- *shapes* - set the shapes to be used for each of the rings
+
+The *shapes* property is a list of "set" values; where each set is
+a pair of values enclosed in round brackets.  The first value is the
+ring number and the second is a list of shapes.  In this case, the
+shapes are defined earlier in the script (the various colored
+``circle`` shapes).
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``7`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``4``
+- *shapes* - set the shapes to be used for each of the rings
+
+The *shapes* property is a list of "set" values; where each set is
+a pair of values enclosed in round brackets.  The first value is the
+ring number and the second is a list of shapes.  In this case, the
+shapes are defined earlier in the script (the various colored
+``hexagon`` shapes).
+
+.. HINT::
+
+  Note the use of the ``[x]*7`` type of notation to create a list
+  with all elements repeated multiple times.
+
+  Note also that lists can be combined to form a single list by
+  using a ``+`` sign.
+
+  For example, ``[a, b]*2 + [d]*3``` results in a list that looks
+  like ``[a, b, a, b, d, d, d]``
+
 
 .. |hh0| image:: images/custom/hexhex/ring.png
    :width: 330
@@ -539,50 +540,51 @@ HexHex Grid with Ring Layout
         )
             gridlines_stroke_width=2)
 
-      The upper grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``2`` and ``3`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``4``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *shapes* - set the shapes to be used for each of the rings
-
-      The *shapes* property is a list of "set" values; where each set is
-      a pair of values enclosed in round brackets.  The first value is the
-      ring number and the second is a list of shapes.  In this case, the
-      shapes are defined earlier in the script (the various colored
-      ``circle`` shapes).
-
-      The lower grid has the following properties that differ from the
-      defaults:
-
-      - *cx* and *cy* - set the centre location of the grid relative to
-        the page margins (``4`` and ``7`` cm respectively)
-      - *height* - set hexagon height to ``0.5`` cm
-      - *rings* - set the number of rings to ``4``
-      - *orientation* - set to ``pointy`` (a vertex facing upwards)
-      - *shapes* - set the shapes to be used for each of the rings
-
-      The *shapes* property is a list of "set" values; where each set is
-      a pair of values enclosed in round brackets.  The first value is the
-      ring number and the second is a list of shapes.  In this case, the
-      shapes are defined earlier in the script (the various colored
-      ``hexagon`` shapes).
-
-      .. HINT::
-
-        Note the use of the ``[x]*7`` type of notation to create a list
-        with all elements repeated multiple times.
-
-        Note also that lists can be combined to form a single list by
-        using a ``+`` sign.
-
-        For example, ``[a, b]*2 + [d]*3``` results in a list that looks
-        like ``[a, b, a, b, d, d, d]``
-
 ===== ======
+
+The upper grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``2`` and ``3`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``4``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *shapes* - set the shapes to be used for each of the rings
+
+The *shapes* property is a list of "set" values; where each set is
+a pair of values enclosed in round brackets.  The first value is the
+ring number and the second is a list of shapes.  In this case, the
+shapes are defined earlier in the script (the various colored
+``circle`` shapes).
+
+The lower grid has the following properties that differ from the
+defaults:
+
+- *cx* and *cy* - set the centre location of the grid relative to
+  the page margins (``4`` and ``7`` cm respectively)
+- *height* - set hexagon height to ``0.5`` cm
+- *rings* - set the number of rings to ``4``
+- *orientation* - set to ``pointy`` (a vertex facing upwards)
+- *shapes* - set the shapes to be used for each of the rings
+
+The *shapes* property is a list of "set" values; where each set is
+a pair of values enclosed in round brackets.  The first value is the
+ring number and the second is a list of shapes.  In this case, the
+shapes are defined earlier in the script (the various colored
+``hexagon`` shapes).
+
+.. HINT::
+
+  Note the use of the ``[x]*7`` type of notation to create a list
+  with all elements repeated multiple times.
+
+  Note also that lists can be combined to form a single list by
+  using a ``+`` sign.
+
+  For example, ``[a, b]*2 + [d]*3``` results in a list that looks
+  like ``[a, b, a, b, d, d, d]``
+
 
 .. _other-hexhex-resources:
 

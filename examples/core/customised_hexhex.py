@@ -22,13 +22,13 @@ Text(common=txt, text="HexHex Grid START...")
 PageBreak()
 
 # ---- default
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: default")
 HexHex(height=0.5)
 PageBreak()
 
 # ---- shape
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: shape")
 hh = HexHex(
     cx=3, cy=5,
@@ -39,7 +39,7 @@ hh = HexHex(
 PageBreak()
 
 # ---- numbered
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: numbered")
 HexHex(
     cx=2, cy=3,
@@ -54,7 +54,7 @@ HexHex(
 PageBreak()
 
 # ---- lines
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: grid (lines & shape)")
 HexHex(
     cx=2, cy=3,
@@ -77,7 +77,7 @@ PageBreak()
 
 
 # ---- layout
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: ring layout")
 
 wcirc = circle(radius=0.25, fill="white")
@@ -113,7 +113,7 @@ PageBreak()
 
 
 # ---- shape  (pointy)
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex (pointy): shape")
 HexHex(
     cx=3, cy=5,
@@ -128,7 +128,7 @@ HexHex(
 PageBreak()
 
 # ---- numbered (pointy)
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex (pointy): numbered")
 HexHex(
     cx=2, cy=3,
@@ -146,7 +146,7 @@ PageBreak()
 
 
 # ---- lines (pointy)
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex: pointy grid (lines & shape)")
 HexHex(
     cx=2, cy=3,
@@ -169,7 +169,7 @@ HexHex(
 PageBreak()
 
 # ---- layout (pointy)
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="HexHex (pointy): ring layout")
 
 wcirc = circle(radius=0.25, fill="white")

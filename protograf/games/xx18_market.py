@@ -13,7 +13,8 @@ The grid is defined such that:
 * the stock value is at a specific location inside each cell
 * some cells are colored-in, with different colors in different areas
 * some cells are outlined with a thicker line of a different color
-* some cells contain an arrow; either up (on the bottom right) or down (on the left)
+* some cells contain an arrow; either up (on the bottom right);
+  or down (on the left)
 
 Markets in different 18xx games have different:
 

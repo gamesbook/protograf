@@ -228,34 +228,34 @@ embedded in :ref:`HTML Text <textHTML>`.
              </div>"""
          )
 
-      In the :ref:`HTML Text <textHTML>`, markup is used to format
-      the main text; in this case to set the *style* within a ``<div>``
-      to use a certain font family, color and size.
-
-      The top example shows how the image marker symbols ``|: ... :|`` are
-      used to reference an image called ``openmoji--fish.png`` which is set
-      to size *14*.  In addition, because the ``IconFont()`` has been set
-      to *Arial*, the character symbol of a diamond is shown when using the
-      symbol markers ``|! ... !|`` and referencing Unicode *2666*.
-
-      The lower example shows how the image marker symbols ``|; ... ;|`` are
-      used to reference an image called ``openmoji--fish.svg``. In addition,
-      because the ``IconFont()`` has now been set to *game-icons-net-20200315a*,
-      the character symbol of a shamrock |shm| is shown when using the symbol
-      markers ``|! ... !|`` and referencing  Unicode *EB73* |dash| this is
-      set to size *16* with a *green* color.
-
-      .. HINT::
-
-        The fonts used in this example can be sourced from:
-
-        - https://fonts.google.com/specimen/Quintessential
-        - https://github.com/toddfast/game-icons-net-font/tree/master/distro
-
-        The small fish image marker is part of a set available from
-        https://icon-sets.iconify.design/openmoji/
-
 ===== ======
+
+In the :ref:`HTML Text <textHTML>`, markup is used to format
+the main text; in this case to set the *style* within a ``<div>``
+to use a certain font family, color and size.
+
+The top example shows how the image marker symbols ``|: ... :|`` are
+used to reference an image called ``openmoji--fish.png`` which is set
+to size *14*.  In addition, because the ``IconFont()`` has been set
+to *Arial*, the character symbol of a diamond is shown when using the
+symbol markers ``|! ... !|`` and referencing Unicode *2666*.
+
+The lower example shows how the image marker symbols ``|; ... ;|`` are
+used to reference an image called ``openmoji--fish.svg``. In addition,
+because the ``IconFont()`` has now been set to *game-icons-net-20200315a*,
+the character symbol of a shamrock |shm| is shown when using the symbol
+markers ``|! ... !|`` and referencing  Unicode *EB73* |dash| this is
+set to size *16* with a *green* color.
+
+.. HINT::
+
+  The fonts used in this example can be sourced from:
+
+  - https://fonts.google.com/specimen/Quintessential
+  - https://github.com/toddfast/game-icons-net-font/tree/master/distro
+
+  The small fish image marker is part of a set available from
+  https://icon-sets.iconify.design/openmoji/
 
 
 Cards with Text Embedded Images and Symbols
@@ -327,21 +327,21 @@ embedded in :ref:`HTML Text <textHTML>` used in cards.
         )
         Card("all", able)
 
-      For the :ref:`HTML Text <textHTML>` *text*, the ``T()`` function
-      is used to access and display the character's *Ability* data.
-
-      This example shows how the image marker symbols ``|: ... :|`` are
-      used to reference an image called ``openmoji--fish.png`` which is set
-      to size *12*. It also shows how the image marker symbols ``|; ... ;|``
-      are used to reference an image called ``openmoji--fish.svg`` which is
-      set to size *14*.
-
-      Because the ``IconFont()`` has been set to *game-icons-net-20200315a*:
-
-      - a shamrock |shm| is shown when using the symbol
-        markers ``|! ... !|`` and referencing Unicode *EB73*; and
-      - a diamond is shown when using the symbol markers ``|! ... !|``
-        and referencing Unicode *2666* |dash| the color is set differently for
-        two different card characters.
-
 ===== ======
+
+For the :ref:`HTML Text <textHTML>` *text*, the ``T()`` function
+is used to access and display the character's *Ability* data.
+
+This example shows how the image marker symbols ``|: ... :|`` are
+used to reference an image called ``openmoji--fish.png`` which is set
+to size *12*. It also shows how the image marker symbols ``|; ... ;|``
+are used to reference an image called ``openmoji--fish.svg`` which is
+set to size *14*.
+
+Because the ``IconFont()`` has been set to *game-icons-net-20200315a*:
+
+- a shamrock |shm| is shown when using the symbol
+  markers ``|! ... !|`` and referencing Unicode *EB73*; and
+- a diamond is shown when using the symbol markers ``|! ... !|``
+  and referencing Unicode *2666* |dash| the color is set differently for
+  two different card characters.

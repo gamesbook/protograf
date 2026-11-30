@@ -35,7 +35,7 @@ Text(common=txt, text="Blueprint: style & subdivisions")
 PageBreak()
 
 # ---- dot & cross
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Dots & Crosses")
 Rhombus(cx=1, cy=5, side=1.25, dot=0.1, dot_stroke="red")
 Rhombus(cx=3, cy=5, side=1.25, cross=0.25, cross_stroke="red", cross_stroke_width=1)
@@ -46,7 +46,7 @@ Stadium(cx=3, cy=1, side=0.66, stroke="blue", cross=0.25, cross_stroke_width=1)
 PageBreak()
 
 # ---- centre placement
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Centred")
 shp_font = Common(font_size=6, stroke="red")
 Trapezoid(common=shp_font, cx=1, cy=5, heading="Trapezoid cx=1;cy=5")
@@ -57,14 +57,14 @@ Polygon(common=shp_font, cx=2, cy=1, radius=0.8, sides=7, heading="Polygon-7 cx2
 PageBreak()
 
 # ---- lines (multiple) labels
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Lines")
 Lines(x=1, x1=4, y=1, y1=1, rows=2, height=1.0, label_size=8, label="rows; ht=1.0")
 Lines(x=1, x1=1, y=3, y1=6, cols=2, width=1.5, label_size=8, label="col; wd=1.5")
 PageBreak()
 
 # ---- starfield
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="StarField: rectangle; multi-color")
 Rectangle(x=0, y=0, height=3, width=3, fill="black")
 StarField(
@@ -75,7 +75,7 @@ StarField(
     seeding=42.3)
 PageBreak()
 
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="StarField: circle; multi-size")
 Circle(x=0, y=0, radius=1.5, fill="black")
 StarField(
@@ -85,7 +85,7 @@ StarField(
     seeding=42.3)
 PageBreak()
 
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="StarField: poly; multi-color&size")
 plys = Common(x=1.5, y=1.4, sides=10, radius=1.5)
 Polygon(common=plys, fill="black")
@@ -98,7 +98,7 @@ StarField(
 PageBreak()
 
 # ---- sectors
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Sectors: 3 with same centre")
 sctm = Common(cx=2, cy=3, radius=2, fill="black", angle_width=43,)
 Sector(common=sctm, angle_start=40)
@@ -120,7 +120,7 @@ DotGrid(stroke="darkgray",
 PageBreak()
 
 # ---- dotgrid - rows & cols
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="DotGrid: rows&cols")
 DotGrid(stroke="darkgray",
         width=0.5, height=0.5,
@@ -129,7 +129,7 @@ DotGrid(stroke="darkgray",
 PageBreak()
 
 # ---- arc
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Arc: 'inside' square & nested")
 Rectangle(x=1, y=1, height=2, width=2, dot=0.02,
           stroke="red", fill=None,
@@ -139,7 +139,7 @@ Arc(cx=1, cy=6, radius=2, nested=6, angle_start=15, angle_width=60)
 PageBreak()
 
 # ---- stadium edges
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Stadium: edges")
 Stadium(x=0, y=1, height=1, width=1, edges='n', fill="tan", label="north")
 Stadium(x=3, y=1, height=1, width=1, edges='s', fill="tan", label="south")
@@ -148,7 +148,7 @@ Stadium(x=3, y=4, height=1, width=1, edges='w', fill="tan", label="west")
 PageBreak()
 
 # ---- trapezoid flip
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Trapezoid: flip")
 Trapezoid(
     x=1, y=2,
@@ -159,13 +159,13 @@ Trapezoid(
 PageBreak()
 
 # ---- chord
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Chord: 135 to 45 degrees")
 Chord(shape=Circle(radius=1, fill=None), angle=135, angle1=45, label="chord")
 PageBreak()
 
 # ---- cross - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Cross: customised")
 crs = Common(height=1.8, width=1.2, arm_fraction=0.70)
 Cross(stroke_width=1, stroke="red", fill="gold")
@@ -179,7 +179,7 @@ Cross(cx=1, cy=5, common=crs, rotation=45)
 PageBreak()
 
 # ---- polygon radii
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polygon: radii (default & custom)")
 Polygon(cx=2, cy=4, sides=8, radius=1, radii="1,3,7")
 Polygon(
@@ -189,7 +189,7 @@ Polygon(
 PageBreak()
 
 # ---- polygon perbii
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polygon: perbii (default & custom)")
 Polygon(cx=2, cy=4, sides=8, radius=1, perbii='*')
 Polygon(
@@ -200,7 +200,7 @@ Polygon(
 PageBreak()
 
 # ---- polygon slices
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polygon: slices")
 Polygon(
     cx=2, cy=3, sides=8, radius=1,
@@ -209,7 +209,7 @@ Polygon(
 PageBreak()
 
 # ---- date formats
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Today: format and styles")
 dtext = Common(x=0.25, align="left", font_size=8)
 Text(common=dtext, y=1, text="1.  "+Today())
@@ -220,7 +220,7 @@ Text(common=dtext, y=5, text="5.  "+Today(details="datetime", style="eur"))
 PageBreak()
 
 # ---- rotation - image
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: scaling + rotation")
 Image("sholes_typewriter.png",
       width=2, height=2,
@@ -237,7 +237,7 @@ Image("noun-typewriter-3933515.svg",
 PageBreak()
 
 # ---- rotation - rhombus
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rhombus: red => rotation 60\u00B0")
 Rhombus(cx=2, cy=3, width=1.5, height=2*equilateral_height(1.5), dot=0.06,
         fill=None, stroke="black")
@@ -246,7 +246,7 @@ Rhombus(cx=2, cy=3, width=1.5, height=2*equilateral_height(1.5), dot=0.03,
 PageBreak()
 
 # ---- rotation - stadium
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Stadium: red => rotation 60\u00B0")
 Stadium(cx=2, cy=3, width=1.25, height=2, dot=0.06)
 Stadium(cx=2, cy=3, width=1.25, height=2,
@@ -254,7 +254,7 @@ Stadium(cx=2, cy=3, width=1.25, height=2,
 PageBreak()
 
 # ---- slices - rhombus
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rhombus: slices")
 Rhombus(cx=2, cy=3, height=3, width=2,
         slices=["red", "blue", "gold", "aqua"],
@@ -274,7 +274,7 @@ Rhombus(cx=1, cy=5, height=2, width=1,
 PageBreak()
 
 # ---- rotation - polygon
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polygon: rotation")
 poly6 = Common(fill=None, sides=6, diameter=1, stroke_width=1)
 Polygon(common=poly6, cy=1, cx=1.0, label="0")
@@ -285,7 +285,7 @@ Polygon(common=poly6, cy=5, cx=3.0, rotation=60, label="60")
 PageBreak()
 
 # ---- polygon sizes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polygon: sizes")
 Polygon(cx=1, cy=5, sides=7, radius=1, label="Seven")
 Polygon(cx=2, cy=3, sides=6, radius=1, label="Six")
@@ -293,7 +293,7 @@ Polygon(cx=3, cy=1, sides=5, radius=1, label="Five")
 PageBreak()
 
 # ---- grid - cols and rows
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Grid: gray; 3x4; thick')
 Grid(x=0.5, y=0.5, cols=3, rows=4, height=1.25, width=1,
      stroke="gray", stroke_width=1,
@@ -301,7 +301,7 @@ Grid(x=0.5, y=0.5, cols=3, rows=4, height=1.25, width=1,
 PageBreak()
 
 # ---- grid - ignore_margins
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Grid: ignore margins')
 Grid(x=0, y=0,
      height=0.9, width=1,
@@ -311,7 +311,7 @@ Grid(x=0, y=0,
 PageBreak()
 
 # ---- grid - omit edges
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Grid: omit edges')
 Grid(x=0.5, y=0.5, rows=3, cols=3,
      side=0.5, stroke_width=0.5,
@@ -332,20 +332,20 @@ Grid(x=2.5, y=4.5, rows=3, cols=3,
 PageBreak()
 
 # ---- bezier - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Bezier line")
 Bezier(x=0, y=1, x1=4, y1=3, x2=3, y2=4, x3=4, y3=6, stroke_width=1)
 PageBreak()
 
 # ---- ellipse - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Ellipse: centre; tall")
 Ellipse(cx=2, cy=3, width=3, height=4, dot=0.1)
 PageBreak()
 
 
 # ---- ellipse - radii
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Ellipse: radii (styled & offset)")
 Ellipse(
     x=1, y=1,
@@ -375,7 +375,7 @@ Ellipse(
 PageBreak()
 
 # ---- ellipse - radii_labels
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Ellipse: radii labels")
 Ellipse(
     cx=1, cy=5,
@@ -403,25 +403,25 @@ Ellipse(
 PageBreak()
 
 # ---- rectangle - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangle: centre; tall")
 Rectangle(cx=2, cy=3, width=3, height=4, dot=0.1)
 PageBreak()
 
 # ---- square - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Square: centre; dot")
 Square(cx=2, cy=3, side=3, dot=0.1)
 PageBreak()
 
 # ---- trapezoid - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Trapezoid: centre; dot")
 Trapezoid(cx=2, cy=3, width=3, top=2, height=4, flip='s', dot=0.1)
 PageBreak()
 
 # ---- image - base
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: default")
 Image("sholes_typewriter.png")
 PageBreak()
@@ -473,7 +473,7 @@ Star(cx=3, cy=5, radius=1,
 PageBreak()
 
 # ---- star_slices
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Star: slices")
 Star(cx=2, cy=1, radius=1,
      rays=4,
@@ -586,13 +586,13 @@ Rectangles(rows=4, cols=2, width=1.5, height=1.25, dotted=True, fill="chartreuse
 PageBreak()
 
 # ---- rhombus - custom
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rhombus: centre; dot")
 Rhombus(cx=2, cy=3, width=2, height=3, dot=0.1)
 PageBreak()
 
 # ---- rhombus - borders
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rhombus: borders")
 Rhombus(cx=2, cy=3, width=2, height=3, stroke_width=1.9,
     borders=[
@@ -605,7 +605,7 @@ Rhombus(cx=2, cy=3, width=2, height=3, stroke_width=1.9,
 PageBreak()
 
 # ---- rhombus - hatches
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rhombus: hatches")
 Rhombus(cx=2, cy=2, width=1.5, height=2, stroke_width=2,
     hatches="ne sw",
@@ -619,7 +619,7 @@ Rhombus(cx=2, cy=5, width=1.5, height=2, stroke_width=2,
 PageBreak()
 
 # ---- trapezoid - borders
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Trapezoid: borders")
 Trapezoid(
     cx=2, cy=3,
@@ -634,7 +634,7 @@ Trapezoid(
 PageBreak()
 
 # ---- arrow - sizes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Arrow: sizes")
 Arrow(x=1, y=5, height=1, width=0.5, head_height=0.5, head_width=0.75)
 Arrow(x=2, y=5, height=1, width=0.5, head_height=0.5, head_width=0.75, tail_width=0.75,
@@ -650,7 +650,7 @@ Arrow(x=3, y=3, height=1, width=0.5, head_height=0.5, head_width=0.5, tail_notch
 PageBreak()
 
 # ---- arrow - rotate, text
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Arrow: dot, cross, text & rotation")
 Arrow(x=1, y=5.5, title="The Arrow", heading="An arrow", dot=0.1, cross=0.5)
 Arrow(x=2.5, y=3, title="0\u00B0", dot=0.15, dotted=True)
@@ -797,7 +797,7 @@ Polyline(
 PageBreak()
 
 # ---- centred shapes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Centred Shape")
 small_star = star(radius=0.25)
 Hexagon(x=0.5, y=0.5, height=1, centre_shape=small_star)
@@ -809,7 +809,7 @@ Triangle(cx=3, cy=5, side=1.25, centre_shape=small_star)
 PageBreak()
 
 # ---- centre shape - move
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Centred Shape: move + double")
 small_star = star(radius=0.25)
 small_circle = circle(radius=0.33, fill="gray", centre_shape=small_star)
@@ -823,7 +823,7 @@ Hexagon(x=1, y=3, height=2,
 PageBreak()
 
 # ---- centred shapes - customised
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Centre shape: customised")
 Rectangle(x=0, y=1, side=1,
           centre_shape=polygon(
@@ -877,7 +877,7 @@ Rectangle(x=3, y=4, side=1,
 PageBreak()
 
 # ---- Centred Shapes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Centred Shapes (with offsets)")
 small_dot = dot(dot_width=4, fill="red")
 big_dot = dot(dot_width=8)
@@ -891,7 +891,7 @@ PageBreak()
 
 
 # ---- QR Code
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="QR Code")
 QRCode('qrcode1.png', text="Help")
 QRCode(
@@ -906,7 +906,7 @@ QRCode(
 PageBreak()
 
 # ---- image - sliced
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: sliced")
 Image("sholes_typewriter.png", sliced='l',
       width=1, height=3, x=0, y=0)
@@ -923,7 +923,7 @@ Image("sholes_typewriter.png", sliced='b',
 PageBreak()
 
 # ---- image - label heading title
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: label, heading, title")
 Rectangle(width=2.26, height=2, x=1, y=0.5,
           dotted=True, fill="silver")
@@ -941,7 +941,7 @@ Image("sholes_typewriter.png",
 PageBreak()
 
 # ---- image - operations
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: operations")
 image_file = "fantasy-forest-with-old-bridges.png"
 Image(image_file,
@@ -980,7 +980,7 @@ Image(image_file,
 PageBreak()
 
 # ---- image - align
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: align")
 rdot = Common(fill_stroke="red", radius=0.05)
 image_file = "fantasy-forest-with-old-bridges.png"
@@ -1024,7 +1024,7 @@ Circle(common=rdot, cx=3, cy=5)
 PageBreak()
 
 # ---- image - auto_frame
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: auto_frame")
 img_file = "fantasy-forest-with-old-bridges-crop.jpg"
 rred = Common(
@@ -1038,7 +1038,7 @@ Rectangle(x=2, y=3, label="H", common=rred)
 PageBreak()
 
 # ---- image - alterations
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: alterations")
 allim = Common(
     width=2, height=2,
@@ -1095,7 +1095,7 @@ Image("fantasy-forest-with-old-bridges.png",
 PageBreak()
 
 # ---- image - resize and fit
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Image: Fit & Resize")
 
 allim = Common(label_stroke="red")
@@ -1139,7 +1139,7 @@ Image("fantasy-forest-with-old-bridges.png",
 PageBreak()
 
 # ---- shape rotation I
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rotation I (cross & label)")
 props = Common(
     stroke="black",
@@ -1154,7 +1154,7 @@ Ellipse(cx=3, cy=1, height=1, width=1.5, common=props, label="ellipse")
 PageBreak()
 
 # ---- shape rotation II
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rotation II (cross & label)")
 props = Common(
     stroke="black",
@@ -1173,7 +1173,7 @@ Triangle(x=2.5, y=5.5, side=1, height=1.5, common=props, label="tri:isos")
 PageBreak()
 
 # ---- shape hatches-and-rotation
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hatches & Rotate")
 htch = Common(
     fill='lightgray', stroke=None,
@@ -1209,14 +1209,14 @@ Rhombus(
 PageBreak()
 
 # ---- table - defaults
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: defaults")
 Table(cols=2, rows=2)
 Table(y=2.5, width=3, height=2, cols=3, rows=4)
 PageBreak()
 
 # ---- table - styled global
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: styled")
 Table(
     x=1, y=0,
@@ -1235,7 +1235,7 @@ Table(
 PageBreak()
 
 # ---- table - styled rows and cols
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: style - rows and cols")
 t1 = Table(
     x=0.5, y=0.5,
@@ -1259,7 +1259,7 @@ t2 = Table(
 PageBreak()
 
 # ---- table - location by cell
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: cell: image, text and shape")
 tt = Table(
     x=0.25, y=1,
@@ -1304,7 +1304,7 @@ Hexagon(cxy=tt.C4.c, side=0.25, fill="aqua")
 PageBreak()
 
 # ---- table - color rows and columns
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: row and col colors")
 t1 = Table(
     x=0.5, y=0.5,
@@ -1334,7 +1334,7 @@ t3 = Table(
 PageBreak()
 
 # ---- table - grid: Plain Text
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: grid data: plain text")
 
 tables = Common(
@@ -1355,7 +1355,7 @@ Text(grid=t3, data=tdata, align="centre", valign="centre")
 PageBreak()
 
 # ---- table - grid: HTML Text
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Table: grid data: HTML text")
 tables = Common(
     x=0.5, width=3, height=1.25,
@@ -1375,7 +1375,7 @@ Text(grid=t1, data=tdata, common=html_text)
 PageBreak()
 
 # ---- wave styles
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Wave Styles")
 
 Line(
@@ -1421,7 +1421,7 @@ Hexagon(
 PageBreak()
 
 # ---- poly wave styles
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Poly... waves")
 Polyshape(
     points=[(1, 2), (1, 1), (2, 0), (3, 1), (3, 2)],
@@ -1436,7 +1436,7 @@ Polyline(points='1,5 1,6 2,6 4,5',
 PageBreak()
 
 # ---- vertex shapes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Vertex Shapes")
 Rectangle(
     cx=1, cy=1,
@@ -1474,7 +1474,7 @@ Star(
 PageBreak()
 
 # ---- radii shapes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Radii shapes")
 ccom = Common(radius=0.15, fill="gold", label_size=6)
 Hexagon(
@@ -1541,7 +1541,7 @@ Circle(
 PageBreak()
 
 # ---- perbii shapes
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Perbii shapes")
 ccom = Common(radius=0.15, fill="gold", label_size=6)
 Hexagon(
@@ -1601,7 +1601,7 @@ Triangle(
 PageBreak()
 
 # ---- pod: custom 1
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Pod: customised #1")
 Pod()
 Pod(cx=3, cy=1,
@@ -1617,7 +1617,7 @@ Pod(cx=2, cy=5,
 PageBreak()
 
 # ---- pod: custom 2
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Pod: customised #2")
 Pod(cx=2, cy=1,
     length=2,
@@ -1645,7 +1645,7 @@ PageBreak()
 # ---- band - custom
 notation = Common()
 
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Band: Custom")
 
 Band(
@@ -1692,7 +1692,7 @@ Dot(cxy=bnd.geo.c, fill="green", dot_width=5)
 PageBreak()
 
 # ---- band - text
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Band: Text")
 bnd = Common(
     radius=1, height=0.5,
@@ -1734,7 +1734,7 @@ Band(
 PageBreak()
 
 # ---- band - lanes & sections
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Band: Lanes & Sections")
 bnd = Common(
     radius=1.5, height=1,

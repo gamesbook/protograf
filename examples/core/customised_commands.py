@@ -22,7 +22,7 @@ Text(common=txt, text="Commands START...")
 PageBreak()
 
 # ---- loop and if
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Loop and If")
 for count in range(1, 5):
     if count < 3:
@@ -38,7 +38,7 @@ def capitol(a=0, b=1, c="red"):
               notch_y=0.1, notch_x=0.5, notch_directions="nw ne",)
     Triangle(cx=a+1, cy=b-0.5, side=0.25, fill_stroke=c)
 
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Function")
 capitol()
 capitol(a=1, b=3, c="gold")
@@ -46,7 +46,7 @@ capitol(a=2, b=5, c="chartreuse")
 PageBreak()
 
 # ---- Font
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Font Command")
 Font("Helvetica", size=9, stroke="gold")
 Text(text="Helvetica 9pt gold", x=0, y=1, align="left")
@@ -59,7 +59,7 @@ Text(text="Arial 12pt black", x=0, y=4, align="left")
 PageBreak()
 
 # ---- defaults
-Blueprint()
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Defaults")
 def1 = Default(radius=0.75, fill="gold", stroke_width=4)
 def2 = Default(label="ne", label_size=24, stroke_width=2)

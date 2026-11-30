@@ -143,13 +143,7 @@ Example 2. Grid and Margin Display
    :width: 330
 
 ===== ======
-|cr1| Here is an example of a customised ``Create`` command, for an A8-sized
-      page in portrait mode, with margins being 0.5 cm each. A thin grid with
-      a spacing of 0.25 cm and a thicker/darker grid with a spacing of 1.0 cm
-      are both displayed, and the margins are shown as dotted lines.
-
-      This type of setup is useful when working on a design but is typically
-      not shown as part of a final product.
+|cr1| Below is an example of a customised ``Create`` command.
 
       .. code:: python
 
@@ -164,6 +158,14 @@ Example 2. Grid and Margin Display
         )
 
 ===== ======
+
+This is an example of a customised ``Create`` command, for an A8-sized
+page in portrait mode, with margins being 0.5 cm each. A thin grid with
+a spacing of 0.25 cm and a thicker/darker grid with a spacing of 1.0 cm
+are both displayed, and the margins are shown as dotted lines.
+
+This type of setup is useful when working on a design but is typically
+not shown as part of a final product.
 
 .. _pagebreak-command:
 

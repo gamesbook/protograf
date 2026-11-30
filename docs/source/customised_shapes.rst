@@ -37,12 +37,12 @@ Overview
 `↑ <table-of-contents-custom_>`_
 
 To make it easier to see where and how a shape has been drawn, most of these
-examples have been created with a background grid (which
-:doc:`protograf <index>` refers to as a `Blueprint`_ shape) added to the page
-|dash| a small A8 "business card" size |dash| for cross-reference. In addition,
-the default Blueprint line width (aka *stroke_width*) has been made thicker
-for easier viewing of the small PNG images that were generated from the
-original PDF output.
+examples have been created with a background grid |dash| which
+:doc:`protograf <index>` refers to as a `Blueprint`_ shape  |dash| added to the
+page |dash| a small A8 "business card" size |dash| for cross-reference.
+In addition, the default Blueprint line width (aka *stroke_width*) has been
+made thicker for easier viewing of the small PNG images that were generated
+from the original PDF output, and a *frame* added to offset the image.
 
 A number of examples also use the :ref:`Common command <the-common-command>`
 |dash| this allows shared properties to be defined once and then used by any
@@ -83,6 +83,8 @@ customised with the following properties:
   of grid numbers will be drawn
 - *edges_x* - the number set for this determines where a vertical line
   of grid numbers will be drawn
+- *frame* - a line, of the points thickness supplied, is drawn in the
+  chosen *style* color, around the edge of the page
 
 Examples showing how the Blueprint can be styled are described below.
 
@@ -116,17 +118,17 @@ Subdivisions
 
           Blueprint(subdivisions=5, stroke_width=0.5)
 
-      It has the following properties set:
-
-      - *subdivisions* - ``5`` thinner lines between each pair of primary lines
-      - *stroke_width* - set to ``0.5`` |dash| thicker and more visible
-
-      .. NOTE::
-
-          *subdivisions* are **not** numbered and are automatically
-          drawn with a thinner line in a *dotted* style.
-
 ===== ======
+
+It has the following properties set:
+
+- *subdivisions* - ``5`` thinner lines between each pair of primary lines
+- *stroke_width* - set to ``0.5`` |dash| thicker and more visible
+
+.. NOTE::
+
+    *subdivisions* are **not** numbered and are automatically
+    drawn with a thinner line in a *dotted* style.
 
 
 .. _blueSubDash:
@@ -149,19 +151,19 @@ Subdivisions - Dashed
               subdivisions=5,
               subdivisions_dashed=[0.2, 0.1])
 
-      It has the following properties set:
-
-      - *stroke_width* - set to ``0.5`` |dash| thicker and more visible
-      - *subdivisions* - ``5`` thinner lines between each pair of primary lines
-      - *subdivisions_dashed* - a list with the length of the dash followed by
-        the length of the space between two dashes - ``2`` and ``1`` mm.
-
-      .. NOTE::
-
-          *subdivisions* are **not** numbered and are automatically
-          drawn with a thinner line using the dash settings.
-
 ===== ======
+
+It has the following properties set:
+
+- *stroke_width* - set to ``0.5`` |dash| thicker and more visible
+- *subdivisions* - ``5`` thinner lines between each pair of primary lines
+- *subdivisions_dashed* - a list with the length of the dash followed by
+  the length of the space between two dashes - ``2`` and ``1`` mm.
+
+.. NOTE::
+
+    *subdivisions* are **not** numbered and are automatically
+    drawn with a thinner line using the dash settings.
 
 .. _blueStyleBlue:
 
@@ -180,12 +182,12 @@ Style - Blue
 
           Blueprint(style='blue')
 
-      It has the following properties set:
-
-      - *style* - set to ``blue``; this affects both the line and the
-        background colors
-
 ===== ======
+
+It has the following properties set:
+
+- *style* - set to ``blue``; this affects both the line and the
+  background colors
 
 .. _blueStyleGreen:
 
@@ -204,12 +206,12 @@ Style - Green
 
           Blueprint(style='green')
 
-      It has the following properties set:
-
-      - *style* - set to `green`; this affects both the line and the background
-        colors
-
 ===== ======
+
+It has the following properties set:
+
+- *style* - set to `green`; this affects both the line and the background
+  colors
 
 .. _blueStyleGray:
 
@@ -228,12 +230,12 @@ Style - Gray
 
           Blueprint(style='gray')
 
-      It has the following properties set:
-
-      - *style* - set to ``gray``; this affects both the line and the background
-        colors
-
 ===== ======
+
+It has the following properties set:
+
+- *style* - set to ``gray``; this affects both the line and the background
+  colors
 
 .. _blueStroke:
 
@@ -252,12 +254,12 @@ Stroke
 
           Blueprint(stroke_width=1, stroke="red")
 
-      It has the following properties set:
-
-      - *stroke* - set to ``red`` for the grid line color
-      - *stroke_width* - set to ``1`` |dash| thicker and more visible
-
 ===== ======
+
+It has the following properties set:
+
+- *stroke* - set to ``red`` for the grid line color
+- *stroke_width* - set to ``1`` |dash| thicker and more visible
 
 .. _blueFill:
 
@@ -276,15 +278,15 @@ Fill
 
           Blueprint(style="gray", stroke="purple")
 
-      It has the following properties set:
-
-      - *style* - see `Style: Gray <blueStyleGray_>`_ above
-      - *stroke* - set to ``purple`` to changes the grid line color
-
-      **Note**: changes to line stroke, and line and fill color, will
-      override the defaults for a chosen style.
-
 ===== ======
+
+It has the following properties set:
+
+- *style* - see `Style: Gray <blueStyleGray_>`_ above
+- *stroke* - set to ``purple`` to changes the grid line color
+
+**Note**: changes to line stroke, and line and fill color, will
+override the defaults for a chosen style.
 
 .. _blueFrame:
 
@@ -303,11 +305,11 @@ Frame
 
           Blueprint(frame=1)
 
-      It has the following properties set:
-
-      - *frame* - sets the point width  of a line drawn around the page edge
-
 ===== ======
+
+It has the following properties set:
+
+- *frame* - sets the point width  of a line drawn around the page edge
 
 .. _blueDec:
 

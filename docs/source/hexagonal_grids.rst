@@ -61,6 +61,7 @@ customised in a number of ways.
 - `Offset <rectHGOffset_>`_
 - `Radii <rectHGRadii_>`_
 
+
 .. _rectHGRowsCols:
 
 Rows and Columns
@@ -81,14 +82,14 @@ Rows and Columns
             rows=3, cols=3
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
 
 
 .. |rr2| image:: images/custom/hexagonal_grid/rect_basic_pointy.png
@@ -116,6 +117,7 @@ Rows and Columns
         each hexagon
 
 ===== ======
+
 
 .. _rectHGCoords:
 
@@ -166,31 +168,31 @@ Most coordinate property names are prefixed with ``coord_``.
             coord_separator='::',
         )
 
-      Each has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *coord_elevation* can be ``top``, ``middle`` or ``bottom`` to set
-        the vertical position of the coordinates text; the horizontal
-        always matches to the hexagon's centre
-
-      The white grid also has:
-
-      - *coord_prefix* - this is text that appears before the row and column
-        values are shown (to their left)
-      - *coord_suffix* - this is text that appears after the row and column
-        values are shown (to their right)
-
-      The green grid also has:
-
-      - *coord_type_x* - ``upper`` displays the column (x-value) as an
-        uppercase letter
-      - *coord_separator* - can be any text used that must be displayed between
-        the row and column values; in this case it is two colons ``::``
-
 ===== ======
+
+Each has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *coord_elevation* can be ``top``, ``middle`` or ``bottom`` to set
+  the vertical position of the coordinates text; the horizontal
+  always matches to the hexagon's centre
+
+The white grid also has:
+
+- *coord_prefix* - this is text that appears before the row and column
+  values are shown (to their left)
+- *coord_suffix* - this is text that appears after the row and column
+  values are shown (to their right)
+
+The green grid also has:
+
+- *coord_type_x* - ``upper`` displays the column (x-value) as an
+  uppercase letter
+- *coord_separator* - can be any text used that must be displayed between
+  the row and column values; in this case it is two colons ``::``
 
 .. |rc2| image:: images/custom/hexagonal_grid/rect_coords_pointy.png
    :width: 330
@@ -221,31 +223,32 @@ Most coordinate property names are prefixed with ``coord_``.
             coord_separator='::',
         )
 
-      Each has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *orientation* set to ``pointy`` to have hexagons with pointed tops
-      - *coord_elevation* can be ``top``, ``middle`` or ``bottom`` to set
-        the vertical position of the coordinate text
-
-      The white grid also has:
-
-      - *coord_prefix* - this is text that appears before the row and column
-        values are shown (to their left)
-      - *coord_suffix* - this is text that appears after the row and column
-        values are shown (to their right)
-
-      The green grid also has:
-
-      - *coord_type_x* - ``upper`` displays the column (x-value) as an
-        uppercase letter
-      - *coord_separator* - can be any text used that must be displayed between
-        the row and column values; in this case it is two colons ``::``
-
 ===== ======
+
+Each has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *orientation* set to ``pointy`` to have hexagons with pointed tops
+- *coord_elevation* can be ``top``, ``middle`` or ``bottom`` to set
+  the vertical position of the coordinate text
+
+The white grid also has:
+
+- *coord_prefix* - this is text that appears before the row and column
+  values are shown (to their left)
+- *coord_suffix* - this is text that appears after the row and column
+  values are shown (to their right)
+
+The green grid also has:
+
+- *coord_type_x* - ``upper`` displays the column (x-value) as an
+  uppercase letter
+- *coord_separator* - can be any text used that must be displayed between
+  the row and column values; in this case it is two colons ``::``
+
 
 .. _rectHGCaltrops:
 
@@ -272,17 +275,17 @@ a set of three small lines; these replace the normal edge of the hexagon.
             caltrops=0.15,
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *dot* draws a small dot (of size ``0.04``) in the centre of a
-        hexagon
-      - *caltrops* - length of the caltrop lines
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *dot* draws a small dot (of size ``0.04``) in the centre of a
+  hexagon
+- *caltrops* - length of the caltrop lines
 
 
 .. |rp2| image:: images/custom/hexagonal_grid/rect_caltrops_pointy.png
@@ -303,21 +306,22 @@ a set of three small lines; these replace the normal edge of the hexagon.
             caltrops_invert=True,
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *orientation* set to ``pointy`` to have hexagons with pointed tops
-      - *dot* draws a small dot (of size ``0.04``) in the centre of the
-        hexagon
-      - *caltrops* - size of the caltrop lines
-      - *caltrops_invert* - if set to ``True``, this will cause the caltrops
-        line to be drawn in the middle between the hexagon vertices; with
-        no lines drawn touching those vertices
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *orientation* set to ``pointy`` to have hexagons with pointed tops
+- *dot* draws a small dot (of size ``0.04``) in the centre of the
+  hexagon
+- *caltrops* - size of the caltrop lines
+- *caltrops_invert* - if set to ``True``, this will cause the caltrops
+  line to be drawn in the middle between the hexagon vertices; with
+  no lines drawn touching those vertices
+
 
 .. _rectHGHidden:
 
@@ -353,33 +357,34 @@ when a grid is designed for a scenario where not all hexagons are needed.
             hidden=[(1, 2), (1, 3), (3, 2), (3, 3)]
         )
 
-      Each has the following properties that differ from the defaults:
-
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-
-      In the **white** flat grid:
-
-      - *hidden* - a string of row and column numbers
-
-      The pairs of comma-delimited row and column numbers are each separated
-      by a space.
-
-      In this example, the second row hexagon is hidden in both first and
-      second columns.
-
-      In the **green** pointy grid:
-
-      - *hidden* - a list (``[`` to ``]``) of row and column numbers
-
-      The row and column numbers are in the form of one or more sets; with
-      each pair enclosed by round brackets.
-
-      In this example, the second and third columns are hidden in both the
-      first and the third row.
-
 ===== ======
+
+Each has the following properties that differ from the defaults:
+
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+
+In the **white** flat grid:
+
+- *hidden* - a string of row and column numbers
+
+The pairs of comma-delimited row and column numbers are each separated
+by a space.
+
+In this example, the second row hexagon is hidden in both first and
+second columns.
+
+In the **green** pointy grid:
+
+- *hidden* - a list (``[`` to ``]``) of row and column numbers
+
+The row and column numbers are in the form of one or more sets; with
+each pair enclosed by round brackets.
+
+In this example, the second and third columns are hidden in both the
+first and the third row.
+
 
 .. _rectHGOffset:
 
@@ -418,19 +423,20 @@ Offset
             coord_prefix='c',
         )
 
-      Each has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *hex_offset* - if ``even``, then every even column |dash| for a flat
-        grid |dash| or every even row |dash| for a pointy grid |dash| is
-        offset by one-half hexagon from those on either side
-      - *coord_...* - various settings to control the appearance of the
-        `hexagon coordinates <rectHGCoords_>`_
-
 ===== ======
+
+Each has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *hex_offset* - if ``even``, then every even column |dash| for a flat
+  grid |dash| or every even row |dash| for a pointy grid |dash| is
+  offset by one-half hexagon from those on either side
+- *coord_...* - various settings to control the appearance of the
+  `hexagon coordinates <rectHGCoords_>`_
+
 
 .. _rectHGRadii:
 
@@ -463,20 +469,20 @@ Radii
             radii="e nw sw",
         )
 
-      Each has the following properties that differ from the defaults:
-
-      - *side* - length of each side of a hexagon in the grid
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *rows* - number of rows  in the grid
-      - *cols* - number of columns in the grid
-      - *hex_offset* determines which columns are shifted (odd for the
-        black grid and even for the red grid)
-      - *radii* - as described for a
-        :ref:`customised hexagon <hexIndex>`, this will
-        create lines running from each hexagon centre to the vertices, as
-        define by the directions specified
-
 ===== ======
+
+Each has the following properties that differ from the defaults:
+
+- *side* - length of each side of a hexagon in the grid
+- *x* and *y* are used to set the upper-left corner of the grid
+- *rows* - number of rows  in the grid
+- *cols* - number of columns in the grid
+- *hex_offset* determines which columns are shifted (odd for the
+  black grid and even for the red grid)
+- *radii* - as described for a
+  :ref:`customised hexagon <hexIndex>`, this will
+  create lines running from each hexagon centre to the vertices, as
+  define by the directions specified
 
 
 .. _circIndex:
@@ -494,6 +500,7 @@ used for the circular grid: coordinates; caltrops; radii and hidden hexagons.
 
 - `Basic <circBasic_>`_
 - `Nested Shapes <circNested_>`_
+
 
 .. _circBasic:
 
@@ -517,16 +524,17 @@ Basic
             hex_layout="circle",
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *height* - side-to-side height of a hexagon in the grid
-      - *sides* - number of hexagons running along each "edge" of the
-        grid - there are six sides in all
-      - *fill* - color used for area of each hexagon in the grid
-      - *hex_layout* is set to ``circle`` to create the circular effect
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *x* and *y* are used to set the upper-left corner of the grid
+- *height* - side-to-side height of a hexagon in the grid
+- *sides* - number of hexagons running along each "edge" of the
+  grid - there are six sides in all
+- *fill* - color used for area of each hexagon in the grid
+- *hex_layout* is set to ``circle`` to create the circular effect
+
 
 .. _circNested:
 
@@ -554,25 +562,25 @@ Nested Shapes
                 height=0.6, stroke_width=2),
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *x* and *y* - the upper-left corner of the grid
-      - *height* - the side-to-side height of a hexagon in the grid
-      - *sides* - the number of hexagons running along each "edge" of the
-        grid; there are six edges in all
-      - *fill* - color used for area of each hexagon in the grid
-      - *hex_layout* is set to ``circle`` to create a circular grid
-      - *centre_shape* - a shape that will appear inside all hexagons
-
-      The centre point of the *centre_shape* aligns with the centre of the
-      hexagon.
-
-      The location of the *centre_shape* will match that of the hexagon
-      within which it is "nested"; in this case its size is smaller
-      |dash| ``0.6`` is less than ``0.75`` |dash| so there is a "gap" around
-      each of the shapes.
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *x* and *y* - the upper-left corner of the grid
+- *height* - the side-to-side height of a hexagon in the grid
+- *sides* - the number of hexagons running along each "edge" of the
+  grid; there are six edges in all
+- *fill* - color used for area of each hexagon in the grid
+- *hex_layout* is set to ``circle`` to create a circular grid
+- *centre_shape* - a shape that will appear inside all hexagons
+
+The centre point of the *centre_shape* aligns with the centre of the
+hexagon.
+
+The location of the *centre_shape* will match that of the hexagon
+within which it is "nested"; in this case its size is smaller
+|dash| ``0.6`` is less than ``0.75`` |dash| so there is a "gap" around
+each of the shapes.
 
 
 .. _diamIndex:
@@ -608,14 +616,15 @@ Basic
             hex_layout="diamond",
         )
 
-      It has the following properties that differ from the defaults:
-
-      - *x* and *y* are used to set the upper-left corner of the grid
-      - *height* - side-to-side height of a hexagon in the grid
-      - *row* - number of hexagons in each row of the grid
-      - *fill* - color used for area of each hexagon in the grid
-      - *hex_layout* is set to ``diamond`` to create the layout pattern
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *x* and *y* are used to set the upper-left corner of the grid
+- *height* - side-to-side height of a hexagon in the grid
+- *row* - number of hexagons in each row of the grid
+- *fill* - color used for area of each hexagon in the grid
+- *hex_layout* is set to ``diamond`` to create the layout pattern
 
 
 Grid Locations
@@ -677,22 +686,23 @@ Example 1.  Single Shape
             [circle(common=a_circle)]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Location`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - "0101" contains the co-ordinate of the top-left hexagon in the grid
-      - a list, with a shape
-
-      The Location's list contains just one shape |dash| a ``Circle`` which
-      will be drawn at the centre of the hexagon matching the co-ordinate
-      that has been set.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Location`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- "0101" contains the co-ordinate of the top-left hexagon in the grid
+- a list, with a shape
+
+The Location's list contains just one shape |dash| a ``Circle`` which
+will be drawn at the centre of the hexagon matching the co-ordinate
+that has been set.
+
 
 Example 2. Multiple Shapes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -717,22 +727,22 @@ Example 2. Multiple Shapes
             [circle(common=a_circle), dot()]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Location`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - ``"0101"`` is the co-ordinate of the top-left hexagon in the grid
-      - a list of shapes
-
-      The list contains two shapes |dash| a ``Circle`` and a ``Dot``; these
-      will be drawn in that order, each at the centre of the hexagon
-      matching the co-ordinate that has been set.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Location`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- ``"0101"`` is the co-ordinate of the top-left hexagon in the grid
+- a list of shapes
+
+The list contains two shapes |dash| a ``Circle`` and a ``Dot``; these
+will be drawn in that order, each at the centre of the hexagon
+matching the co-ordinate that has been set.
 
 
 Locations
@@ -765,22 +775,22 @@ Example 1.  Locations and Shapes
             [circle(common=a_circle), dot()]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Locations`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - ``"0204, 0101"`` are the co-ordinates of the two hexagons in the grid
-      - a list of shapes
-
-      The list contains two shapes |dash| a ``Circle`` and a ``Dot``; these
-      will be drawn in that order, each at the centre of the hexagon
-      matching the co-ordinates that have been set.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Locations`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- ``"0204, 0101"`` are the co-ordinates of the two hexagons in the grid
+- a list of shapes
+
+The list contains two shapes |dash| a ``Circle`` and a ``Dot``; these
+will be drawn in that order, each at the centre of the hexagon
+matching the co-ordinates that have been set.
 
 
 Example 2.  Locations & Sequence
@@ -806,26 +816,26 @@ Example 2.  Locations & Sequence
             [circle(common=a_circle, label="s{{sequence}}")]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Locations`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - ``"all"`` is a short-cut which refers to **all** the co-ordinates of
-        the hexagons in the grid
-      - a list, with a shape
-
-      The list contains a single shape |dash| a ``Circle`` whose label has been
-      set to the reference keyword ``{{sequence}}``.
-
-      Because of the enclosing brackets ``{{...}}`` the keyword will be
-      replaced by the actual value of the sequence number in which the hexagon
-      has been drawn.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Locations`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- ``"all"`` is a short-cut which refers to **all** the co-ordinates of
+  the hexagons in the grid
+- a list, with a shape
+
+The list contains a single shape |dash| a ``Circle`` whose label has been
+set to the reference keyword ``{{sequence}}``.
+
+Because of the enclosing brackets ``{{...}}`` the keyword will be
+replaced by the actual value of the sequence number in which the hexagon
+has been drawn.
 
 
 Example 3.  Locations & Labels
@@ -851,26 +861,26 @@ Example 3.  Locations & Labels
             [circle(common=a_circle, label="l{{label}}")]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Locations`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - ``"all"`` is a short-cut which refers to **all** the co-ordinates of
-        the hexagons in the grid
-      - a list, with a shape
-
-      The list contains a single shape |dash| a ``Circle`` whose label has
-      been set to the reference keyword ``{{label}}``
-
-      Because of the enclosing brackets ``{{...}}`` the keyword will be
-      replaced by the actual value of hexagon co-ordinates in which the
-      circle has been drawn.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Locations`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- ``"all"`` is a short-cut which refers to **all** the co-ordinates of
+  the hexagons in the grid
+- a list, with a shape
+
+The list contains a single shape |dash| a ``Circle`` whose label has
+been set to the reference keyword ``{{label}}``
+
+Because of the enclosing brackets ``{{...}}`` the keyword will be
+replaced by the actual value of hexagon co-ordinates in which the
+circle has been drawn.
 
 
 Example 4.  Locations & Col/Row
@@ -898,26 +908,26 @@ Example 4.  Locations & Col/Row
                 label="c{{col}}r{{row}}")]
         )
 
-      The ``Hexagons`` grid is constructed as per the examples described in
-      the `Rectangular Hexagonal Grid`_ section.
-
-      The grid is assigned the name *hexgrid* so it's result can be reused.
-
-      The ``Locations`` command has the following properties:
-
-      - *hexgrid* refers to the assigned name for the ``Hexagons`` grid
-      - ``"all"`` is a short-cut which refers to **all** the co-ordinates of
-        the hexagons in the grid
-      - a list, with a shape
-
-      The list contains a single shape |dash| a ``Circle`` whose label has been
-      set to use the reference keywords ``{{col}}`` and ``{{row}}``.
-
-      Because of the enclosing brackets ``{{...}}`` the keywords will be
-      replaced by the actual value of the property of the hexagon in which
-      the circle has been drawn.
-
 ===== ======
+
+The ``Hexagons`` grid is constructed as per the examples described in
+the `Rectangular Hexagonal Grid`_ section.
+
+The grid is assigned the name *hexgrid* so it's result can be reused.
+
+The ``Locations`` command has the following properties:
+
+- *hexgrid* refers to the assigned name for the ``Hexagons`` grid
+- ``"all"`` is a short-cut which refers to **all** the co-ordinates of
+  the hexagons in the grid
+- a list, with a shape
+
+The list contains a single shape |dash| a ``Circle`` whose label has been
+set to use the reference keywords ``{{col}}`` and ``{{row}}``.
+
+Because of the enclosing brackets ``{{...}}`` the keywords will be
+replaced by the actual value of the property of the hexagon in which
+the circle has been drawn.
 
 
 .. _gridline-command:
@@ -1018,19 +1028,19 @@ Example 1. A Single GridLine
             locations="0101,0403"
         )
 
-      The ``GridLine`` command  has the following properties:
-
-      - *grid* used is *hexgrid* (as defined for all these examples)
-      - *locations* - set to ``"0101,0403"``
-
-      The *locations* represent the coordinates of the start and end
-      locations in the grid, between which the line is drawn.
-
-      By default, the ``Linkline`` uses the *x* and *y* values of the
-      centre of the hexagon in which it starts or ends, and uses the
-      default styling.
-
 ===== ======
+
+The ``GridLine`` command  has the following properties:
+
+- *grid* used is *hexgrid* (as defined for all these examples)
+- *locations* - set to ``"0101,0403"``
+
+The *locations* represent the coordinates of the start and end
+locations in the grid, between which the line is drawn.
+
+By default, the ``Linkline`` uses the *x* and *y* values of the
+centre of the hexagon in which it starts or ends, and uses the
+default styling.
 
 
 Example 2. A Double GridLine
@@ -1050,27 +1060,27 @@ Example 2. A Double GridLine
             locations="0101,0403,0104"
         )
 
-      The ``GridLine`` command  has the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - *locations* are set to the comma-delimited string
-        ``"0101,0403,0104"``
-
-      The string contains the coordinates of multiple start and
-      end locations in the grid, between which the line is drawn.
-
-      The first lines is drawn between the first and second hexagon;
-      the second between the second and third hexagon specified.
-
-      By default, the ``Linkline`` uses the *x* and *y* values of the
-      centre of the hexagon in which it starts or ends, and uses the
-      default styling.
-
-      **Note** that in this example, the ``grid=`` is omitted;
-      the program can just use the value presented, provided its appears
-      first in the command.
-
 ===== ======
+
+The ``GridLine`` command  has the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- *locations* are set to the comma-delimited string
+  ``"0101,0403,0104"``
+
+The string contains the coordinates of multiple start and
+end locations in the grid, between which the line is drawn.
+
+The first lines is drawn between the first and second hexagon;
+the second between the second and third hexagon specified.
+
+By default, the ``Linkline`` uses the *x* and *y* values of the
+centre of the hexagon in which it starts or ends, and uses the
+default styling.
+
+**Note** that in this example, the ``grid=`` is omitted;
+the program can just use the value presented, provided its appears
+first in the command.
 
 
 Example 3. A Styled GridLine
@@ -1100,23 +1110,23 @@ Example 3. A Styled GridLine
                 stroke_width=2)
         )
 
-      The ``GridLine`` commands have the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - ``["0101","0403","0104","0406"]`` - locations coordinates
-      - ``["0104","0406"]`` - locations coordinates
-      - *common* - defines the styling for the line
-
-      The location coordinates contain multiple start and end locations in
-      the grid, between which the lines are drawn.
-
-      In this example, the locations are defined as individual strings
-      in a list.
-
-      By default, the lines use the *x* and *y* values of the centre of the
-      hexagon in which they start or end.
-
 ===== ======
+
+The ``GridLine`` commands have the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- ``["0101","0403","0104","0406"]`` - locations coordinates
+- ``["0104","0406"]`` - locations coordinates
+- *common* - defines the styling for the line
+
+The location coordinates contain multiple start and end locations in
+the grid, between which the lines are drawn.
+
+In this example, the locations are defined as individual strings
+in a list.
+
+By default, the lines use the *x* and *y* values of the centre of the
+hexagon in which they start or end.
 
 
 Example 4. An Offset GridLine
@@ -1144,26 +1154,26 @@ Example 4. An Offset GridLine
               dotted=True)
         )
 
-      The ``GridLine`` command  has the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - *locations* - each values in this list is of the form of a set of values
-        such as ``("0101", 0.25, 0.25)`` - these are the coordinates of a grid
-        location as well as the two **offset** values
-      - *common* - this third property defines the styling for the line
-
-      The **offset** values |dash| *x* and *y* |dash| are distances that are
-      *relative* to the centre of the hexagon in which the line starts or ends.
-
-      Positive values for the offset move the *x* and *y* down and to the
-      right of the centre; negatives move the *x* and *y* up and to the
-      left of the centre.
-
-      Note that its possible to define the start and end as different offsets
-      within the **same** hexagon; as shown here for location ``0104`` (the
-      last one in the list).
-
 ===== ======
+
+The ``GridLine`` command  has the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- *locations* - each values in this list is of the form of a set of values
+  such as ``("0101", 0.25, 0.25)`` - these are the coordinates of a grid
+  location as well as the two **offset** values
+- *common* - this third property defines the styling for the line
+
+The **offset** values |dash| *x* and *y* |dash| are distances that are
+*relative* to the centre of the hexagon in which the line starts or ends.
+
+Positive values for the offset move the *x* and *y* down and to the
+right of the centre; negatives move the *x* and *y* up and to the
+left of the centre.
+
+Note that its possible to define the start and end as different offsets
+within the **same** hexagon; as shown here for location ``0104`` (the
+last one in the list).
 
 
 Example 5. GridLine as a Path
@@ -1208,24 +1218,24 @@ Example 5. GridLine as a Path
             fill=None
         )
 
-      The ``GridLine`` command  has the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - *start* represents the location of a hexagon in the grid from
-        which the line will be drawn
-      - *point* represents a point (a perbis |dash| or centre point of an
-        edge) of the starting hexagon
-
-      The *paths* can be specified either as:
-
-      - a list; for example, the blue line is drawn using the values
-        ``["ne", "ne", "n", "se", "s", "se", "s"]``
-      - a string; for example, the grey line is drawn using the values
-        ``"ne,ne,se,se,c"``; observe that this path starts in the centre
-        of the starting hexagon by using the string ``"c"`` and ends in
-        the centre of the last hexagon of the line
-
 ===== ======
+
+The ``GridLine`` command  has the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- *start* represents the location of a hexagon in the grid from
+  which the line will be drawn
+- *point* represents a point (a perbis |dash| or centre point of an
+  edge) of the starting hexagon
+
+The *paths* can be specified either as:
+
+- a list; for example, the blue line is drawn using the values
+  ``["ne", "ne", "n", "se", "s", "se", "s"]``
+- a string; for example, the grey line is drawn using the values
+  ``"ne,ne,se,se,c"``; observe that this path starts in the centre
+  of the starting hexagon by using the string ``"c"`` and ends in
+  the centre of the last hexagon of the line
 
 
 Example 6. GridLine along Edges
@@ -1277,28 +1287,28 @@ Example 6. GridLine along Edges
             coord_elevation='top'
         )
 
-      A ``GridLine`` command has the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - *start* represents the location of a hexagon in the grid from
-        which the line will be drawn
-      - *point* represents a point (a vertex) of the starting hexagon
-
-      The *edges* can be specified either as:
-
-      - a list; for example, the red line is drawn using the values
-        ``["w", "sw", "w", "nw"] * 2`` - this ``* 2`` means the list is
-        used twice to repeat the pattern
-      - a string; for example, the green line is drawn using the values
-        ``"e,ne,e,se,nw,ne,e"``; observe that the "branch" line is drawn
-        by reversing the previous direction to move "backwards"
-      - a ``'*'``; in this case (the black line) the edges are drawn all
-        around the start hexagon
-
-      Note the the various line styling properties affect **how** the line is
-      drawn |dash| as oppposed to **where** it is drawn.
-
 ===== ======
+
+A ``GridLine`` command has the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- *start* represents the location of a hexagon in the grid from
+  which the line will be drawn
+- *point* represents a point (a vertex) of the starting hexagon
+
+The *edges* can be specified either as:
+
+- a list; for example, the red line is drawn using the values
+  ``["w", "sw", "w", "nw"] * 2`` - this ``* 2`` means the list is
+  used twice to repeat the pattern
+- a string; for example, the green line is drawn using the values
+  ``"e,ne,e,se,nw,ne,e"``; observe that the "branch" line is drawn
+  by reversing the previous direction to move "backwards"
+- a ``'*'``; in this case (the black line) the edges are drawn all
+  around the start hexagon
+
+Note the the various line styling properties affect **how** the line is
+drawn |dash| as oppposed to **where** it is drawn.
 
 
 Example 7. GridLine Custom Paths and Edges
@@ -1365,31 +1375,31 @@ Example 7. GridLine Custom Paths and Edges
           fill=None
         )
 
-      As in other examples, ``GridLine`` commands have the following properties:
-
-      - the grid used is *hexgrid* (as defined for all these examples)
-      - *start* represents the location of a hexagon in the grid from
-        which the line will be drawn
-      - *point* represents a point on the starting hexagon
-
-      In the upper example, the *paths* property is assigned to a name |dash|
-      *road* |dash| which has been defined as a series of directions; some
-      of which have an equal sign ``=`` appended.  This sign is an instruction
-      to draw the path line straight, rather than curved, but **only** applies
-      to the "long" curves.
-
-      In addition, the upper example shows how two lines can be drawn on the
-      same path to create a styled effect: in this case, the thinner, light
-      grey line is drawn over the thicker, dark grey line.
-
-      In the lower two examples, the *edges* property is used to draw lines
-      from the corner (or vertex) of a hexagon to the **opposite** corner
-      (or vertex).  No special symbols are are required for this.  Note that
-      while the two outcomes |dash| brown and green lines |dash| look the
-      same, that one is drawn in a clockwise direction and the other in an
-      anti-clockwise direction.
-
 ===== ======
+
+As in other examples, ``GridLine`` commands have the following properties:
+
+- the grid used is *hexgrid* (as defined for all these examples)
+- *start* represents the location of a hexagon in the grid from
+  which the line will be drawn
+- *point* represents a point on the starting hexagon
+
+In the upper example, the *paths* property is assigned to a name |dash|
+*road* |dash| which has been defined as a series of directions; some
+of which have an equal sign ``=`` appended.  This sign is an instruction
+to draw the path line straight, rather than curved, but **only** applies
+to the "long" curves.
+
+In addition, the upper example shows how two lines can be drawn on the
+same path to create a styled effect: in this case, the thinner, light
+grey line is drawn over the thicker, dark grey line.
+
+In the lower two examples, the *edges* property is used to draw lines
+from the corner (or vertex) of a hexagon to the **opposite** corner
+(or vertex).  No special symbols are are required for this.  Note that
+while the two outcomes |dash| brown and green lines |dash| look the
+same, that one is drawn in a clockwise direction and the other in an
+anti-clockwise direction.
 
 
 .. _other-hexagonal-resources:

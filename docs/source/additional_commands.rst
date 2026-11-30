@@ -395,11 +395,11 @@ Example 1. Common Usage
             stroke=red,
             text="5.  "+Today(details="datetime", style="eur"))
 
-      Because the output of the ``Today()`` command is provided as text,
-      it can be used for the *text* property of the ``Text()`` command
-      and located and styled as part of that command.
-
 ===== ======
+
+Because the output of the ``Today()`` command is provided as text,
+it can be used for the *text* property of the ``Text()`` command
+and located and styled as part of that command.
 
 
 .. _the-bgg-command:

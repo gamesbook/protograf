@@ -85,9 +85,9 @@ Most shapes can be styled by setting one or more of the
 available that allow even further styling.
 
 To make it easier to see where and how a shape has been drawn, most of these
-examples have been created with a background grid, which **protograf**
-refers to as a `Blueprint`_ shape, added to the page |dash| a small A8
-"business card" size |dash| for cross-reference.
+examples have been created with a cutomised background grid, which
+**protograf** refers to as a `Blueprint`_ shape, added to the page |dash| a
+ small A8 "business card" size.
 
 .. NOTE::
 
@@ -144,11 +144,11 @@ Example 1. Default Arc
       .. code:: python
 
           Arc()
-
-      It has the following properties based on the defaults:
-
-      - origin is at x-position ``1`` cm and at y-position ``1`` cm
 ===== ======
+
+It has the following properties based on the defaults:
+
+- origin is at x-position ``1`` cm and at y-position ``1`` cm
 
 Example 2. Customised Arc
 +++++++++++++++++++++++++
@@ -177,25 +177,25 @@ Example 2. Customised Arc
                 title="Arc(cx=1, cy=3, radius=2)")
             )
 
-      The top Arc has the following properties:
-
-      - origin is at x-position ``1`` cm and y-position ``3`` cm
-      - the arc *radius* is ``2`` cm
-
-      The default arc extent is from 0 |deg| (the line parallel to the
-      top edge of the page) to 90 |deg| (the line parallel to the
-      side edges of the page).
-
-      The lower Arc has the following properties:
-
-      - origin is at x-position ``1`` cm and y-position ``6`` cm
-      - the arc *radius* is ``2`` cm
-      - the arc extends from 15 |deg| to 75 |deg|  (ie. *angle_start* of
-        15 |deg| + *angle_width* of 60 |deg|)
-      - there are ``6`` *nested* arcs equally spaced between the arc
-        origin position and the arc itself.
-
 ===== ======
+
+The top Arc has the following properties:
+
+- origin is at x-position ``1`` cm and y-position ``3`` cm
+- the arc *radius* is ``2`` cm
+
+The default arc extent is from 0 |deg| (the line parallel to the
+top edge of the page) to 90 |deg| (the line parallel to the
+side edges of the page).
+
+The lower Arc has the following properties:
+
+- origin is at x-position ``1`` cm and y-position ``6`` cm
+- the arc *radius* is ``2`` cm
+- the arc extends from 15 |deg| to 75 |deg|  (ie. *angle_start* of
+  15 |deg| + *angle_width* of 60 |deg|)
+- there are ``6`` *nested* arcs equally spaced between the arc
+  origin position and the arc itself.
 
 
 .. _bezier-command:
@@ -219,11 +219,11 @@ Example 1. Default Bezier
       .. code:: python
 
           Bezier()
-
-      It has the following properties based on the defaults:
-
-      - starts at x-position ``1`` cm and at y-position ``1`` cm
 ===== ======
+
+It has the following properties based on the defaults:
+
+- starts at x-position ``1`` cm and at y-position ``1`` cm
 
 Example 2. Customised Bezier
 ++++++++++++++++++++++++++++
@@ -243,17 +243,17 @@ Example 2. Customised Bezier
             x2=3, y2=4,
             x3=4, y3=6,
             stroke_width=1)
-
-      It has the following properties based on changes to the defaults:
-
-      - starts at x-position ``0`` cm and at y-position ``1`` cm
-      - has the inflection points set by:
-
-        - *x1* and *y1*, and
-        - *x2* and *y2*
-      - ends at position *x3* of ``4`` cm and at *y3* of ``6`` cm
-      - has a thicker *stroke_width*
 ===== ======
+
+It has the following properties based on changes to the defaults:
+
+- starts at x-position ``0`` cm and at y-position ``1`` cm
+- has the inflection points set by:
+
+  - *x1* and *y1*, and
+  - *x2* and *y2*
+- ends at position *x3* of ``4`` cm and at *y3* of ``6`` cm
+- has a thicker *stroke_width*
 
 .. _chord-command:
 
@@ -277,25 +277,26 @@ Example 1. Customised Chord
 
           Chord()
 
-      This example then shows the shape constructed using the command with these
-      properties:
-
-      .. code:: python
-
-          Chord(
-              shape=Circle(radius=1, fill=None),
-              angle=135,
-              angle1=45)
-
-      It has the following properties based on these values:
-
-      - a small circle that defines boundaries for the chord line
-      - the start of chord is at the intersection of the radius of the circle
-        at 135 |deg| with the circle's circumference
-      - the end of chord is at the intersection of the radius of the circle
-        at 45 |deg| with the circle's circumference
-
 ===== ======
+
+This example thus shows the shape constructed using the command with these
+properties:
+
+.. code:: python
+
+    Chord(
+        shape=Circle(radius=1, fill=None),
+        angle=135,
+        angle1=45)
+
+It has the following properties based on these values:
+
+- a small circle that defines boundaries for the chord line
+- the start of chord is at the intersection of the radius of the circle
+  at 135 |deg| with the circle's circumference
+- the end of chord is at the intersection of the radius of the circle
+  at 45 |deg| with the circle's circumference
+
 
 .. _cross-command:
 
@@ -335,13 +336,14 @@ Example 1. Default Cross
 
           Cross()
 
-      It has the following properties based on the defaults:
-
-      - top-left is at x-position ``1`` cm and at y-position ``1`` cm
-      - default height and width of ``1`` cm
-      - default bar thickness is one-fifth of the width
-
 ===== ======
+
+    It has the following properties based on the defaults:
+
+    - top-left is at x-position ``1`` cm and at y-position ``1`` cm
+    - default height and width of ``1`` cm
+    - default bar thickness is one-fifth of the width
+
 
 Example 2. Customised Cross
 +++++++++++++++++++++++++++
@@ -387,25 +389,26 @@ Example 2. Customised Cross
             cx=1, cy=5, height=1.8,
             rotation=45)
 
-      The top-left example shows a default-sized cross with different
-      *fill* and *stroke* colors, as well a thicker *stroke_width*.
-
-      The top-right example shows a cross with matching *fill* and
-      *stroke* colors.  It also changes the default size of the bar
-      for the arm and body to have a *thickness* of ``0.33`` cm. The
-      default is one-fifth of the overall width.
-
-      The lower four examples all share a common height and width. They
-      also use the *arm_fraction* property.  This is the fraction up the
-      length of the body at which the arm crosses it; by default this is
-      ``0.5`` (half-way up).  All these examples, as well as the top-right
-      example "centre" the cross; in this case the centre corresponds to
-      the middle point of the arm of the cross.
-
-      The *label* and *rotation* properties are also based on the
-      middle point of the arm of the cross.
-
 ===== ======
+
+The top-left example shows a default-sized cross with different
+*fill* and *stroke* colors, as well a thicker *stroke_width*.
+
+The top-right example shows a cross with matching *fill* and
+*stroke* colors.  It also changes the default size of the bar
+for the arm and body to have a *thickness* of ``0.33`` cm. The
+default is one-fifth of the overall width.
+
+The lower four examples all share a common height and width. They
+also use the *arm_fraction* property.  This is the fraction up the
+length of the body at which the arm crosses it; by default this is
+``0.5`` (half-way up).  All these examples, as well as the top-right
+example "centre" the cross; in this case the centre corresponds to
+the middle point of the arm of the cross.
+
+The *label* and *rotation* properties are also based on the
+middle point of the arm of the cross.
+
 
 .. _dot-command:
 
@@ -429,17 +432,17 @@ Example 1. Default Dot
 
           Dot()
 
-      It has the following properties based on the defaults:
-
-      - top-left at x-position ``1`` cm and at y-position ``1`` cm
-      - diameter of ``3`` points; there are 72 points in an inch, so this is
-        1/24th of an inch, or approximately ``1`` mm (``0.1`` cm), in size
-      - fill color for a Dot is the same as the stroke |dash| default is black
-
-      The default diameter for a Dot can be changed by setting its *dot_width*
-      which, like *stroke_width* for Text, is in point units.
-
 ===== ======
+
+It has the following properties based on the defaults:
+
+- top-left at x-position ``1`` cm and at y-position ``1`` cm
+- diameter of ``3`` points; there are 72 points in an inch, so this is
+  1/24th of an inch, or approximately ``1`` mm (``0.1`` cm), in size
+- fill color for a Dot is the same as the stroke |dash| default is black
+
+The default diameter for a Dot can be changed by setting its *dot_width*
+which, like *stroke_width* for Text, is in point units.
 
 
 .. _line-command:
@@ -468,15 +471,16 @@ Example 1. Default Line
 
           Line()
 
-      It has the following properties based on the defaults:
-
-      - starts at x-position ``1`` cm and at y-position ``1`` cm
-      - length of ``1`` cm
-      - heading/default direction is 0 |deg| |dash| i.e. "eastwards"
-
-      *Note* that direction means "anti-clockwise from 0 |deg|", where
-      the zero lines runs in the "east" direction from the left.
 ===== ======
+
+It has the following properties based on the defaults:
+
+- starts at x-position ``1`` cm and at y-position ``1`` cm
+- length of ``1`` cm
+- heading/default direction is 0 |deg| |dash| i.e. "eastwards"
+
+*Note* that direction means "anti-clockwise from 0 |deg|", where
+the zero lines runs in the "east" direction from the left.
 
 
 .. _polyline-command:
@@ -508,41 +512,42 @@ Example 1. Basic Polyline
 +++++++++++++++++++++++++
 `^ <polyline-command_>`_
 
+The Polyline shape cannot be constructed using only default properties:
+
+.. code:: python
+
+    Polyline()
+
+Nothing will be visible; instead you will see a warning::
+
+  WARNING:: There are no points to draw the Polyline
+
+
 .. |py1| image:: images/defaults/polyline.png
    :width: 330
 
 ===== ======
-|py1| The shape cannot be constructed using only default properties:
-
-      .. code:: python
-
-          Polyline()
-
-      Nothing will be visible; instead you will see a warning::
-
-        WARNING:: There are no points to draw the Polyline
-
-      The upper example then shows the shape constructed using the command with
+|py1| This example shows the shape constructed using the command with
       these properties:
 
       .. code:: python
 
           Polyline(points=[(0, 0), (1, 1), (2, 0)])
 
-      It has the following properties based on these values:
-
-      - starts at x-position ``0`` cm and at y-position ``0`` cm
-      - second point is at x-position ``1`` cm and at y-position ``1`` cm
-      - third point is at x-position ``2`` cm and at y-position ``0`` cm
-
-      The *points* for a Polyline are in a list, as shown by the square
-      brackets from ``[`` to ``]``, where:
-
-      - each *x* and *y* are provided as a pair of values in round brackets
-      - each *x* and *y* are separated by a comma
-      - each pair of values in the list is separated by a comma
-
 ===== ======
+
+It has the following properties based on these values:
+
+- starts at x-position ``0`` cm and at y-position ``0`` cm
+- second point is at x-position ``1`` cm and at y-position ``1`` cm
+- third point is at x-position ``2`` cm and at y-position ``0`` cm
+
+The *points* for a Polyline are in a list, as shown by the square
+brackets from ``[`` to ``]``, where:
+
+- each *x* and *y* are provided as a pair of values in round brackets
+- each *x* and *y* are separated by a comma
+- each pair of values in the list is separated by a comma
 
 
 Example 2. Customised Polyline
@@ -553,7 +558,7 @@ Example 2. Customised Polyline
    :width: 330
 
 ===== ======
-|py2| The upper example shows the shape constructed using the command with
+|py2| These examples shows the shape constructed using the command with
       these properties:
 
       .. code:: python
@@ -562,25 +567,21 @@ Example 2. Customised Polyline
           points=[(1, 2), (1, 1), (2, 0), (3, 1), (3, 2)],
           stroke_width=1, stroke="red")
 
-      Here the points are arranged so as to create a basic 'house' outline.
-
-      The lower example also shows how to create a Polyline using the command
-      with these properties:
-
-      .. code:: python
-
         Polyline(
           x=1, y=3, stroke_width=1,
           steps='0.5,0 0,1.5 1.5,0 0,-1.5 0.5,0 0,0.5 -2.5,0')
 
-      Here, the *steps* property results in the drawing of an outline
-      using a series of distances |dash| or offsets |dash| from the last
-      point.  The start is provided by the *x* and *y* values.
-
-      Each pair of comma-separated values are x- and y-distances
-      respectively.
-
 ===== ======
+
+Here the points are arranged so as to create a basic 'house' outline.
+
+The lower example also shows how to create a Polyline using the command
+with the *steps*  property. This results in the drawing of an outline
+using a series of distances |dash| or offsets |dash| from the last
+point.  The start is provided by the *x* and *y* values.
+
+Each pair of comma-separated values are x- and y-distances
+respectively.
 
 
 Example 3. Polyline with Arrow
@@ -608,12 +609,12 @@ Example 3. Polyline with Arrow
             arrow_double=True
         )
 
-      This example makes use of the "arrow" properties available for a line.
-
-      For more details on how arrows are used and set, see the
-      :ref:`Line with Arrow <line-with-arrow>` example.
-
 ===== ======
+
+This example makes use of the "arrow" properties available for a line.
+
+For more details on how arrows are used and set, see the
+:ref:`Line with Arrow <line-with-arrow>` example.
 
 
 Example 4. Polyline with Snail
@@ -709,35 +710,36 @@ Moving - **without** creating a line - is done as follows:
             stroke_width=2,
             stroke="blue")
 
-      The top example is a simple red line going in a square.  It starts by
-      going east |dash| the default direction |dash| for ``2cm`` then south
-      for ``1cm``, west for ``2cm`` and finally north for ``0.5cm``.  The
-      *arrow* property is set to ``True`` so a default size arrowhead is
-      drawn at the end of the line.
-
-      The two examples with the black lines share the same *snail* line,
-      assigned to ``snail_line``.  This example shows the use of the ``-``
-      to represent turning right, in this case by 45 |deg|.  It also shows
-      how the ``**`` term constructs a line back to the start.  The "smaller"
-      example is constructed using the *scaling* fraction |dash| in this case
-      set to ``0.5`` to make it half the size. Note that both lines have the
-      same starting point.
-
-      The example with the green line shows how a dotted line can be
-      constructed using the "jump" (``j``) term to create a space in the same
-      direction as the drawn line.  The ``*8`` then repeats the snail line
-      eight times |dash| actually, the full string get constructed by joining
-      eight copies of this same string, so that is why a space is needed at
-      the end.
-
-      The example with the blue line shows how a shape |dash| in this case a
-      square |dash| is constructed multiple times using the `*3`` to
-      repeat the outline three times. Again, the "jump" (``j``) term is used
-      to move to a different location before the next shape is drawn. Note
-      that in this case the start direction is set explicitly, rather than
-      just using the default!
-
 ===== ======
+
+The top example is a simple red line going in a square.  It starts by
+going east |dash| the default direction |dash| for ``2cm`` then south
+for ``1cm``, west for ``2cm`` and finally north for ``0.5cm``.  The
+*arrow* property is set to ``True`` so a default size arrowhead is
+drawn at the end of the line.
+
+The two examples with the black lines share the same *snail* line,
+assigned to ``snail_line``.  This example shows the use of the ``-``
+to represent turning right, in this case by 45 |deg|.  It also shows
+how the ``**`` term constructs a line back to the start.  The "smaller"
+example is constructed using the *scaling* fraction |dash| in this case
+set to ``0.5`` to make it half the size. Note that both lines have the
+same starting point.
+
+The example with the green line shows how a dotted line can be
+constructed using the "jump" (``j``) term to create a space in the same
+direction as the drawn line.  The ``*8`` then repeats the snail line
+eight times |dash| actually, the full string get constructed by joining
+eight copies of this same string, so that is why a space is needed at
+the end.
+
+The example with the blue line shows how a shape |dash| in this case a
+square |dash| is constructed multiple times using the `*3`` to
+repeat the outline three times. Again, the "jump" (``j``) term is used
+to move to a different location before the next shape is drawn. Note
+that in this case the start direction is set explicitly, rather than
+just using the default!
+
 
 Example 5. Polyline with Snail Curves
 +++++++++++++++++++++++++++++++++++++
@@ -793,17 +795,17 @@ form the bend.
             stroke_width=1,
             stroke="red")
 
-      All these examples show repetion in effect; the same basic set of
-      lines repeated multiple times. Again, note that a space is needed at
-      the end of the snail's text string in order to support this repeat.
-
-      The first three examples use absolute angles for the curve |dash|
-      whether positive or negative |dash| but the last example uses a relative
-      angle, so that the curve, starting each time from the home location,
-      changes its orientation because the "current direction" is constantly
-      increasing.
-
 ===== ======
+
+All these examples show repetion in effect; the same basic set of
+lines repeated multiple times. Again, note that a space is needed at
+the end of the snail's text string in order to support this repeat.
+
+The first three examples use absolute angles for the curve |dash|
+whether positive or negative |dash| but the last example uses a relative
+angle, so that the curve, starting each time from the home location,
+changes its orientation because the "current direction" is constantly
+increasing.
 
 
 .. _text-command:
@@ -815,7 +817,8 @@ Text
 It may seem strange to view text as a "shape" but, from a drawing point of
 view, it's really just a series of complex lines drawn in a particular pattern!
 Thus text has a position in common with many other shapes, along with *stroke*
-to set its line color, as well as its own special properties.
+to set its line color, as well as its own special properties relating to the
+choice of *font*.
 
 The basic properties that can be set are:
 
@@ -829,7 +832,9 @@ The basic properties that can be set are:
 .. NOTE::
 
    There is more detail about the various properties that can be defined for
-   Text in the :ref:`customised text <table-of-contents-text>` doc.
+   Text in the :ref:`customised text <table-of-contents-text>` doc. This
+   includes the ability to "wrap" text in a box, and centre it vertically,
+   or treat it as HTML text and add CSS styling.
 
 
 Example 1. Default Text
@@ -839,24 +844,33 @@ Example 1. Default Text
    :width: 330
 
 ===== ======
-|t01| This example shows the shape constructed using the command with mostly
+|t01| This example shows the shape constructed using the command with *mostly*
       defaults.
-
-      Only the *text* property is changed from a blank string |dash| otherwise
-      there would nothing to see!
 
       .. code:: python
 
           Text(text="Hello World")
 
-      It otherwise has the following properties based on the defaults:
-
-      - located is at x-position ``1`` cm and at y-position ``1`` cm
-      - text is at the ``center`` of the position
-      - default *font_size* is ``12`` points
-      - default *font_name* is ``Helvetica``
-
 ===== ======
+
+In this basic example, only the *text* property is changed from its
+default blank string |dash| otherwise there would nothing to see!
+
+It otherwise has the following properties based on the defaults:
+
+- located is at x-position ``1`` cm and at y-position ``1`` cm
+- text is at the ``center`` of the position
+- default *font_size* is ``12`` points
+- default *font_name* is ``Helvetica``
+
+.. HINT::
+
+    Provided it appears as the first property after the ``(`` bracket,
+    you can omit the ``text=`` part and just use:
+
+      .. code:: python
+
+          Text("Hello World")
 
 
 Enclosed Shapes
@@ -903,15 +917,17 @@ Example 1. Default Arrow
 
           Arrow()
 
-      It has the following properties based on the defaults:
-
-      - centre-bottom point at x-position ``1`` cm and at y-position ``1`` cm
-      - *height* of the tail portion of ``1`` cm
-      - *head_height* of the head portion of ``1`` cm (based on the *height*)
-      - *head_width* of the head portion of ``2`` cm; the maximum distance
-        between the two arrowhead "wingtips" - for which the default value is
-        calculated as equal to twice the *width*
 ===== ======
+
+It has the following properties based on the defaults:
+
+- centre-bottom point at x-position ``1`` cm and at y-position ``1`` cm
+- *height* of the tail portion of ``1`` cm
+- *head_height* of the head portion of ``1`` cm (based on the *height*)
+- *head_width* of the head portion of ``2`` cm; the maximum distance
+  between the two arrowhead "wingtips" - for which the default value is
+  calculated as equal to twice the *width*
+
 
 Example 2. Rotated Arrow
 ++++++++++++++++++++++++
@@ -942,39 +958,40 @@ Example 2. Rotated Arrow
             x=3, y=5.5,
             label="arrow")
 
-      The shapes all set the following properties:
-
-      - centre-bottom point at *x* and *y*
-      - *title* - appears below the shape
-      - *dot* - small, filled circle |dash| **centre** of the
-        Arrow
-
-      The lower-left Arrow also sets the following properties:
-
-      - *heading* - appears above the shape
-      - *cross* - small pair of lines at the Arrow's centre
-
-      The lower-right Arrow also sets the following properties:
-
-      - *label* - appears in the middle of the shape
-
-      The two arrows in the top-right are superimposed.
-
-      The red outline Arrow shares the same centre as the black dotted
-      Arrow before/below it.
-
-      The red arrow is rotated 45 |deg| to the left about the centre.
-
-      .. NOTE::
-
-         The degrees sign is a Unicode character i.e. a "\\u" followed by four
-         numbers and/or letters.
-
-         For access to full Unicode lists as well as
-         the option to search for characters by name, see:
-         https://www.compart.com/en/unicode/plane/U+0000
-
 ===== ======
+
+The shapes all set the following properties:
+
+- centre-bottom point at *x* and *y*
+- *title* - appears below the shape
+- *dot* - small, filled circle |dash| **centre** of the
+  Arrow
+
+The lower-left Arrow also sets the following properties:
+
+- *heading* - appears above the shape
+- *cross* - small pair of lines at the Arrow's centre
+
+The lower-right Arrow also sets the following properties:
+
+- *label* - appears in the middle of the shape
+
+The two arrows in the top-right are superimposed.
+
+The red outline Arrow shares the same centre as the black dotted
+Arrow before/below it.
+
+The red arrow is rotated 45 |deg| to the left about the centre.
+
+.. NOTE::
+
+   The degrees sign is a Unicode character i.e. a "\\u" followed by four
+   numbers and/or letters.
+
+   For access to full Unicode lists as well as
+   the option to search for characters by name, see:
+   https://www.compart.com/en/unicode/plane/U+0000
+
 
 Example 3. Styled Arrow
 +++++++++++++++++++++++
@@ -1017,57 +1034,58 @@ Example 3. Styled Arrow
             tail_notch=0.25,
             stroke="black", fill="cyan", stroke_width=1)
 
-      The shapes all set the following properties:
-
-      - centre-bottom point at *x* and *y*
-      - *height* of the tail portion (``1`` cm for all)
-      - *width* of the tail portion
-      - *head_height* sets height of the head (triangular) portion
-      - *head_width* sets width of the head (triangular) portion
-
-      The *head_width* represents the maximum distance between the outer
-      arrowhead "wingtips".
-
-      The **silver** arrow has these properties:
-
-      - *tail_width* of ``0.75`` cm
-      - *transparency* - set to ``50`` %; the grid is partly visible through it
-
-      The smaller *tail_width* means the base of the arrow is wider
-      than the body i.e. the width at the top of the tail section.
-
-      The **gold** arrow has these properties:
-
-      - *tail_width* of ``0.01`` cm
-
-      The near-zero *tail_width*  means the base of the arrow is nearly
-      shown as a point.
-
-      The **green** (``chartreuse`` fill) arrow has these properties:
-
-      - *points_offset* of ``-0.25`` cm
-
-      The *points_offset* here means that the two "wingtips" of the arrowhead
-      are moved back towards the tail.
-
-      The **red** (``tomato`` fill)  arrow has these properties:
-
-      - *points_offset* of ``0.25`` cm;
-
-      The *points_offset* here means that the two "wingtips" of the arrowhead
-      are moved forwards away from the tail.
-
-      In this case, the head has been been made narrower and longer.
-
-      The **blue** (``cyan`` fill) arrow has these properties:
-
-      - *tail_notch* of ``0.25`` cm; the base has a small inwards-facing
-        triangle "cut out"
-
-      The blue arrow also has matching *width* and *head_width* (of ``0.5`` cm)
-      which means that there are no visible arrowhead "wingtips".
-
 ===== ======
+
+The shapes all set the following properties:
+
+- centre-bottom point at *x* and *y*
+- *height* of the tail portion (``1`` cm for all)
+- *width* of the tail portion
+- *head_height* sets height of the head (triangular) portion
+- *head_width* sets width of the head (triangular) portion
+
+The *head_width* represents the maximum distance between the outer
+arrowhead "wingtips".
+
+The **silver** arrow has these properties:
+
+- *tail_width* of ``0.75`` cm
+- *transparency* - set to ``50`` %; the grid is partly visible through it
+
+The smaller *tail_width* means the base of the arrow is wider
+than the body i.e. the width at the top of the tail section.
+
+The **gold** arrow has these properties:
+
+- *tail_width* of ``0.01`` cm
+
+The near-zero *tail_width*  means the base of the arrow is nearly
+shown as a point.
+
+The **green** (``chartreuse`` fill) arrow has these properties:
+
+- *points_offset* of ``-0.25`` cm
+
+The *points_offset* here means that the two "wingtips" of the arrowhead
+are moved back towards the tail.
+
+The **red** (``tomato`` fill)  arrow has these properties:
+
+- *points_offset* of ``0.25`` cm;
+
+The *points_offset* here means that the two "wingtips" of the arrowhead
+are moved forwards away from the tail.
+
+In this case, the head has been been made narrower and longer.
+
+The **blue** (``cyan`` fill) arrow has these properties:
+
+- *tail_notch* of ``0.25`` cm; the base has a small inwards-facing
+  triangle "cut out"
+
+The blue arrow also has matching *width* and *head_width* (of ``0.5`` cm)
+which means that there are no visible arrowhead "wingtips".
+
 
 .. _band-command:
 
@@ -1124,22 +1142,22 @@ Example 1. Default Band
 
           Band(height=0.25)
 
-      It has the following properties:
-
-      - *centre* is at the default x-position ``1.5`` cm and
-        y-position ``1.5`` cm |dash| this is because a circle is normally
-        drawn inside the square, with a side of `1`` cm and with a top-left
-        corner at x-position ``1`` cm and y-position ``1`` cm
-      - *radius* is ``0.5`` cm
-      - *height* is ``0.25`` cm
-
-      **Note** that a Band cannot be drawn with only default values; this is
-      because its *height* |dash| which defaults to ``1`` cm |dash| must be
-      less than its *radius* |dash| which defaults to ``0.5`` cm.  The reason
-      the radius is not ``1``, is because its default value is derived from
-      the *diameter* which in turn has a default of ``1`` cm .
-
 ===== ======
+
+It has the following properties:
+
+- *centre* is at the default x-position ``1.5`` cm and
+  y-position ``1.5`` cm |dash| this is because a circle is normally
+  drawn inside the square, with a side of `1`` cm and with a top-left
+  corner at x-position ``1`` cm and y-position ``1`` cm
+- *radius* is ``0.5`` cm
+- *height* is ``0.25`` cm
+
+**Note** that a Band cannot be drawn with only default values; this is
+because its *height* |dash| which defaults to ``1`` cm |dash| must be
+less than its *radius* |dash| which defaults to ``0.5`` cm.  The reason
+the radius is not ``1``, is because its default value is derived from
+the *diameter* which in turn has a default of ``1`` cm .
 
 
 Example 2. Customised Band
@@ -1207,33 +1225,33 @@ Example 2. Customised Band
             fill="green",
             dot_width=5)
 
-      All the Bands use the same *radius* of ``1.5`` and *height* of ``1``.
-      The radius determines the position of the outer line |dash| arc |dash|
-      while the height is "subtracted" from the radius to determine the
-      position of the inner arc line.
-
-      The top Band sets the centre point around which it is drawn to be
-      *cx* at `2` and `cy` of 4.  The Band is styled with *stroke*, *fill*,
-      amnd *stroke_width*. Its start angle is set at 45 |deg| (anti-clockwise
-      from horizontal east) and the width of the angle is 90 |deg|.
-      In addition, the Band has a *cross* and *dot* which are automatically
-      drawn at the centre.
-
-      The middle Band shows how shapes can be drawn at the vertices |dash|
-      clockwise, from north-east |dash| and at the centre.  For more detail
-      on drawing such shapes, including the ability to rotate them, see
-      `Shapes Common Properties`_.
-
-      The lower Band has similar configuration to the middle Band, but it also
-      has the property *no_ends* set to ``True``.  This will cause the two end
-      lines to be drawn in the same color as the Band's *fill*, giving it an
-      "open" appearance.
-
-      As an example of accessing the Band's :doc:`geometry <shapes_geometry>`,
-      colored Dots are shown located at two of the vertices, as well as at the
-      centre of the Band.
-
 ===== ======
+
+All the Bands use the same *radius* of ``1.5`` and *height* of ``1``.
+The radius determines the position of the outer line |dash| arc |dash|
+while the height is "subtracted" from the radius to determine the
+position of the inner arc line.
+
+The top Band sets the centre point around which it is drawn to be
+*cx* at `2` and `cy` of 4.  The Band is styled with *stroke*, *fill*,
+amnd *stroke_width*. Its start angle is set at 45 |deg| (anti-clockwise
+from horizontal east) and the width of the angle is 90 |deg|.
+In addition, the Band has a *cross* and *dot* which are automatically
+drawn at the centre.
+
+The middle Band shows how shapes can be drawn at the vertices |dash|
+clockwise, from north-east |dash| and at the centre.  For more detail
+on drawing such shapes, including the ability to rotate them, see
+`Shapes Common Properties`_.
+
+The lower Band has similar configuration to the middle Band, but it also
+has the property *no_ends* set to ``True``.  This will cause the two end
+lines to be drawn in the same color as the Band's *fill*, giving it an
+"open" appearance.
+
+As an example of accessing the Band's :doc:`geometry <shapes_geometry>`,
+colored Dots are shown located at two of the vertices, as well as at the
+centre of the Band.
 
 
 Example 3. Band with Text
@@ -1287,17 +1305,17 @@ Example 3. Band with Text
             common=bnd,
         )
 
-      These four Bands share a number of common properties, in terms of their
-      *angle_width* of ``90`` |deg|, *height* of ``0.5``, *radius* of ``1``,
-      as well as the various text properties.`3`
-
-      The different *angle_start* values show how the text is effectively
-      "rotated" relative to the centre of each Band.  A Band does **not**
-      have a defined rotation property, like many other shapes, but rather
-      the rotation value is calculated based on the *angle_start* and the
-      *angle_width* properties.
-
 ===== ======
+
+These four Bands share a number of common properties, in terms of their
+*angle_width* of ``90`` |deg|, *height* of ``0.5``, *radius* of ``1``,
+as well as the various text properties.`3`
+
+The different *angle_start* values show how the text is effectively
+"rotated" relative to the centre of each Band.  A Band does **not**
+have a defined rotation property, like many other shapes, but rather
+the rotation value is calculated based on the *angle_start* and the
+*angle_width* properties.
 
 
 Example 4. Band with Lanes & Sections
@@ -1350,28 +1368,37 @@ Example 4. Band with Lanes & Sections
           sections_dotted=True,
         )
 
-      The top example shows the Band divided into two lanes, simply by
-      setting *lanes* to the value ``2``.
-
-      The middle example shows the Band divided into two lanes, but with
-      differing heights, because of the fractional values assigned to them
-      by the lane's list value of ``[1/3, 7/8]``.  Each lane is divided into
-      three equal *sections* by assigning ``3`` to that property.  Note how
-      the lanes can be styled by the common approach of adding *_stroke* or
-      *_stroke_width* to the property name.
-
-      The bottom example shows the Band divided into two lanes, by
-      setting *lanes* to the value ``2``.  Each lane is then divided into
-      different *sections* sizes by assigning ``[[0.5], [0, 0.333, 0.666, 1]]``
-      to that property.  Note how the sections can be styled by the common
-      approach of adding *_stroke*, *_stroke_width* or *_dotted* to the
-      property name.  Also note that the sections can be drawn at the start
-      **and** end of the Band by including the "fractions" of ``0`` and ``1``
-      respectively.  The use of ``no_ends=True`` means the normal radial lines
-      are **not** drawn at the end of the Band; thus allowing better display
-      of the sections lines in those positions.
-
 ===== ======
+
+The top example shows the Band divided into two lanes, simply by
+setting *lanes* to the value ``2``.
+
+The middle example shows the Band divided into two lanes, but with
+differing heights, because of the fractional values assigned to them
+by the lane's list value of ``[1/3, 7/8]``.  Each lane is divided into
+three equal *sections* by assigning ``3`` to that property.
+
+.. HINT::
+
+    Note how the lanes can be styled by the common approach of
+    appending *_stroke* or *_stroke_width* to the property name.
+
+The bottom example shows the Band divided into two lanes, by
+setting *lanes* to the value ``2``.  Each lane is then divided into
+different *sections* sizes by assigning ``[[0.5], [0, 0.333, 0.666, 1]]``
+to that property.
+
+.. HINT::
+
+    Note how the sections can be styled by the common approach of
+    appending *_stroke*, *_stroke_width* or *_dotted* to the
+    property name.
+
+Note also that the sections can be drawn at the start **and** end
+of the Band by including the "fractions" of ``0`` and ``1``
+respectively.  The use of ``no_ends=True`` means the normal radial lines
+are **not** drawn at the end of the Band; thus allowing better display
+of the sections lines in those positions.
 
 
 .. _circle-command:
@@ -1399,11 +1426,12 @@ Example 1. Default Circle
 
           Circle()
 
-      It has the following properties based on the defaults:
-
-      - upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
-      - diameter of ``1`` cm
 ===== ======
+
+It has the following properties based on the defaults:
+
+- upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
+- diameter of ``1`` cm
 
 
 .. _ellipse-command:
@@ -1426,16 +1454,16 @@ Example 1. Default Ellipse
 
           Ellipse()
 
-      It has the following properties based on the defaults:
-
-      - upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
-      - height of ``1`` cm
-      - width of ``1`` cm
-
-      Because the *height* and *width* default to the same value, it appears
-      as a `Circle`_.
-
 ===== ======
+
+It has the following properties based on the defaults:
+
+- upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
+- height of ``1`` cm
+- width of ``1`` cm
+
+Because the *height* and *width* default to the same value, it appears
+as a `Circle`_.
 
 Example 2. Customised Ellipse
 +++++++++++++++++++++++++++++
@@ -1451,14 +1479,15 @@ Example 2. Customised Ellipse
 
           Ellipse(cx=2, cy=3, width=3, height=4, dot=0.1)
 
-      It has the following properties set for it:
-
-      - centre at x-position ``2`` cm and at y-position ``3`` cm
-      - *height* of ``4`` cm
-      - *width* of ``3`` cm
-
-      Because the *height* is greater than the *width* it has more of an egg-shape.
 ===== ======
+
+It has the following properties set for it:
+
+- centre at x-position ``2`` cm and at y-position ``3`` cm
+- *height* of ``4`` cm
+- *width* of ``3`` cm
+
+Because the *height* is greater than the *width* it has more of an egg-shape.
 
 Example 3. Ellipse Radii
 ++++++++++++++++++++++++
@@ -1501,27 +1530,26 @@ of an Ellipse towards its circumference.
             radii_stroke_width=4,
             radii_stroke="orange")
 
-
-      The top two Ellipses are drawn at the same location with the same
-      basic properties; with their *fill* set to ``None`` to make them
-      transparent.
-
-      These Ellipses also have some of the following properties, which
-      demonstrate how radii can be set and customised:
-
-      - *x* and *y* to set the upper-left position; or *cx* and *cy* to set the
-        centre
-      - *radii* - a list of angles (in N|deg|), or compass points, sets the
-        directions at which the radii lines are drawn
-      - *radii_stroke_width* - if set, will determine the thickness of the radii
-      - *radii_dotted* - if set to True, will make the radii lines dotted
-      - *radii_stroke* - determines the color of the radii
-      - *radii_length* - changes the length of the radii lines
-        (centre to circumference)
-      - *radii_offset* - moves the endpoint of the radii line
-        **away** from the centre
-
 ===== ======
+
+The top two Ellipses are drawn at the same location with the same
+basic properties; with their *fill* set to ``None`` to make them
+transparent.
+
+These Ellipses also have some of the following properties, which
+demonstrate how radii can be set and customised:
+
+- *x* and *y* to set the upper-left position; or *cx* and *cy* to set the
+  centre
+- *radii* - a list of angles (in N|deg|), or compass points, sets the
+  directions at which the radii lines are drawn
+- *radii_stroke_width* - if set, will determine the thickness of the radii
+- *radii_dotted* - if set to True, will make the radii lines dotted
+- *radii_stroke* - determines the color of the radii
+- *radii_length* - changes the length of the radii lines
+  (centre to circumference)
+- *radii_offset* - moves the endpoint of the radii line
+  **away** from the centre
 
 Example 4. Ellipse Radii - Labels
 +++++++++++++++++++++++++++++++++
@@ -1559,32 +1587,32 @@ Example 4. Ellipse Radii - Labels
             radii_labels="ABC",
             dot=0.05)
 
-      Apart from the radii lines themselves, the labels'
-      properties can be set:
-
-      - *radii_labels* - a string or list of strings used for text
-      - *radii_labels_font* - name of the font used for the labels
-      - *radii_labels_rotation* - rotation in degrees relative to radius angle
-      - *radii_labels_size* - point size of labels
-      - *radii_labels_stroke* - the color of the labels
-      - *radii_labels_stroke_width* - thickness of the labels
-
-      The top-most example shows how text strings are created with a list.
-
-      The middle example shows how the text string is split using commas;
-      this results in a list whose members are used to create the labels.
-
-      The lower-most example shows how the same text is repeated for all radii.
-
-      The top example also shows how text is rotated and styled. The radii
-      lines' stroke color is set to match the circle fill, thereby making it
-      "invisible".
-
-      The label rotation is relative to its upright position on the line;
-      so 90 |deg| turns the text to the left and onto its "side", as shown
-      in the middle example.
-
 ===== ======
+
+Apart from the radii lines themselves, the labels'
+properties can be set:
+
+- *radii_labels* - a string or list of strings used for text
+- *radii_labels_font* - name of the font used for the labels
+- *radii_labels_rotation* - rotation in degrees relative to radius angle
+- *radii_labels_size* - point size of labels
+- *radii_labels_stroke* - the color of the labels
+- *radii_labels_stroke_width* - thickness of the labels
+
+The top-most example shows how text strings are created with a list.
+
+The middle example shows how the text string is split using commas;
+this results in a list whose members are used to create the labels.
+
+The lower-most example shows how the same text is repeated for all radii.
+
+The top example also shows how text is rotated and styled. The radii
+lines' stroke color is set to match the circle fill, thereby making it
+"invisible".
+
+The label rotation is relative to its upright position on the line;
+so 90 |deg| turns the text to the left and onto its "side", as shown
+in the middle example.
 
 .. _triangle-command:
 
@@ -1617,12 +1645,12 @@ Example 1. Default Triangle
 
           Triangle()
 
-      It has the following properties based on the defaults:
-
-      - lower-left "corner" at x-position ``1`` cm and y-position ``1`` cm
-      - side - ``1`` cm i.e. all sides are equal (*equilateral* triangle)
-
 ===== ======
+
+It has the following properties based on the defaults:
+
+- lower-left "corner" at x-position ``1`` cm and y-position ``1`` cm
+- side - ``1`` cm i.e. all sides are equal (*equilateral* triangle)
 
 
 .. _hexagon-command:
@@ -1650,13 +1678,14 @@ Example 1. Default Hexagon
 
           Hexagon()
 
-      It has the following properties based on the defaults:
-
-      - upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
-      - flat-to-flat |dash| opposite edges |dash| distance of ``1`` cm
-      - the *orientation*  has the default value (not shown here) of ``flat``
-        i.e. the top edge of the hexagon is parallel to the top of the paper
 ===== ======
+
+It has the following properties based on the defaults:
+
+- upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
+- flat-to-flat |dash| opposite edges |dash| distance of ``1`` cm
+- the *orientation*  has the default value (not shown here) of ``flat``
+  i.e. the top edge of the hexagon is parallel to the top of the paper
 
 Example 2. Pointy Hexagon
 +++++++++++++++++++++++++
@@ -1672,13 +1701,14 @@ Example 2. Pointy Hexagon
 
           Hexagon(orientation="pointy")
 
-      It has the following properties based on the defaults:
-
-      - upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
-      - flat-to-flat height of ``1`` cm
-      - *orientation* of ``pointy`` i.e. the side edge of the hexagon is parallel
-        to the side of the paper
 ===== ======
+
+It has the following properties based on the defaults:
+
+- upper-left "corner" at x-position ``1`` cm and at y-position ``1`` cm
+- flat-to-flat height of ``1`` cm
+- *orientation* of ``pointy`` i.e. the side edge of the hexagon is parallel
+  to the side of the paper
 
 
 .. _pod-command:
@@ -1717,7 +1747,6 @@ has these available:
   are **relative** distances and not **absolute** point values. By default,
   they are not set to any value.
 
-
 The following examples shows different ways how a Pod can be constructed.
 
 
@@ -1736,13 +1765,13 @@ Example 1. Default Pod
 
           Pod()
 
-      It has the following properties based on the defaults:
-
-      - the left point of the line running through the centre of the pod
-        is at x-position ``1`` cm and at y-position ``1`` cm
-      - the *length* of the pod defaults to ``1`` cm
-
 ===== ======
+
+It has the following properties based on the defaults:
+
+- the left point of the line running through the centre of the pod
+  is at x-position ``1`` cm and at y-position ``1`` cm
+- the *length* of the pod defaults to ``1`` cm
 
 Example 2. Customised Pod
 +++++++++++++++++++++++++
@@ -1769,22 +1798,22 @@ Example 2. Customised Pod
             title="Title",
             label="Label")
 
-      The top-left shape is the default.  The top-right shows how using the
-      *centre_line* property enables a line to be drawn from one end of the
-      Pod to the other.
-
-      The smaller middle-left and middle-right shapes show how the Pod can
-      be *rotated* counter-clockwise around its centre |dash| note that centre
-      is calculated the same way regardless of whether the Pod is drawn using
-      *x* and *y* or *cx* and *cy*.
-
-      The large middle shape shows setting the shape's *length*, and how the
-      default size of the curved lines is increased proportionally to it.
-
-      The lower shape shows how the  *heading*, *label* and *title* are set
-      |dash| see `Text Descriptions`_ for more details.
-
 ===== ======
+
+The top-left shape is the default.  The top-right shows how using the
+*centre_line* property enables a line to be drawn from one end of the
+Pod to the other.
+
+The smaller middle-left and middle-right shapes show how the Pod can
+be *rotated* counter-clockwise around its centre |dash| note that centre
+is calculated the same way regardless of whether the Pod is drawn using
+*x* and *y* or *cx* and *cy*.
+
+The large middle shape shows setting the shape's *length*, and how the
+default size of the curved lines is increased proportionally to it.
+
+The lower shape shows how the  *heading*, *label* and *title* are set
+|dash| see `Text Descriptions`_ for more details.
 
 
 Example 3. Customised Pods
@@ -1822,23 +1851,23 @@ Example 3. Customised Pods
             fill_stroke="tomato",
             rotation=-90)
 
-      The top example shows setting of colors and line length for a
-      longer, thicker pod.
-
-      The middle-left example, drawn with a brown fill color, shows how the
-      Pod curve size can be changed by setting the *dy1* property.
-
-      The middle-right example, drawn with a blue fill color, shows how the
-      Pod curve size can be changed by setting the *dy1* and *dx1* properties.
-
-      The lower-left example, drawn with a grey fill color, shows how the
-      Pod's Bezier curves can be set using the  *dy2* and *dx2* properties.
-
-      The lower-right example shows how the Pod Bezier curve can be set
-      using the  *dy2* and *dx2* properties as well as  *dy1* and *dx1*
-      properties in order to create a more recognisable "heart" shape.
-
 ===== ======
+
+The top example shows setting of colors and line length for a
+longer, thicker pod.
+
+The middle-left example, drawn with a brown fill color, shows how the
+Pod curve size can be changed by setting the *dy1* property.
+
+The middle-right example, drawn with a blue fill color, shows how the
+Pod curve size can be changed by setting the *dy1* and *dx1* properties.
+
+The lower-left example, drawn with a grey fill color, shows how the
+Pod's Bezier curves can be set using the  *dy2* and *dx2* properties.
+
+The lower-right example shows how the Pod Bezier curve can be set
+using the  *dy2* and *dx2* properties as well as  *dy1* and *dx1*
+properties in order to create a more recognisable "heart" shape.
 
 
 .. _polygon-command:
@@ -1880,12 +1909,14 @@ Example 1. Default Polygon
 
           Polygon()
 
-      It has the following properties based on the defaults:
-
-      - centre at x-position ``1`` cm and at y-position ``1`` cm
-      - ``6`` sides
-      - a *side* length of  ``1`` cm
 ===== ======
+
+It has the following properties based on the defaults:
+
+- centre at x-position ``1`` cm and at y-position ``1`` cm
+- ``6`` sides
+- a *side* length of  ``1`` cm
+
 
 Example 2. Polygon with Sides
 +++++++++++++++++++++++++++++
@@ -1910,15 +1941,17 @@ Example 2. Polygon with Sides
             cx=3, cy=1, sides=5,
             radius=1, label="Five")
 
-      It can be seen that each shape is constructed as follows:
-
-      - *centre* - using *cx* and *cy* values
-      - *radius* - ``1`` cm in each case
-      - *sides* - varying from ``7`` down to ``5``
-
-      Even-sided polygons have a "flat" top, whereas odd-sided ones are
-      asymmetrical; this can be adjusted through `rotation`_.
 ===== ======
+
+It can be seen that each shape is constructed as follows:
+
+- *centre* - using *cx* and *cy* values
+- *radius* - ``1`` cm in each case
+- *sides* - varying from ``7`` down to ``5``
+
+Even-sided polygons have a "flat" top, whereas odd-sided ones are
+asymmetrical; this can be adjusted through `rotation`_.
+
 
 Example 3. Polygon with Radii
 +++++++++++++++++++++++++++++
@@ -1931,24 +1964,6 @@ Example 3. Polygon with Radii
 |pl2| This example shows the shape constructed using the command with the
       additional properties.
 
-      The **lower** example:
-
-      .. code:: python
-
-          Polygon(
-              cx=2, cy=4, sides=8, radius=1,
-              radii="1,3,7")
-
-      It has the following properties:
-
-      - *centre* at x-position ``2`` cm and at y-position ``4`` cm, with a *radius*
-        size of ``1`` cm
-      - *sides* - ``8`` sides
-      - *radii* - set to ``1, 3, 7`` to enable lines to be drawn from the centre
-        of the polygon to three of its vertices  (starting from the top)
-
-      The **top** example:
-
       .. code:: python
 
           Polygon(
@@ -1960,26 +1975,39 @@ Example 3. Polygon with Radii
               dot=0.1, dot_stroke="red"
           )
 
-      It has the following properties:
-
-      - *centre* at x-position ``2`` cm and at y-position ``1`` cm, with a *radius*
-        size of ``1`` cm
-      - *sides* - ``10``
-      - *radii* - set to ``*`` to enable lines to be drawn from the centre
-        of the polygon to all of its vertices; the radii properties are then set:
-
-        - *radii_offset* - set to ``0.75`` cm; distance away from the centre
-          that the radii will start
-        - *radii_length*  - set to ``0.25`` cm
-        - *radii_stroke_width* - set to ``1`` point; a slightly thicker line
-
-      .. NOTE::
-
-        When the radii length is shorter than the distance from
-        vertex to centre, the line will still go in the same direction
-        but never touch the vertex.
+          Polygon(
+              cx=2, cy=4, sides=8, radius=1,
+              radii="1,3,7")
 
 ===== ======
+
+The **lower** example has the following properties:
+
+- *centre* at x-position ``2`` cm and at y-position ``4`` cm, with a *radius*
+  size of ``1`` cm
+- *sides* - ``8`` sides
+- *radii* - set to ``1, 3, 7`` to enable lines to be drawn from the centre
+  of the polygon to three of its vertices  (starting from the top)
+
+The **top** example has the following properties:
+
+- *centre* at x-position ``2`` cm and at y-position ``1`` cm, with a *radius*
+  size of ``1`` cm
+- *sides* - ``10``
+- *radii* - set to ``*`` to enable lines to be drawn from the centre
+  of the polygon to all of its vertices; the radii properties are then set:
+
+  - *radii_offset* - set to ``0.75`` cm; distance away from the centre
+    that the radii will start
+  - *radii_length*  - set to ``0.25`` cm
+  - *radii_stroke_width* - set to ``1`` point; a slightly thicker line
+
+.. NOTE::
+
+  When the radii length is shorter than the distance from
+  vertex to centre, the line will still go in the same direction
+  but never touch the vertex.
+
 
 Example 4. Polygon with Perbii
 ++++++++++++++++++++++++++++++
@@ -1996,24 +2024,6 @@ of the sides of the polygon to the polygon's centre.
 |pl3| This example shows the shape constructed using the command with the
       additional properties.
 
-      The **lower** example:
-
-      .. code:: python
-
-          Polygon(
-              cx=2, cy=4, sides=8,
-              radius=1, perbii='*')
-
-      It has the following properties:
-
-      - *centre* at x-position ``2`` cm and at y-position ``4`` cm, with a *radius*
-        size of ``1`` cm
-      - *sides* - ``8`` sides (an octagon)
-      - *perbii* - set to ``*``; this means lines are drawn from each of the
-        centres of the sides of the polygon to its centre
-
-      The **top** example:
-
       .. code:: python
 
           Polygon(
@@ -2024,29 +2034,42 @@ of the sides of the polygon to the polygon's centre.
             perbii_stroke_width=1,
             dot=0.1, dot_stroke="red")
 
-      It has the following properties:
-
-      - *centre* at x-position ``2`` cm and at y-position ``1`` cm
-      - *radius* size of ``1`` cm
-      - *sides* - ``8`` (an octagon)
-      - *perbii* - lines drawn to sides 2, 4 and 7
-
-      The edges of the polygon are numbered; the east-most facing edge is 1,
-      and then numbers increase in an clockwise direction.
-
-      Its properties can be set as follows:
-
-      - *perbii* - a list of edges to use
-      - *perbii_offset* - set to ``0.25`` cm; the distance away from the centre
-        that the lines will start to be drawn
-      - *perbii_length*  - set to ``0.5`` cm
-      - *perbii_stroke_width* - set to ``1`` point; a slightly thicker line
-
-      Note that when the *perbii length* is shorter than that the distance from
-      centre point to edge, the line will still go in the same direction but
-      never touch the vertex or the edge.
+          Polygon(
+              cx=2, cy=4, sides=8,
+              radius=1, perbii='*')
 
 ===== ======
+
+The **lower** example has the following properties:
+
+- *centre* at x-position ``2`` cm and at y-position ``4`` cm, with a *radius*
+  size of ``1`` cm
+- *sides* - ``8`` sides (an octagon)
+- *perbii* - set to ``*``; this means lines are drawn from each of the
+  centres of the sides of the polygon to its centre
+
+The **top** example has the following properties:
+
+- *centre* at x-position ``2`` cm and at y-position ``1`` cm
+- *radius* size of ``1`` cm
+- *sides* - ``8`` (an octagon)
+- *perbii* - lines drawn to sides 2, 4 and 7
+
+The edges of the polygon are numbered; the east-most facing edge is 1,
+and then numbers increase in an clockwise direction.
+
+Its properties can be set as follows:
+
+- *perbii* - a list of edges to use
+- *perbii_offset* - set to ``0.25`` cm; the distance away from the centre
+  that the lines will start to be drawn
+- *perbii_length*  - set to ``0.5`` cm
+- *perbii_stroke_width* - set to ``1`` point; a slightly thicker line
+
+Note that when the *perbii length* is shorter than that the distance from
+centre point to edge, the line will still go in the same direction but
+never touch the vertex or the edge.
+
 
 Example 5. Polygon Rotation
 +++++++++++++++++++++++++++
@@ -2090,17 +2113,18 @@ Example 5. Polygon Rotation
             cy=5, cx=3.0,
             rotation=60, label="60")
 
-      The examples have the following properties:
-
-      - *common* - set shared diameter, sides and fill for all Polygons
-      - *cx* and *cy* - set the centre location for the Polygon
-      - *radius* - ``1`` cm in each case
-      - *sides* - the default of ``6`` in each case (a `hexagon`_ shape)
-      - *rotation* - varies from 0 |deg| to 60 |deg|
-
-      The rotation defined here is anti-clockwise from the horizontal.
-
 ===== ======
+
+The examples have the following properties:
+
+- *common* - set shared diameter, sides and fill for all Polygons
+- *cx* and *cy* - set the centre location for the Polygon
+- *radius* - ``1`` cm in each case
+- *sides* - the default of ``6`` in each case (a `hexagon`_ shape)
+- *rotation* - varies from 0 |deg| to 60 |deg|
+
+The rotation defined here is anti-clockwise from the horizontal.
+
 
 Example 6. Polygon Slices
 +++++++++++++++++++++++++
@@ -2126,14 +2150,15 @@ colors are repeated, starting from the first one.
             slices=['red', 'orange', 'yellow', 'green',
                     'aqua', 'pink', 'violet', 'purple'])
 
-      This example has the following properties:
-
-      - *cx* and *cy* - set the centre location
-      - *radius* - ``1`` cm
-      - *sides* - set to ``8`` (an octagon)
-      - *slices* - list of named colors that will be drawn
-        seqentially
 ===== ======
+
+This example has the following properties:
+
+- *cx* and *cy* - set the centre location
+- *radius* - ``1`` cm
+- *sides* - set to ``8`` (an octagon)
+- *slices* - list of named colors that will be drawn
+  seqentially
 
 
 .. _polyshape-command:
@@ -2160,23 +2185,25 @@ Example 1. Default Polyshape
 ++++++++++++++++++++++++++++
 `^ <polyshape-command_>`_
 
+If the shape is constructed using the command with only defaults:
+
+.. code:: python
+
+    Polyshape()
+
+Then nothing will be visible; instead you will see a warning::
+
+  WARNING:: There are no points to draw the Polyshape
+
+Like `Polyline <polyline-command_>`_ the Polyshape requires a list of
+points to be constructed.
+
 .. |shp| image:: images/customised/polyshape_default.png
    :width: 330
 
 ===== ======
-|shp| If the shape is constructed using the command with only defaults:
-
-      .. code:: python
-
-        Polyshape()
-
-      Then nothing will be visible; instead you will see a warning::
-
-        WARNING:: There are no points to draw the Polyshape
-
-      Like Polyline, the Polyshape requires a list of points to be constructed.
-
-      This example shows how to do this using the command with these properties:
+|shp| This example shows how to construct the shape using the command
+      with these properties:
 
       .. code:: python
 
@@ -2188,27 +2215,28 @@ Example 1. Default Polyshape
               (3, 1),
               (3, 2)])
 
-      It has the following properties:
-
-      - starts at x-position ``1`` cm and y-position ``2`` cm
-      - second point is at x-position ``1`` cm and y-position ``1`` cm
-      - third point is at x-position ``2`` cm and y-position ``0`` cm
-      - etc.
-
-      The *points* for a Polyshape which represent its vertices are given in a
-      list:
-
-      - all points are listed inside the square brackets from ``[`` to ``]``
-      - each *x* and *y* are provided as a pair of values in round brackets
-      - each *x* and *y* are separated by a comma
-      - each pair of values in the list is separated by a comma
-
-      Lines are drawn between each successive point in the list; **including a
-      line from the last to the first**.
-
-      The default *stroke* and *fill* apply to this example of a Polyshape.
-
 ===== ======
+
+It has the following properties:
+
+- starts at x-position ``1`` cm and y-position ``2`` cm
+- second point is at x-position ``1`` cm and y-position ``1`` cm
+- third point is at x-position ``2`` cm and y-position ``0`` cm
+- etc.
+
+The *points* for a Polyshape which represent its vertices are given in a
+list:
+
+- all points are listed inside the square brackets from ``[`` to ``]``
+- each *x* and *y* are provided as a pair of values in round brackets
+- each *x* and *y* are separated by a comma
+- each pair of values in the list is separated by a comma
+
+Lines are drawn between each successive point in the list; **including a
+line from the last to the first**.
+
+The default *stroke* and *fill* apply to this example of a Polyshape.
+
 
 Example 2. Polyshape: Centre and Steps
 ++++++++++++++++++++++++++++++++++++++
@@ -2247,46 +2275,47 @@ the **relative** distance from the last point drawn.
             stroke="peru",
         )
 
-      As in Example 1, the *points* are used to construct the outline of the
-      "house" shape.
-
-      Other properties include:
-
-      - *x* and *y* are used to provide offsets for the start; in this case
-        ``1`` is added to the start of the y-position, and for each value
-        thereafter
-      - the centre is *defined* to be at x-position ``2`` cm and y-position
-        ``1`` cm
-      - *cross* - sets the length of each of the two lines that cross at the
-        centre to be ``0.5`` cm
-      - *label* - sets the text appearing at the defined centre position
-      - *fill* - color of ``sandybrown`` (hexadecimal value ``#F4A460``)
-        for the shape's' interior
-      - *stroke* - color of ``peru`` (hexadecimal value ``#CD853F``)
-
-      *Reminder:* ``cx`` and ``cy`` affect the drawing of the cross and label
-      but do **not** affect the drawing of the shape itself.
-
-      The lower shape shows how create a Polyshape using the command with
-      these properties:
-
-      .. code:: python
-
-        Polyshape(
-          x=1, y=4,
-          steps='0.5,0 0,1.5 1.5,0 0,-1.5 0.5,0 0,0.5 -2.5,0 0,-0.5',
-          stroke="sandybrown",
-          stroke_width=3,
-          fill="seagreen")
-
-      Here, the *steps* property results in the drawing of an outline
-      using a series of distances |dash| or offsets |dash| from the last
-      point.  The start is provided by the *x* and *y* values.
-
-      Each pair of comma-separated values are x- and y-distances
-      respectively.
-
 ===== ======
+
+As in Example 1, the *points* are used to construct the outline of the
+"house" shape.
+
+Other properties include:
+
+- *x* and *y* are used to provide offsets for the start; in this case
+  ``1`` is added to the start of the y-position, and for each value
+  thereafter
+- the centre is *defined* to be at x-position ``2`` cm and y-position
+  ``1`` cm
+- *cross* - sets the length of each of the two lines that cross at the
+  centre to be ``0.5`` cm
+- *label* - sets the text appearing at the defined centre position
+- *fill* - color of ``sandybrown`` (hexadecimal value ``#F4A460``)
+  for the shape's' interior
+- *stroke* - color of ``peru`` (hexadecimal value ``#CD853F``)
+
+*Reminder:* ``cx`` and ``cy`` affect the drawing of the cross and label
+but do **not** affect the drawing of the shape itself.
+
+The lower shape shows how create a Polyshape using the command with
+these properties:
+
+.. code:: python
+
+  Polyshape(
+    x=1, y=4,
+    steps='0.5,0 0,1.5 1.5,0 0,-1.5 0.5,0 0,0.5 -2.5,0 0,-0.5',
+    stroke="sandybrown",
+    stroke_width=3,
+    fill="seagreen")
+
+Here, the *steps* property results in the drawing of an outline
+using a series of distances |dash| or offsets |dash| from the last
+point.  The start is provided by the *x* and *y* values.
+
+Each pair of comma-separated values are x- and y-distances
+respectively.
+
 
 Example 3. Polyshape Offset
 +++++++++++++++++++++++++++
@@ -2316,31 +2345,32 @@ pairs of comma-separated values; so instead of ``[(0,0), (1,1)]`` just use
             cx=1, cy=0.5,
             fill="gold",
             label="Left ....... Right")
+
         Polyshape(
             x=1, y=2,
             points="0,0 0,1 2,0 2,1 0,0",
             fill="chartreuse",
             label="Left ....... Right")
 
-      As in Example 2, the *points* property is used to construct the outline
-      of the Polyshape. In this case, the points are set by a string of
-      space-separated pairs of values.
-
-      The *fill* color defines the color of the interior of the shapes.
-
-      For the ``gold`` color Polyshape, the *cx* and *cy* values have been set.
-      These values **only** affect the drawing of the *label*, and **not** the
-      shape itself!
-
-      The points used to define the ``green`` Polyshape are the same as those
-      used for ``gold`` one, but because the  *x* and *y* values have also
-      been set, this causes the whole shape to be be drawn down and to the
-      right.
-
-      The ``green`` Polyshape has no *cx* and *cy* values set; therefore the
-      label cannot be drawn!
-
 ===== ======
+
+As in Example 2, the *points* property is used to construct the outline
+of the Polyshape. In this case, the points are set by a string of
+space-separated pairs of values.
+
+The *fill* color defines the color of the interior of the shapes.
+
+For the ``gold`` color Polyshape, the *cx* and *cy* values have been set.
+These values **only** affect the drawing of the *label*, and **not** the
+shape itself!
+
+The points used to define the ``green`` Polyshape are the same as those
+used for ``gold`` one, but because the  *x* and *y* values have also
+been set, this causes the whole shape to be be drawn down and to the
+right.
+
+The ``green`` Polyshape has no *cx* and *cy* values set; therefore the
+label cannot be drawn!
 
 
 Example 4. Polyshape with Snail
@@ -2424,24 +2454,23 @@ Creating a line is done as follows:
             stroke_width=1,
             fill="seagreen")
 
-
-      The top example ilustrates the use of the ``r`` term to change the angle
-      of the line to the "right" of the direction it was aimed at before (north
-      east, in the first case). It also shows how the ``**`` term constructs a
-      line back to the start.
-
-      The middle example |dash| based on the one shown for the Turtle |dash|
-      shows how a simple move-and-turn can be repeated multiple times (using
-      the ``*`` multiplier to make copies) to construct a more complex shape.
-
-      The lower example is a repeat of the one shown for
-      `Example 2. Polyshape: Centre and Steps`_ but constructed with simple
-      compass directions.  It may not be that much shorter, but it could be
-      clearer.  In addition it can easily be scaled, as can be seen from the
-      small "inset" shape - the same *snail* but shrunk in size using
-      ``scaling=0.25``.
-
 ===== ======
+
+The top example ilustrates the use of the ``r`` term to change the angle
+of the line to the "right" of the direction it was aimed at before (north
+east, in the first case). It also shows how the ``**`` term constructs a
+line back to the start.
+
+The middle example |dash| based on the one shown for the Turtle |dash|
+shows how a simple move-and-turn can be repeated multiple times (using
+the ``*`` multiplier to make copies) to construct a more complex shape.
+
+The lower example is a repeat of the one shown for
+`Example 2. Polyshape: Centre and Steps`_ but constructed with simple
+compass directions.  It may not be that much shorter, but it could be
+clearer.  In addition it can easily be scaled, as can be seen from the
+small "inset" shape - the same *snail* but shrunk in size using
+``scaling=0.25``.
 
 
 .. _qrcode-command:
@@ -2475,39 +2504,27 @@ set the size, are:
 Example 1. Default QRCode
 +++++++++++++++++++++++++
 
+The shape cannot be constructed using only default properties:
+
+.. code:: python
+
+    QRCode()
+
+Nothing will be visible; instead you will see a warning::
+
+  WARNING:: No text supplied for the QRCode shape!
+
+
 .. |qrc| image:: images/customised/qr_code.png
    :width: 330
 
 ===== ======
-|qrc| The shape cannot be constructed using only default properties:
-
-      .. code:: python
-
-          QRCode()
-
-      Nothing will be visible; instead you will see a warning::
-
-        WARNING:: No text supplied for the QRCode shape!
-
-      This example shows the shape constructed using the commands with these
+|qrc| This example shows the shape constructed using the commands with these
       properties:
 
       .. code:: python
 
         QRCode("qrcode1.png", text="Help")
-
-      The first command uses the defaults which means it has the following
-      properties automtically set for it:
-
-      - upper-left corner at x-position ``1`` cm and at y-position ``1`` cm
-      - *width* and *height* - default to ``1`` cm
-      - *scaling* - default is ``1``, so 1 pixel per square
-      - *stroke* - is ``black`` for the squares color
-      - *fill* - is ``white`` for the background color
-
-      The second command overides various of these defaults:
-
-      .. code:: python
 
         QRCode(
             'qrcode2.png',
@@ -2519,9 +2536,19 @@ Example 1. Default QRCode
             scaling=5
         )
 
-      In this example, the QR Code is now larger with different colors.
-
 ===== ======
+
+The first command uses the defaults which means it has the following
+properties automtically set for it:
+
+- upper-left corner at x-position ``1`` cm and at y-position ``1`` cm
+- *width* and *height* - default to ``1`` cm
+- *scaling* - default is ``1``, so 1 pixel per square
+- *stroke* - is ``black`` for the squares color
+- *fill* - is ``white`` for the background color
+
+The second command overides various of these defaults;
+In this example, the QR Code is now larger with different colors.
 
 
 .. _rectangle-command:
@@ -2549,14 +2576,16 @@ Example 1. Default Rectangle
 
           Rectangle()
 
-      It has the following properties set for it:
-
-      - upper-left corner at x-position ``1`` cm and y-position ``1`` cm
-      - *width* and *height* - default to ``1`` cm
-
-      Because all sides of the Rectangle are equal, it appears as though it
-      is a `Square`_.
 ===== ======
+
+It has the following properties set for it:
+
+- upper-left corner at x-position ``1`` cm and y-position ``1`` cm
+- *width* and *height* - default to ``1`` cm
+
+Because all sides of the Rectangle are equal, it appears as though it
+is a `Square`_.
+
 
 Example 2. Customised Rectangle
 +++++++++++++++++++++++++++++++
@@ -2572,17 +2601,18 @@ Example 2. Customised Rectangle
 
           Rectangle(cx=2, cy=3, width=3, height=4, dot=0.1)
 
-      It has the following properties set for it:
-
-      - *cx* and *cy* - set the centre at x-position ``2`` cm and
-        y-position ``3`` cm
-      - *height* - ``4`` cm
-      - *width* - ``3`` cm
-      - *dot* - small, filled circle placed at the centre of size ``0.1``
-
-      Because the *height* is greater than the *width* the Rectangle has an
-      appearance like a playing card.
 ===== ======
+
+It has the following properties set for it:
+
+- *cx* and *cy* - set the centre at x-position ``2`` cm and
+  y-position ``3`` cm
+- *height* - ``4`` cm
+- *width* - ``3`` cm
+- *dot* - small, filled circle placed at the centre of size ``0.1``
+
+Because the *height* is greater than the *width* the Rectangle has an
+appearance like a playing card.
 
 
 .. _rhombus-command:

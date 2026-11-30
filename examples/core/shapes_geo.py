@@ -18,7 +18,7 @@ txt = Common(x=0, y=0, font_size=8, align="left")
 
 # ---- shapes - compass points
 Text(common=txt, text='Named "geo" points')
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 sh = Rectangle(
     cx=1, cy=1, height=1, width=1.5,
     label="rectangle", label_size=6)
@@ -66,7 +66,7 @@ PageBreak()
 
 # ---- polyshape/sector - geo points
 Text(common=txt, text='Reuse of "geo" points')
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 hx = Hexagon(
   x=0, y=0.85, height=2,
   fill="yellow",
@@ -87,7 +87,7 @@ PageBreak()
 
 # ---- polygon - numbered and named points
 Text(common=txt, text='Polygon: "geo" points')
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 # triangle
 p1 = Polygon(x=1, y=1, sides=3, side=1.5)
 Dot(cxy=p1.geo.n, fill_stroke="red")
@@ -127,7 +127,7 @@ PageBreak()
 
 # ---- hexagon - vertices and perbii points
 Text(common=txt, text='Hexagon: "geo" points')
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Image("compass.png", x=0, y=0.1, height=2, width=2)
 hx = Hexagon(x=-0.15, y=0.1, height=2, fill=None, stroke_width=1)
 Dot(cxy=hx.geo.ne, fill_stroke="red")
@@ -167,7 +167,7 @@ PageBreak()
 
 # ---- circle - multi points
 Text(common=txt, text='Circle: multi-points')
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Image("compass.png", x=2.1, y=0.125, height=1.75, width=1.75)
 cr = Circle(cx=3, cy=1, radius=1, fill=None, stroke_width=1, stroke="red")
 Font(size=6)
