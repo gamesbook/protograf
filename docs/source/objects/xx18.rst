@@ -1449,13 +1449,20 @@ Example 2: Track Styling Functions
         XX18State(board=xgtsf)
 
         xgtsf.track(
-            'A1 B2', position='nw,se', style="dashed")
+            'A1', position='nw,se', style="dashed")
         xgtsf.track(
-            'C3', position='ne,n', color="blue", style="dashed")
+            'C3', position='ne,n', color="blue", style="d")
         xgtsf.track_edge(
-            'A3', 'nw', 30, .3, 0, style="dashed")
+            'B2', 'n', 30, .3, 0, style="narrow")
         xgtsf.track(
-            'B4', position='sw,ne', town="middle", color=None, style="dashed")
+            'C1', position='sw,ne', town="middle", color=None, style="n")
+
+        xgtsf.track(
+            'A3', position='nw,se', style="solid")
+        xgtsf.track_edge(
+            'B4', 'n', 30, .3, 0, style="s")
+        xgtsf.track(
+            'C5', position='sw,ne', town="middle", color=None, style="dual")
 
         xgtsf.track(
             'A5 B6', position='nw,se', style="thin")
@@ -1472,13 +1479,19 @@ For the ``track`` and ``track_edge`` functions, in addition to the use of the
 *color* property to override the track's default color, the *style* can also
 be set.
 
-The top half of the examples here show when "normal" track is set to be
-``dashed`` by setting ``style="dashed"``. This effectively adds a series of
+The top part of the examples here show when "normal" track is set to be
+``dashed`` by setting ``style="dashed"`` or ``style="narrow"`` (to
+represent a narrow gauge line). This effectively adds a series of
 equally spaced blocks which, by default, are ``white``. The example in ``C3``
 shows how setting the *color* to override the track's default demonstrates
 that it is the color of the "gap" between the blocks that is visible.
 
-The lower half of the examples here show when "normal" track is set to be
+The middle part of the examples here show when "normal" track is set to
+be ``solid`` by setting ``style="solid"`` or ``style="dual"`` (to
+represent a dual gauge line).  This effectively adds a solid
+thick white line along the track which, by default, is ``white``.
+
+The lower part of the examples here show when "normal" track is set to be
 ``thin`` by setting ``style="thin"``.  This simply changes the width of
 the outer |dash| usually ``white`` |dash| and the inner |dash| usually
 ``black`` |dash| lines used to draw the track. The example in ``A7``
@@ -1775,12 +1788,14 @@ the ``XX18Game()`` command, that be changed in a JSON file; see
 * ``"XX18_REVENUE_FILL"`` - default is ``None``; in-hex revenue circle fill color
 * ``"XX18_TRACK_INNER_WIDTH"`` - default is ``0.4`` cm; width of outer, white track
 * ``"XX18_TRACK_OUTER_WIDTH"`` - default is ``0.5`` cm; width of inner, black track
-* ``"XX18_TRACK_DASHED_WIDTH"`` - default is ``0.3`` cm; width of dashed track
+* ``"XX18_TRACK_DASHED_WIDTH"`` - default is ``0.3`` cm; width of dashed track  (narrow gauge)
+* ``"XX18_TRACK_SOLID_WIDTH"`` - default is ``0.3`` cm; width of solid track  (dual gauge)
 * ``"XX18_TRACK_INNER_THIN_WIDTH"`` - default is ``0.1`` cm; width of outer, white, thin track
 * ``"XX18_TRACK_OUTER_THIN_WIDTH"`` - default is ``0.15`` cm; width of inner, black thin track
 * ``"XX18_TRACK_INNER_FILL"`` - default is ``black``; track inner color
 * ``"XX18_TRACK_OUTER_FILL"`` - default is ``white``; track outer color
-* ``"XX18_TRACK_DASHED_FILL"`` - default is ``white``; track dashes color
+* ``"XX18_TRACK_DASHED_FILL"`` - default is ``white``; track dashes color (narrow gauge)
+* ``"XX18_TRACK_SOLID_FILL"`` - default is ``white``; track solid color (dual gauge)
 * ``"XX18_MOUNTAIN_SIDE"`` - default is ``0.6`` cm; side of the triangle
 * ``"XX18_MOUNTAIN_FILL"`` - default is ``black``; color inside the triangle
 * ``"XX18_SPIKE_FRACTION_SHORT"`` - default is ``0.1``; fraction of hexagon diameter
@@ -1859,7 +1874,7 @@ built-in functions.
 * *stroke* - the color name for a line
 * *style* - this is an additional option |dash| used when drawing a town,
   it can be ``circle`` (default) or ``rectangle``; used when drawing track,
-  or track_curve, it can be ``thin`` or ``dashed`` (no default)
+  or track_curve, it can be ``thin``, ``solid`` or ``dashed`` (no default)
 * *thing* - a **protograf** :doc:`shape <../core_shapes>`
 * *town* - where a town "block" should appear on a track; this can
   be ``middle``, ``start`` or ``end``
@@ -1912,7 +1927,7 @@ then switch that out with a substitute /fallback value.
 * ``town(location, label, direction, distance, style, rotation, color, stroke, label_size)``
 * ``track(location, label, position, town, color, style)``
 * ``track_curve(location, direction, distance, height, color, style)``
-* ``track_edge(location, position, direction, distance, height, color)``
+* ``track_edge(location, position, direction, distance, height, color, style)``
 
 
 .. _xx18market-command:
