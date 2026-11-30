@@ -1598,10 +1598,12 @@ exceptions.  For these cases, you need to fall back to using
         # "on map"
         Text("Togo", xy=xgf.B8.c, stroke="white", font_size=18)
 
-        # "off map"
+        # "off map" (map source)
         Text(
           "Map: https://simplemaps.com/svg/country/gh#all",
           x=xgf.F8.s.x, y=24.75, font_size=8)
+
+        # "off map" (game name)
         Text(
            wrap=True,
            x=xgf.G5.se.x + 1,
@@ -1617,6 +1619,40 @@ exceptions.  For these cases, you need to fall back to using
            text='18Ghana'
         )
 
+        # "off map" (order of rounds)
+        Rectangle(
+            x=xgf.B2.s.x - 5,
+            y=xgf.B2.sw.y + 0.5 ,
+            height=3.5, width=3.5,
+            fill="xgray",
+            rounded=True)
+        sx = xgf.B2.s.x - 4
+        sy = xgf.B2.sw.y + 1.5
+        or1 = Circle(
+            radius=0.6,
+            cx=sx,
+            cy=sy,
+            fill="yellow",
+            label="OR1")
+        or2 = Circle(
+            radius=0.6,
+            cx=sx + 1.5,
+            cy=sy,
+            fill="sienna",
+            label="OR2")
+        sm = Circle(
+            radius=0.6,
+            cx=sx + 0.75,
+            cy=sy + 1.5,
+            fill="white",
+            label="SM")
+        Line(
+            links=[or1, or2, sm, or1],
+            stroke_width=1,
+            curve=0.5,
+            arrow=True)
+
+        # "off map" (start and limits)
         tt = Table(
           y=xgf.G1.s.y + 0.4,
           x=xgf.G1.w.x,
@@ -1681,9 +1717,10 @@ makes uses of the geometry available for that hexagon; in this case it is
 using the ``c`` (short for ``centre``) property of the hexagon to locate where
 the text is displayed.
 
-The other ``Text`` and :ref:`Table <table-command>` commands are added to
-illustrate how the additional elements of a more complete map can be
-created with **protograf**.
+The other ``Text``, :ref:`Line <line-command>`,
+:ref:`Circle <circle-command>` and :ref:`Table <table-command>` commands
+are added to illustrate how the additional elements of a more complete map
+can be created with **protograf**.
 
 
 Python Functions
