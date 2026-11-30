@@ -93,6 +93,7 @@ Examples showing how the Blueprint can be styled are described below.
 - `Style: Gray <blueStyleGray_>`_
 - `Stroke <blueStroke_>`_
 - `Fill <blueFill_>`_
+- `Frame <blueFrame_>`_
 - `Decimals <blueDec_>`_
 - `Edge Numbering <blueEdge_>`_
 - `Edge Numbering at x and y <blueEdgeXY_>`_
@@ -282,6 +283,29 @@ Fill
 
       **Note**: changes to line stroke, and line and fill color, will
       override the defaults for a chosen style.
+
+===== ======
+
+.. _blueFrame:
+
+Frame
+----
+`↑ <blueprint_>`_
+
+.. |blf| image:: images/custom/blueprint/frame.png
+   :width: 330
+
+===== ======
+|blf| This example shows the Blueprint constructed using the command with these
+      properties:
+
+        .. code:: python
+
+          Blueprint(frame=1)
+
+      It has the following properties set:
+
+      - *frame* - sets the point width  of a line drawn around the page edge
 
 ===== ======
 
