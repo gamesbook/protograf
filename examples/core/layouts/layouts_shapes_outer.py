@@ -25,7 +25,7 @@ rct_common = Common(label_size=5, points=[('s', 0.1)], height=0.5, width=0.5)
 sqr = square(common=is_common, side=0.9, label_size=6)
 sqr5 = square(common=is_common, side=1.0, label_size=8, fill="yellow")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Rect.Locations: SW->north/outer + sequence")
 rect = RectangularLocations(
     x=0.5, y=0.5, cols=4, rows=6, interval=1,
@@ -40,7 +40,7 @@ rct1 = square(common=rct_small, fill_stroke="palegreen")
 rct5 = square(common=rct_small, fill_stroke="lightgreen")
 rct10 = square(common=rct_small, fill_stroke="mediumseagreen")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Rect.Locations: NW->east/outer + stop")
 rect = RectangularLocations(
     x=0.25, y=0.25, cols=8, rows=11, interval=0.5, stop=26,
@@ -58,7 +58,7 @@ rct3 = rectangle(
     common=rct_common, label="{{sequence}}",
     fill="maroon", stroke="rosybrown")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Rect.Locations: SW/outer + rotate + corner")
 rrect = RectangularLocations(
     x=0.5, y=0.75, cols=7, rows=10, interval=0.5,

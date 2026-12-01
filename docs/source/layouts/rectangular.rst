@@ -155,14 +155,13 @@ Example 1. Rows and Columns
             cols=3, rows=4)
         Layout(rect, shapes=[a_circle])
 
-      As can be seen the sequence starts, by default, in the lower-left;
-      and increases from left to right and then from bottom to top.
-
-      The column and row numbers (which follow next to the *//* in the
-      label) show that the topmost row is ``1`` and leftmost column
-      is ``1``.
-
 ===== ======
+
+As can be seen the sequence starts, by default, in the lower-left;
+and increases from left to right and then from bottom to top.
+
+The column and row numbers (which follow next to the *//* in the
+label) show that the topmost row is ``1`` and leftmost column is ``1``.
 
 Example 2. Start and Direction
 ------------------------------
@@ -182,10 +181,10 @@ Example 2. Start and Direction
             start="NW", direction="east")
         Layout(rect, shapes=[a_circle])
 
-      Here the sequence starts in the top-left / northwest ("NW") corner,
-      and then flows to the right ("east") and down.
-
 ===== ======
+
+Here the sequence starts in the top-left / northwest ("NW") corner,
+and then flows to the right ("east") and down.
 
 Example 3. Row and Column Interval
 ----------------------------------
@@ -205,12 +204,12 @@ Example 3. Row and Column Interval
             interval=1.25)
         Layout(rect, shapes=[a_circle])
 
-      Here the sequence starts in the top-left / northwest ("NW") corner,
-      and then flows to the right ("east") and down.
-
-      The *interval* property adds spacing in both x- and y-directions.
-
 ===== ======
+
+Here the sequence starts in the top-left / northwest ("NW") corner,
+and then flows to the right ("east") and down.
+
+The *interval* property adds spacing in both x- and y-directions.
 
 .. |02b| image:: ../images/layouts/rect_basic_interval_row_col.png
    :width: 330
@@ -227,10 +226,10 @@ Example 3. Row and Column Interval
             interval_y=1.25, interval_x=0.75)
         Layout(rect, shapes=[a_circle])
 
-      The *x-interval* property adds spacing in the x-direction, which is less
-      than the *y-interval* property spacing in the y-direction.
-
 ===== ======
+
+The *x-interval* property adds spacing in the x-direction, which is less
+than the *y-interval* property spacing in the y-direction.
 
 Example 4. Row and Column Offset
 --------------------------------
@@ -251,12 +250,12 @@ Example 4. Row and Column Offset
             col_even=0.5)
         Layout(rect, shapes=[a_circle])
 
-      The *col_even* adds a positive value to every even column, making
-      these shift downwards relative to the odd columns.
-
-      Setting a value for *col_odd* would have the opposite effect.
-
 ===== ======
+
+The *col_even* adds a positive value to every even column, making
+these shift downwards relative to the odd columns.
+
+Setting a value for *col_odd* would have the opposite effect.
 
 .. |03b| image:: ../images/layouts/rect_basic_east_odd.png
    :width: 330
@@ -273,12 +272,12 @@ Example 4. Row and Column Offset
             row_odd=0.5)
         Layout(rect, shapes=[a_circle])
 
-      The *row_odd* adds a positive value to every odd row, making
-      these shift rightwards relative to the even rows.
-
-      Setting a value for *row_even* would have the opposite effect.
-
 ===== ======
+
+The *row_odd* adds a positive value to every odd row, making
+these shift rightwards relative to the even rows.
+
+Setting a value for *row_even* would have the opposite effect.
 
 Example 5. Snaking
 ------------------
@@ -299,11 +298,11 @@ Example 5. Snaking
             pattern="snake")
         Layout(rect, shapes=[a_circle])
 
-      The ``snake`` setting for the *pattern* property means that the
-      sequence alternates directions |dash| starting east on the first
-      row and then west on the next and so on.
-
 ===== ======
+
+The ``snake`` setting for the *pattern* property means that the
+sequence alternates directions |dash| starting east on the first
+row and then west on the next and so on.
 
 Example 6. Outer Edge
 ---------------------
@@ -324,15 +323,15 @@ Example 6. Outer Edge
             pattern="outer")
         Layout(rect, shapes=[a_circle])
 
-      The ``outer`` setting for the *pattern* property means that only
-      the locations on the outermost edge of the rectangle are used.
-
-      The sequence starts off ``east`` and then south, west and north.
-
-      So, the combination of the *start* property and the initial
-      *direction* property determine how an outer sequence proceeds.
-
 ===== ======
+
+The ``outer`` setting for the *pattern* property means that only
+the locations on the outermost edge of the rectangle are used.
+
+The sequence starts off ``east`` and then south, west and north.
+
+So, the combination of the *start* property and the initial
+*direction* property determine how an outer sequence proceeds.
 
 
 .. NOTE::
@@ -372,34 +371,35 @@ Example 6a. Outer Edge - Shapes
             cols=4, rows=6, interval=1,
             start="SW", direction="north",
             pattern="outer")
-        Layout(rect, shapes=[sqr]*4 + [sqr5] )
-
-      This example shows how to provide copies of different shapes that
-      must be drawn.
-
-      Using the ``[sqr]*4`` is a shortcut way to ensure that four copies
-      of the Square named ``sqr`` are drawn.
-
-      Similarly, using ``+`` adds another, different shape |dash| in this
-      case the Square named ``sqr5`` |dash| to the final list
-      of *shapes* that will be used for the Layout; thereby creating
-      the pattern shown.
-
-      Both ``sqr`` and ``sqr5`` make use of the Common label property which
-      is defined as the sequence number plus one i.e. the numbering will
-      start from ``1`` instead of ``0``.
-
-      In summary, the final list of shapes becomes:
-
-          ``[sqr, sqr, sqr, sqr, sqr5]``
-
-      This notation can also be used if the approach shown in the example
-      is too confusing!
-
-      As before, the ``{{sequence}}`` value is assigned to the Squares'
-      *label* property.
+        Layout(rect, shapes=[sqr]*4 + [sqr5])
 
 ===== ======
+
+This example shows how to provide copies of different shapes that
+must be drawn.
+
+Using the ``[sqr]*4`` is a shortcut way to ensure that four copies
+of the Square named ``sqr`` are drawn.
+
+Similarly, using ``+`` adds another, different shape |dash| in this
+case the Square named ``sqr5`` |dash| to the final list
+of *shapes* that will be used for the Layout; thereby creating
+the pattern shown.
+
+Both ``sqr`` and ``sqr5`` make use of the Common label property which
+is defined as the sequence number plus one i.e. the numbering will
+start from ``1`` instead of ``0``.
+
+In summary, the final list of shapes becomes:
+
+    ``[sqr, sqr, sqr, sqr, sqr5]``
+
+This notation can also be used if the approach shown in the example
+is too confusing!
+
+As before, the ``{{sequence}}`` value is assigned to the Squares'
+*label* property.
+
 
 Example 6b. Outer Edge - Stop and Start
 ---------------------------------------
@@ -433,16 +433,15 @@ Example 6b. Outer Edge - Stop and Start
             stop=26)
         Layout(rect, shapes=[rct1]*4 + [rct5] + [rct1]*4 + [rct10])
 
-      This example shows how by providing a value of ``26`` for the *stop*
-      property that drawing of shapes stops at sequence number ``26``.
-
-      The setting and drawing of *shapes* is as per the previous example.
-
-      Note that it does not matter how many locations will be used; when all
-      shapes in the list have been processed the cycle will start again with
-      the first.
-
 ===== ======
+
+This example shows how by providing a value of ``26`` for the *stop*
+property that drawing of shapes stops at sequence number ``26``.
+
+The setting and drawing of *shapes* is as per the previous example.
+
+Note that it does not matter how many locations will be used; when all shapes
+in the list have been processed the cycle will start again with the first.
 
 
 Example 6c. Outer Edge - Rotation
@@ -488,21 +487,21 @@ Example 6c. Outer Edge - Rotation
             ],
             corners=[('*',circ)])
 
-      Labels are created by use of the ``{{sequence}}`` placeholder; as usual
-      the numbering starts from zero.
-
-      The *rotations* property references specific sequence values in a list of
-      sets of values; for example, ``("17-24", 270)`` rotates the shapes at all
-      the sequence values from 17 to 24 (inclusive) by 270 |deg|.
-
-      The *rotations* property sequence value is the original one; **not** the
-      one being displayed!
-
-      The *corners* settings allows the corner elements to be replaced by those
-      appearing in this list - in this case the use of ``*`` means all of the
-      corners.
-
 ===== ======
+
+Labels are created by use of the ``{{sequence}}`` placeholder; as usual
+the numbering starts from zero.
+
+The *rotations* property references specific sequence values in a list of
+sets of values; for example, ``("17-24", 270)`` rotates the shapes at all
+the sequence values from 17 to 24 (inclusive) by 270 |deg|.
+
+The *rotations* property sequence value is the original one; **not** the
+one being displayed!
+
+The *corners* settings allows the corner elements to be replaced by those
+appearing in this list - in this case the use of ``*`` means all of the
+corners.
 
 
 Example 7. Masked
@@ -525,10 +524,10 @@ Example 7. Masked
         Layout(rect, shapes=[a_circle],
                masked=[2,7])
 
-      The *masked* property means that two of the shapes |dash| corresponding
-      to sequence numbers ``2`` and ``7`` |dash| will not be drawn.
-
 ===== ======
+
+The *masked* property means that two of the shapes |dash| corresponding
+to sequence numbers ``2`` and ``7`` |dash| will not be drawn.
 
 Example 8. Visible
 ------------------
@@ -550,10 +549,10 @@ Example 8. Visible
         Layout(rect, shapes=[a_circle],
                visible=[1,3,6,8])
 
-      The *visible* property means that only those shapes |dash| corresponding
-      to sequence numbers ``1``, ``3``, ``6`` and ``8`` |dash| will be drawn.
-
 ===== ======
+
+The *visible* property means that only those shapes |dash| corresponding
+to sequence numbers ``1``, ``3``, ``6`` and ``8`` |dash| will be drawn.
 
 Example 9. Locations Setting
 ----------------------------
@@ -578,15 +577,14 @@ Example 9. Locations Setting
                   label_size=6)],
           locations=[(1,2), (2,3), (3,1), (1,1), (3,4)])
 
-      The shapes are allocated to the list of *locations* provided.
-
-      Each location is identified by its pair of ``(column, row)``
-      numbers.
-
-      The shape allocation cycles through the list of *shapes* provided;
-      in this case the Circle and Rectangle.
-
 ===== ======
+
+The shapes are allocated to the list of *locations* provided.
+
+Each location is identified by its pair of ``(column, row)`` numbers.
+
+The shape allocation cycles through the list of *shapes* provided;
+in this case the Circle and Rectangle.
 
 
 Example 10. Debug
@@ -607,13 +605,13 @@ Example 10. Debug
             x=0.5, y=0.5)
         Layout(rect, debug='none')
 
-      In this case, setting the *debug* property to ``none`` simply
-      causes a small, blue dot to be shown at all of the locations.
-
-      This is useful to visualise the **centre** positions to see where
-      shapes could be drawn.
-
 ===== ======
+
+In this case, setting the *debug* property to ``none`` simply
+causes a small, blue dot to be shown at all of the locations.
+
+This is useful to visualise the **centre** positions to see where
+shapes could be drawn.
 
 .. |10b| image:: ../images/layouts/rect_basic_debug_sequence.png
    :width: 330
@@ -629,14 +627,14 @@ Example 10. Debug
             x=0.5, y=0.5)
         Layout(rect, debug='sequence')
 
-      In this case, setting the *debug* property to ``sequence``
-      causes a small, blue dot to be shown at all of the locations, as
-      well the matching sequence number.
-
-      This is useful to visualise the **order** in which shapes would be
-      drawn at the locations.
-
 ===== ======
+
+In this case, setting the *debug* property to ``sequence``
+causes a small, blue dot to be shown at all of the locations, as
+well the matching sequence number.
+
+This is useful to visualise the **order** in which shapes would be
+drawn at the locations.
 
 .. |07c| image:: ../images/layouts/rect_basic_debug_colrow.png
    :width: 330
@@ -652,15 +650,14 @@ Example 10. Debug
             x=0.5, y=0.5)
         Layout(rect, debug='colrow')
 
-      In this case, setting the *debug* property to ``colrow``
-      causes a small, blue dot to be shown at all of the locations, as
-      well the matching column and row numbers (on either side of the dot).
-
-      This is useful to visualise the **identity** of each location; for
-      example, if you needed to make any of these locations *visible* or
-      *masked*.
-
 ===== ======
+
+In this case, setting the *debug* property to ``colrow``
+causes a small, blue dot to be shown at all of the locations, as
+well the matching column and row numbers (on either side of the dot).
+
+This is useful to visualise the **identity** of each location; for
+example, if you needed to make any of these locations *visible* or *masked*.
 
 
 Example 11. Gridlines - Orthogonal
@@ -690,19 +687,19 @@ Example 11. Gridlines - Orthogonal
            gridlines_stroke_width=2,
            shapes=[small_circle])
 
-      Here, the grid itself is displayed |dash| it is always drawn first
-      before any shapes.
-
-      The outline of the grid is always drawn.
-
-      The key prefix is *gridlines* and the value assigned to it will
-      determine in which direction, or directions, the gridlines are drawn;
-      in this case, all ``orthogonal`` lines.
-
-      The usual customisation settings are possible for the gridlines;
-      color, thickness, etc.
-
 ===== ======
+
+Here, the grid itself is displayed |dash| it is always drawn first
+before any shapes.
+
+The outline of the grid is always drawn.
+
+The key prefix is *gridlines* and the value assigned to it will
+determine in which direction, or directions, the gridlines are drawn;
+in this case, all ``orthogonal`` lines.
+
+The usual customisation settings are possible for the gridlines;
+color, thickness, etc.
 
 
 Example 12. Gridlines - Diagonal
@@ -732,19 +729,19 @@ Example 12. Gridlines - Diagonal
            gridlines_stroke_width=2,
            shapes=[small_circle])
 
-      Here, the grid itself is displayed |dash| it is always drawn first
-      before any shapes.
-
-      The outline of the grid is always drawn.
-
-      The key prefix is *gridlines* and the value assigned to it will
-      determine in which direction, or directions, the gridlines are drawn;
-      in this case, all ``north`` and ``diagonal`` lines.
-
-      The usual customisation settings are possible for the gridlines;
-      color, thickness, etc.
-
 ===== ======
+
+Here, the grid itself is displayed |dash| it is always drawn first
+before any shapes.
+
+The outline of the grid is always drawn.
+
+The key prefix is *gridlines* and the value assigned to it will
+determine in which direction, or directions, the gridlines are drawn;
+in this case, all ``north`` and ``diagonal`` lines.
+
+The usual customisation settings are possible for the gridlines;
+color, thickness, etc.
 
 
 Example 13. Gridlines - Fill
@@ -775,28 +772,28 @@ Example 13. Gridlines - Fill
            gridlines_stroke_width=2,
            shapes=[small_circle])
 
-      Here, the grid itself is displayed |dash| it is always drawn first
-      before any shapes.
-
-      The outline of the grid is always drawn.  If the *gridlines_fill*
-      property is assigned a color, then the grid will be filled with that
-      color before any gridlines are drawn.
-
-      The key prefix is *gridlines* and the value assigned to it will
-      determine in which direction, or directions, the gridlines are drawn;
-      in this case, because of the ``*`` value, they are drawn in all
-      possible directions.
-
-      The usual customisation settings are possible for the gridlines;
-      color, thickness, etc.
-
-      .. NOTE::
-
-        Although gridlines *could* be drawn in all directions, in this case
-        they will not be because the grid is rectangular |dash| only square
-        shaped grids will have diagonal lines drawn for them.
-
 ===== ======
+
+Here, the grid itself is displayed |dash| it is always drawn first
+before any shapes.
+
+The outline of the grid is always drawn.  If the *gridlines_fill*
+property is assigned a color, then the grid will be filled with that
+color before any gridlines are drawn.
+
+The key prefix is *gridlines* and the value assigned to it will
+determine in which direction, or directions, the gridlines are drawn;
+in this case, because of the ``*`` value, they are drawn in all
+possible directions.
+
+The usual customisation settings are possible for the gridlines;
+color, thickness, etc.
+
+.. NOTE::
+
+  Although gridlines *could* be drawn in all directions, in this case
+  they will not be because the grid is rectangular |dash| only square
+  shaped grids will have diagonal lines drawn for them.
 
 
 Example 14. Shapes - by Rows
@@ -826,18 +823,17 @@ Example 14. Shapes - by Rows
           shapes=[red_circle],
           debug='c')
 
-      Here, two sets of circles are drawn onto the diamond grid.
-
-      The first set |dash| the ``gold`` circles |dash| are drawn at every
-      location.
-
-      The second set |dash| the ``red`` circles |dash| are drawn on specific
-      rows; in this case, every odd numbered row, via the list of
-      numbers assigned to the *rows* property.
-
-      The *debug* value in the red circles shows the row number (in order).
-
 ===== ======
+
+Here, two sets of circles are drawn onto the diamond grid.
+
+The first set |dash| the ``gold`` circles |dash| are drawn at every location.
+
+The second set |dash| the ``red`` circles |dash| are drawn on specific
+rows; in this case, every odd numbered row, via the list of
+numbers assigned to the *rows* property.
+
+The *debug* value in the red circles shows the row number (in order).
 
 
 Example 15. Shapes - by Columns
@@ -867,15 +863,14 @@ Example 15. Shapes - by Columns
           shapes=[red_circle],
           debug='c')
 
-      Here, two sets of circles are drawn onto the diamond grid.
-
-      The first set |dash| the ``gold`` circles |dash| are drawn at every
-      location.
-
-      The second set |dash| the ``red`` circles |dash| are drawn on specific
-      columns; in this case, the leftmost and the rightmost, via the
-      list of numbers assigned to the *cols* property.
-
-      The *debug* value in the red circles shows the column number (in order).
-
 ===== ======
+
+Here, two sets of circles are drawn onto the diamond grid.
+
+The first set |dash| the ``gold`` circles |dash| are drawn at every location.
+
+The second set |dash| the ``red`` circles |dash| are drawn on specific
+columns; in this case, the leftmost and the rightmost, via the
+list of numbers assigned to the *cols* property.
+
+The *debug* value in the red circles shows the column number (in order).

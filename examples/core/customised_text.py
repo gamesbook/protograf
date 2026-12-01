@@ -32,7 +32,7 @@ PageBreak()
 
 
 # ---- text styling
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Text - styling")
 
 Font("Times-Roman", size=11, stroke="tomato")
@@ -64,7 +64,7 @@ Text(x=0, y=4, width=4, height=1,
 PageBreak()
 
 # ---- text custom
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Text - font, case & align")
 Text(wrap=True,
      x=0, y=1, width=4, height=1,
@@ -87,7 +87,7 @@ Text(wrap=True,
 PageBreak()
 
 # ---- text outlined
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Text - font outlined")
 basic = Common(
     wrap=True,
@@ -125,7 +125,7 @@ Text(common=basic,
 PageBreak()
 
 # ---- text rotate
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Text - rotate")
 props = Common(font_size=7,  fill="black", stroke="black", font_name="Helvetica")
 # line
@@ -151,7 +151,7 @@ PageBreak()
 
 
 # ---- text fonts
-Blueprint(stroke_width=0.5, edges="w")
+Blueprint(stroke_width=0.5, edges="w", frame=1)
 Text(common=txt, text="Text - custom fonts")
 
 Font("Quintessential")
@@ -205,7 +205,7 @@ Text(x=0, y=5.5, width=4, height=2.5,
 PageBreak()
 
 # ---- text symbols
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Text -images and symbols")
 IconFont("Arial")
 Text(x=0.5, y=1, width=3, height=2,
@@ -237,7 +237,7 @@ Text(x=0.5, y=3.5, width=3, height=2,
 PageBreak()
 
 # ---- text valign
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Text - horizontal & vertical align")
 Font("Times-Roman")
 tprops = Common(

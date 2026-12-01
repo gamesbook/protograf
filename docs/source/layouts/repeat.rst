@@ -50,8 +50,10 @@ The ``Repeat()`` command accepts the following properties:
 - **down** - a set (list of whole numbers surrounded by curved brackets)
   containing only those *row* numbers which should be active
 
-All the examples below make use of a commonly-defined shape (a circle with
-a light green fill color).
+**NOTE**
+
+All the examples below make use of a pre-defined shape named ``marble``
+|dash| a circle with a light green fill color.
 
 .. code:: python
 
@@ -69,13 +71,15 @@ Example 1.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=5)
-
-      In this case, because there is *no* interval between either the columns
-      or the rows, the shape is *not* drawn anywhere else except at the start
-      location.
+        Repeat(
+          marble,
+          cols=4, rows=5)
 
 ===== ======
+
+In this case, because there is *no* interval between either the columns
+or the rows, the shape is *not* drawn anywhere else except at the start
+location.
 
 Example 2.
 ----------
@@ -89,13 +93,16 @@ Example 2.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=5, interval=1)
-
-      In this case, there is an *interval* of ``1`` cm |dash| which is
-      applied to both the columns and the rows |dash| and so the shape is
-      drawn at **20** different locations.
+        Repeat(
+          marble,
+          cols=4, rows=5,
+          interval=1)
 
 ===== ======
+
+In this case, there is an *interval* of ``1`` cm |dash| which is
+applied to both the columns and the rows |dash| and so the shape is
+drawn at **20** different locations.
 
 Example 3.
 ----------
@@ -109,16 +116,19 @@ Example 3.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=4,
-               interval_x=0.75, interval_y=1.25)
-
-      In this case, there are different intervals between the columns
-      versus the rows; so the shapes are closer together between the columns
-      (*interval_x* of ``0.75`` cm) and further apart for the rows
-      (*interval_y* of ``1.25`` cm); the shape is here drawn at **16**
-      different locations.
+        Repeat(
+          marble,
+          cols=4, rows=4,
+          interval_x=0.75,
+          interval_y=1.25)
 
 ===== ======
+
+In this case, there are different intervals between the columns
+versus the rows; so the shapes are closer together between the columns
+(*interval_x* of ``0.75`` cm) and further apart for the rows
+(*interval_y* of ``1.25`` cm); the shape is here drawn at **16**
+different locations.
 
 Example 4.
 ----------
@@ -132,15 +142,18 @@ Example 4.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=5, interval=1,
-               across=(2, 4))
-
-      In this case, there is the same interval of ``1`` cm between the columns
-      and the rows; however, the **across** property sets only two of the
-      columns as being active, and so the shape is only drawn at **10**
-      different locations.
+        Repeat(
+          marble,
+          cols=4, rows=5,
+          interval=1,
+          across=(2, 4))
 
 ===== ======
+
+In this case, there is the same interval of ``1`` cm between the columns
+and the rows; however, the **across** property sets only two of the
+columns as being active, and so the shape is only drawn at **10**
+different locations.
 
 Example 5.
 ----------
@@ -154,15 +167,18 @@ Example 5.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=5, interval=1,
-               down=(1, 3, 5))
-
-      In this case, there is the same interval of ``1`` cm between the columns
-      and the rows; however, the **down** property sets only three of the
-      rows as being active, and so the shape is only drawn at **12**
-      different locations.
+        Repeat(
+          marble,
+          cols=4, rows=5,
+          interval=1,
+          down=(1, 3, 5))
 
 ===== ======
+
+In this case, there is the same interval of ``1`` cm between the columns
+and the rows; however, the **down** property sets only three of the
+rows as being active, and so the shape is only drawn at **12**
+different locations.
 
 Example 6.
 ----------
@@ -176,13 +192,17 @@ Example 6.
 
       .. code:: python
 
-        Repeat(marble, cols=4, rows=5, interval=1,
-               across=(2, 4), down=(1, 3, 5))
-
-      In this case, there is the same interval of ``1`` cm between the columns
-      and the rows; however, the **across** property sets only two of the
-      columns as being active, and the **down** property sets only three of
-      the rows as being active, and so the shape is only drawn at **6**
-      different locations.
+        Repeat(
+          marble,
+          cols=4, rows=5,
+          interval=1,
+          across=(2, 4),
+          down=(1, 3, 5))
 
 ===== ======
+
+In this case, there is the same interval of ``1`` cm between the columns
+and the rows; however, the **across** property sets only two of the
+columns as being active, and the **down** property sets only three of
+the rows as being active, and so the shape is only drawn at **6**
+different locations.

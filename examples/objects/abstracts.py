@@ -25,7 +25,7 @@ AbstractState(board=agd)
 
 # ---- Abstract Game Grids: Size and Position
 PageBreak()
-Text("Abstract Game: Default Board", common=header)
+Text("Abstract Game: Board Size and Position", common=header)
 agsp = AbstractGame(
     x=0, y=0,
     height=1.25,
