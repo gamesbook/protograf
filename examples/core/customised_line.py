@@ -25,7 +25,7 @@ Text(x=0, y=6, font_size=8, align="left", text=Today())
 PageBreak()
 
 # ---- line - custom
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text='Line: locations; styles')
 Line(x=0, y=0.5, stroke_width=0.2, dotted=True, label="0.2", font_size=6)
 Line(x=1, y=0.5, stroke_width=0.4, dotted=True, label="0.4", font_size=6)
@@ -48,7 +48,7 @@ Line(x=0, y=4, x1=4, y1=4, stroke="firebrick", stroke_width=1,
 PageBreak()
 
 # ---- line - custom - curve
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text='Line: locations; styles; curve')
 Line(x=0, y=0.5, stroke_width=0.2, dotted=True, label="0.2", font_size=6, curve=0.25)
 Line(x=1, y=0.5, stroke_width=0.4, dotted=True, label="0.4", font_size=6, curve=0.25)
@@ -69,7 +69,7 @@ Line(x=0, y=5, x1=4, y1=5.9, stroke="blue", stroke_width=1,
 PageBreak()
 
 # ---- center line from angle
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: angle")
 
 Line(cx=1, cy=1, angle=45, length=2, stroke="red", arrow_style="circle")
@@ -86,7 +86,7 @@ Line(cx=3, cy=5, angle=315, length=2, stroke="red", arrow_style="circle")
 PageBreak()
 
 # ---- line - links: circle
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: links; circles")
 cc = Circle(cx=2, cy=3, radius=0.5)
 cy = Circle(cx=1, cy=1, radius=0.5, fill_stroke="yellow")
@@ -105,7 +105,7 @@ PageBreak()
 
 
 # ---- line - links: shapes
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: links; shapes")
 s1 = Square(cx=1, cy=4, side=1, fill="yellow")
 s2 = Square(cx=3, cy=2, side=1)
@@ -122,7 +122,7 @@ PageBreak()
 
 
 # ---- line - links - arrow
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: links; arrow")
 cc = Circle(cx=2, cy=3, radius=0.5)
 cy = Circle(cx=1, cy=1, radius=0.5, fill_stroke="yellow")
@@ -144,7 +144,7 @@ Line(links=[cr, cc, cb],
 PageBreak()
 
 # ---- line - links - dot&spoke
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: links; dot&spoke")
 cc = Dot(cx=1.5, cy=3.5, dot_width=2)
 cr = Circle(cx=3, cy=1, radius=0.5, fill_stroke="red")
@@ -159,7 +159,7 @@ Line(links=[cc, cr, co, ca],
 PageBreak()
 
 # ---- line - links - curved
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: links; curve")
 cc = Dot(cx=1.5, cy=3.5, dot_width=2)
 cr = Circle(cx=3, cy=1, radius=0.5, fill_stroke="red")
@@ -174,7 +174,7 @@ Line(links=[cc, cr, co, ca],
 PageBreak()
 
 # ---- line - centred shapes
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Line: centred shapes')
 crc = circle(radius=0.15)
 ttt = text("Aa", font_size=10)
@@ -221,7 +221,7 @@ Line(x=2, y=6, length=2,
 PageBreak()
 
 # ---- line - centred shapes - curve
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Line: centred shapes on curve')
 crc = circle(radius=0.15)
 ttt = text("Aa", font_size=10)
@@ -271,7 +271,7 @@ PageBreak()
 
 
 # ---- line - curves
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Line: curves')
 
 tl = Common(x=1, y=1, length=1, curve=0.5)
@@ -300,7 +300,7 @@ PageBreak()
 
 
 # ---- line - paired links (in/out)
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: paired links (in/out")
 box = Common(x=1, height=1, width=2)
 r1 = Rectangle(common=box, y=0.5, fill_stroke="tomato")

@@ -22,14 +22,14 @@ Text(common=txt, text="Hexagon START...")
 PageBreak()
 
 # ---- centre
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: cx & cy")
 Hexagon(cx=2, cy=1)
 Hexagon(cx=2, cy=3, orientation='pointy')
 PageBreak()
 
 # ---- dot_cross
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: dot & cross")
 Hexagon(x=-0.25, y=4, height=2,
         dot=0.1, dot_stroke="red")
@@ -44,7 +44,7 @@ Hexagon(x=2, y=1, height=2,
 PageBreak()
 
 # ---- hatches_flat
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: flat; hatches")
 hxgn = Common(x=1, height=1.5, hatches_count=5, hatches_stroke="red", orientation='flat')
 Hexagon(common=hxgn, y=0, hatches='e', label="e/w")
@@ -53,7 +53,7 @@ Hexagon(common=hxgn, y=4, hatches='nw', label="nw/se")
 PageBreak()
 
 # ---- hatches_pointy
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: pointy; hatches")
 hxgn = Common(x=1, height=1.5, hatches_count=5, hatches_stroke="red", orientation='pointy')
 Hexagon(common=hxgn, y=0, hatches='n', label="n/s")
@@ -62,7 +62,7 @@ Hexagon(common=hxgn, y=4, hatches='nw', label="nw/se")
 PageBreak()
 
 # ---- hatches - variable
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: hatches; variable")
 hhxgn = Common(cx=2, height=1.5, hatches_stroke="red")
 Hexagon(common=hhxgn, cy=2, orientation='pointy', hatches=[('s', 3), ('ne', 5)])
@@ -70,7 +70,7 @@ Hexagon(common=hhxgn, cy=5, orientation='flat', hatches=[('w', 3), ('ne', 5)])
 PageBreak()
 
 # ---- text_flat
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: flat; text")
 Hexagon(
     y=2,
@@ -81,7 +81,7 @@ Hexagon(
 PageBreak()
 
 # ---- text_pointy
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Hexagon: pointy; text")
 Hexagon(
     y=2,

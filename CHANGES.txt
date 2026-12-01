@@ -4,6 +4,10 @@ protograf Changes
 2026-00-00 (0.6.4)
 ------------------
 - Add frame to Blueprint
+- Add left- and right- arrows to XX18Market
+- Add extra off-board example for XX18Game map
+- Add solid style to XX18Game tracks
+- Update example layout (move text below code and image row)
 - [PLANNED-1] Upgrade Abstract (hex lines grid; SGF demo)
 - [PLANNED-2] Expand geo coverage for minor shapes
 - [PLANNED-2] Docs: list all props for Hex, Circle, Rectangle, Line

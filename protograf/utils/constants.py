@@ -75,6 +75,7 @@ MAXIMUM_PAGE_HEIGHT = 10000  # pt ~126" / 3.2m
 
 # ---- CSS colors
 CSS_COLOR_NAMES = {
+    "astral": "#2F85AC",  # blueprint color
     "berylgreen": "#D9E3BE",
     "blackpearl": "#021128",
     "camarone": "#11582A",

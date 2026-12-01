@@ -198,7 +198,7 @@ Rectangle(common=styles, y=5, notch_style='arch', label='Notch: arch (a)')
 PageBreak()
 
 # ---- borders
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangle: borders")
 Rectangle(
     x=0.5, y=3.5, height=2, width=3, stroke=None, fill="gold",
@@ -218,7 +218,7 @@ Rectangle(
 PageBreak()
 
 # ---- slices
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangle: slices")
 Rectangle(x=1, y=0.5, slices=['tomato', 'aqua'], fill=None)
 Rectangle(
@@ -241,7 +241,7 @@ Rectangle(
 PageBreak()
 
 # ---- slices - custom
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangle: slices - custom")
 Rectangle(
     x=1, y=2,
@@ -260,7 +260,7 @@ Rectangle(
 PageBreak()
 
 # ---- prows
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Prow: defaults+')
 Rectangle(
     cx=1, cy=1, width=1, height=1,
@@ -286,7 +286,7 @@ Rectangle(
 )
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Prow: "inwards" (star)')
 Rectangle(
     x=1.5, y=2, width=1, height=2,
@@ -301,7 +301,7 @@ Rectangle(
 )
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text='Prow: "outwards" (ship)')
 Rectangle(
     x=1.5, y=2, width=1, height=3,
@@ -336,7 +336,7 @@ PageBreak()
 
 # ---- stripes
 Text(common=txt, text="Rectangle: stripes")
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 strp = Common(
     height=1.75, width=1.25,
     stripes=3,
@@ -357,7 +357,7 @@ PageBreak()
 
 # ---- stripes_flush
 Text(common=txt, text="Rectangle: stripes (flush)")
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 strp = Common(
     height=1.75, width=1.25,
     stripes=3,

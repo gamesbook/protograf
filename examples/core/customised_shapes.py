@@ -427,7 +427,7 @@ Image("sholes_typewriter.png")
 PageBreak()
 
 # ---- text for shapes
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Shape text: default and custom")
 Hexagon(
     cx=2, cy=1.5, height=1.5,
@@ -438,7 +438,7 @@ Rectangle(
 PageBreak()
 
 # ---- label offsets
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Shape label: offsets")
 rct = Common(height=1.0, width=1.75, stroke_width=.5, label_size=7)
 Rectangle(common=rct, x=0, y=0.0, label="offset -x, -y", label_mx=-0.2, label_my=-0.2)
@@ -452,7 +452,7 @@ Rectangle(common=rct, x=2, y=4.5, label="offset -y", label_my=-0.2)
 PageBreak()
 
 # ---- star_custom
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Star: custom")
 Star(cx=1, cy=1, radius=1,
      fill="red",
@@ -485,22 +485,22 @@ Star(cx=2, cy=1, radius=1,
  )
 Star(cx=2, cy=4, radius=1,
      slices=[
-        "#CE8F0C",
-        "#F8C40C",
-        "#F3BA0B",
-        "#DB9F0D",
-        "#F8C609",
-        "#CE8F0C",
-        "#F7C30D",
-        "#D59A0E",
-        "#CE8F0C",
-        "#F7C615",
+        "#CE8F0C",  # geebung
+        "#F8C40C",  # saffron
+        "#F3BA0B",  # lightningyellow
+        "#DB9F0D",  # goldengrass
+        "#F8C609",  # supernova
+        "#CE8F0C",  # geebung
+        "#F7C30D",  # saffron
+        "#D59A0E",  # pizza
+        "#CE8F0C",  # geebung
+        "#F7C615",  # saffron
     ]
 )
 PageBreak()
 
 # ---- polyshape
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyshape: default")
 Polyshape(points=[(1, 2), (1, 1), (2, 0), (3, 1), (3, 2)])
 # Polyshape(x=1, y=3,
@@ -508,7 +508,7 @@ Polyshape(points=[(1, 2), (1, 1), (2, 0), (3, 1), (3, 2)])
 PageBreak()
 
 # ---- polyshape - custom
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyshape: custom")
 Polyshape(
     x=0, y=1,
@@ -527,7 +527,7 @@ Polyshape(
 PageBreak()
 
 # ---- shapeshape - offset + string
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyshape: offset")
 Polyshape(
     points="0,0 0,1 2,0 2,1 0,0",
@@ -542,7 +542,7 @@ Polyshape(
 PageBreak()
 
 # ---- polyshape - snail
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyshape: snail")
 Polyshape(
     x=0.5, y=1.5,
@@ -574,13 +574,13 @@ Polyshape(
 PageBreak()
 
 # ---- rectangles - basic
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangles: rows & cols")
 Rectangles(rows=3, cols=2, stroke_width=1)
 PageBreak()
 
 # ---- rectangles - custom
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Rectangles: custom")
 Rectangles(rows=4, cols=2, width=1.5, height=1.25, dotted=True, fill="chartreuse")
 PageBreak()
@@ -660,7 +660,7 @@ Arrow(x=3, y=5.5, label="arrow")
 PageBreak()
 
 # ---- arrowhead
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Line: arrow styles")
 Line(x=0.5, y=1, x1=0.5, y1=0, arrow=True, stroke="black")
 Line(x=1.5, y=1, x1=1.5, y1=0, arrow_style='notch')
@@ -711,7 +711,7 @@ Line(x=3, y=6, x1=4, y1=5,
 PageBreak()
 
 # ---- polyline - custom
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyline: custom")
 Polyline(points=[(1, 2), (1, 1), (2, 0), (3, 1), (3, 2)],
          stroke_width=1, stroke="red")
@@ -720,7 +720,7 @@ Polyline(x=1, y=3, stroke_width=1,
 PageBreak()
 
 # ---- polyline - arrows
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyline: arrow")
 Polyline(
     points=[(1, 3), (2, 4), (2.5, 2), (3, 3), (3.5, 1)],
@@ -737,7 +737,7 @@ Polyline(
 PageBreak()
 
 # ---- polyline - snail
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyline: snail")
 snail_line = "n 3 e 2 -45 2 w 1 sw 3 **"
 Polyline(
@@ -770,7 +770,7 @@ Polyline(
 PageBreak()
 
 # ---- polyline - snail - curve
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Polyline: snail; curves")
 Polyline(
     y=1, x=0,

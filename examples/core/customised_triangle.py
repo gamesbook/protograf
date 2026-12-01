@@ -26,7 +26,7 @@ Text(common=txt, text="Triangle START...")
 PageBreak()
 
 # ---- triangle - equilateral
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: equilateral")
 Triangle(
     cx=2, cy=3, side=3,
@@ -36,7 +36,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - isosceles
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: isosceles")
 Triangle(
     x=0.5, y=5, side=3, height=4,
@@ -46,7 +46,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - irregular
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: irregular")
 Triangle(
     x=1, y=4, side=3, side2=4.5, side3=2.5,
@@ -56,7 +56,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - dot&cross
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: dot; cross")
 Triangle(
     x=1, y=2, side=2,
@@ -84,7 +84,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - hatch
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: hatch")
 Triangle(
     x=1, y=2, side=2,
@@ -106,7 +106,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle hatches - variable
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: hatches; variable")
 Triangle(
     x=1, y=3, side=2,
@@ -116,7 +116,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - rotation
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: rotation")
 Triangle(
     x=1, y=2, side=2,
@@ -144,7 +144,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - radii
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: radii")
 Triangle(
     x=1, y=2, side=2,
@@ -169,7 +169,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - perbii
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: perbii")
 Triangle(
     x=1, y=2, side=2,
@@ -194,7 +194,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - slices
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: slices")
 Triangle(
     x=1, y=2, side=2,
@@ -219,7 +219,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - pivot
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Triangle: pivot")
 Triangle(
     x=1, y=2, side=2,

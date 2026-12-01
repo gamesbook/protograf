@@ -30,7 +30,7 @@ fox = 'A quick brown fox jumps over the lazy dog'
 abc = "A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P"
 blue_width = 0.33
 
-Blueprint(stroke_width=blue_width)
+Blueprint(stroke_width=blue_width, frame=1)
 Text(common=header, text="Built-in Fonts: Western")
 
 Text(common=sample, y=0.5, text="Helvetica (helv)", font_name="Helvetica")
@@ -46,7 +46,7 @@ Text(common=sample, y=5.0, text=abc, font_name="ZapfDingbats")
 PageBreak()
 
 
-Blueprint(stroke_width=blue_width)
+Blueprint(stroke_width=blue_width, frame=1)
 Text(common=header, text="Built-in Fonts: Western Stylised")
 
 Text(common=sample, y=0.5, text="Helvetica-Bold (hebo)", font_name="Helvetica-Bold")
@@ -71,7 +71,7 @@ Text(common=sample, y=9.0, text=fox, font_name="Courier-BoldOblique")
 PageBreak()
 
 
-Blueprint(stroke_width=blue_width)
+Blueprint(stroke_width=blue_width, frame=1)
 Text(common=header, text="Fonts: CJK (if installed)")
 
 Text(common=sample, y=0.5, text="Heiti (china-s)", font_name="Helvetica")
