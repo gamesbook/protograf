@@ -5,9 +5,12 @@ protograf Changes
 ------------------
 - Add frame to Blueprint
 - Add left- and right- arrows to XX18Market
-- Add extra off-board example for XX18Game map
+- Add extra off-board items for the XX18Game example map
+- Enable custom off-board text as XX18Game feature
+- Add new mountain silhouette as a XX18Game symbol
 - Add solid style to XX18Game tracks
 - Update example layout (move text below code and image row)
+- Add frames to "small" example images
 - [PLANNED-1] Upgrade Abstract (hex lines grid; SGF demo)
 - [PLANNED-2] Expand geo coverage for minor shapes
 - [PLANNED-2] Docs: list all props for Hex, Circle, Rectangle, Line

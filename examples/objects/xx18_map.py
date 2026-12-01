@@ -88,12 +88,10 @@ xgf = XX18Game(
         ('B8', 'spike', 'w sw', 'medium',),
         ('G7', 'track', 'w,ne', ),
         ('C3 D4', plot),
+        ('B8', 'offboard_label', (0, 0.2), "TOGO",)
     ]
 )
 XX18State(board=xgf)
-
-# "on map"
-Text("Togo", xy=xgf.B8.c, stroke="white", font_size=18)
 
 # "off map"
 Text("Map: https://simplemaps.com/svg/country/gh#all", x=xgf.F8.s.x, y=24.75, font_size=8)

@@ -3,8 +3,11 @@
 protograf 18XX games
 
 Credits:
-    * All symbols are sourced from the Noun Project (https://thenounproject.com)
+    * Most symbols are sourced from the Noun Project (https://thenounproject.com)
       and are licensed under CC BY 3.0; see resources/xx18/symbols/CREDITS.md
+    * Other icons are sourced as follows:
+        *  mountain-silhouette.svg and mountain-silhouette-grey.svg are from
+           https://www.freepatternsarea.com/designs/mountain-silhouette-vector-art-designs/
 
 Notes:
     * all arrays, such the hexagons of a board, are (col,row) with 1-based values
@@ -176,6 +179,11 @@ DEFAULT_SETTINGS = {
     "XX18_STROKE_WIDTH_HIGHLIGHT": 8,  # points
     "XX18_STROKE_TRANSPARENCY_HIGHLIGHT": 50,  # percent
     "XX18_TEXT_STROKE": "black",
+    # text: offboard
+    "XX18_OFFBOARD_TEXT_STROKE": "black",
+    "XX18_OFFBOARD_TEXT_SIZE": 16,  # points
+    "XX18_OFFBOARD_TEXT_FONT": "Times-Bold",
+    # text: size
     "XX18_TEXT_XXS": 7,  # points
     "XX18_TEXT_XS": 9,  # points
     "XX18_TEXT_SMALL": 11,  # points
@@ -232,6 +240,8 @@ XX18_SYMBOL_SET = [
     "lock",
     "mine",
     "mountains",
+    "mountain-silhouette",
+    "mountain-silhouette-grey",
     "noentry",
     "oil",
     "pennant",
@@ -256,6 +266,7 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "mountain",
     "private",
     "revenue",
+    "offboard_label",
     "phase_revenue",
     "phase-revenue",
     "tile_letter",
@@ -848,7 +859,7 @@ class XX18GameObject(CoreGameObject):
             and not callable(ftype)
         ):
             feedback(
-                f"The feature '{ftype}' is not available; "
+                f"The feature '{ftype}' is not available for an XX18Game; "
                 f"choose from: \n{XX18_FEATURE_SET} or supply a shape.",
                 True,
                 True,
@@ -1044,6 +1055,14 @@ class XX18GameObject(CoreGameObject):
                     distance=fdistance,
                     **kwargs,
                 )
+            case "offboard_label" | "offboard-label" | "offboardlabel":
+                self.offboard_label(
+                    location=fhexagon,
+                    label=flabel,
+                    direction=fdirection,
+                    distance=fdistance,
+                    **kwargs,
+                )
             case "block":
                 self.block(
                     location=fhexagon,
@@ -1094,7 +1113,7 @@ class XX18GameObject(CoreGameObject):
                     ftype(**fkwargs)
                 else:
                     feedback(
-                        f"The feature '{ftype}' is not available; "
+                        f"The feature '{ftype}' is not available yet; "
                         f"choose from: \n{XX18_FEATURE_SET} or supply a shape.",
                         True,
                         True,
@@ -2508,6 +2527,44 @@ class XX18GameObject(CoreGameObject):
                 font_name=self.xxs["XX18_TEXT_FONT_BOLD"],
             )
 
+    def offboard_label(
+        self,
+        location: str = None,
+        label: str = None,
+        direction: float = None,
+        distance: float = None,
+        stroke: str = None,
+        **kwargs,
+    ):
+        """Draw offboard Text at hex location(s).
+
+        Args:
+            location (str): grid reference or references for one or more hexagons
+            label (str): the character for the offboard text
+            direction (float): degrees clockwise from East
+            distance (float): distance from hex centre
+            stroke (str): the name of a color (defaults to black)
+        """
+        from protograf.protos import Text
+
+        _locations = self.process_locations(location, "offboard_label")
+        text_stroke = self.process_color(stroke, self.xxs["XX18_OFFBOARD_TEXT_STROKE"])
+        text_size = kwargs.get("label_size", self.xxs["XX18_OFFBOARD_TEXT_SIZE"])
+        text_font = kwargs.get("label_font", self.xxs["XX18_OFFBOARD_TEXT_FONT"])
+        label_size = self.process_text_size(text_size)
+
+        for _loc in _locations:
+            geo = self.cells.get(_loc)
+            ccentre = self.feature_location(geo, direction, distance)
+            letter = label if label else ""
+            Text(
+                text=letter,
+                xy=ccentre,
+                stroke=text_stroke,
+                font_size=label_size,
+                font_name=text_font,
+            )
+
     def hex_fill(
         self,
         location: str = None,
@@ -2913,7 +2970,6 @@ class XX18GameObject(CoreGameObject):
             direction (float): degrees clockwise from East
             distance (float): distance from hexagon centre
             name (str): the name of the symbol
-            label_size
         """
         from protograf.protos import Image
 
@@ -2928,6 +2984,14 @@ class XX18GameObject(CoreGameObject):
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mine.svg")
             case "mountains":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountains.svg")
+            case "mountain-silhouette":
+                _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountain-silhouette.svg")
+                if not kwargs.get('width'):
+                    kwargs['width'] = 5
+            case "mountain-silhouette-grey" | "mountain-silhouette-gray":
+                _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountain-silhouette-grey.svg")
+                if not kwargs.get('width'):
+                    kwargs['width'] = 5
             case "oil":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/oil.svg")
             case "port":
