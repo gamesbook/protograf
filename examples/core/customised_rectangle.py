@@ -22,13 +22,13 @@ Text(common=txt, text="Rectangle START...")
 PageBreak()
 
 # ---- centre
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: cx=2, cy=3")
 Rectangle(cx=2, cy=3)
 PageBreak()
 
 # ---- notches
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: notches")
 Rectangle(
     x=2, y=1,
@@ -49,13 +49,13 @@ Rectangle(
 PageBreak()
 
 # ---- dot_cross
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: dot & cross")
 Rectangle(height=3, width=2, cross=0.75, dot=0.15)
 PageBreak()
 
 # ---- hatches
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: hatches + directions")
 htch = Common(height=1.5, width=1, hatches_count=5,
               hatches_stroke_width=0.5, hatches_stroke="red")
@@ -75,7 +75,7 @@ Rectangle(common=htch, x=3, y=4, hatches='d', label="D")
 PageBreak()
 
 # ---- hatches - variable
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: hatches; variable")
 Rectangle(
     x=0.5, y=1,
@@ -86,7 +86,7 @@ Rectangle(
 PageBreak()
 
 # ---- perbii
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: perbii + directions")
 prbs = Common(height=2, width=1,
               perbii_stroke_width=2,
@@ -99,7 +99,7 @@ Rectangle(common=prbs, x=2.5, y=4, perbii='e', label="E")
 PageBreak()
 
 # ---- radii
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: radii + directions")
 rds = Common(height=2, width=1,
              radii_stroke_width=2,
@@ -112,7 +112,7 @@ Rectangle(common=rds, x=2.5, y=4, radii='se', label="SE")
 PageBreak()
 
 # ---- rounding
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: rounding; hatches")
 rct = Common(x=0.5, height=1.5, width=3.0, stroke_width=.5,
              hatches_stroke="red", hatches='o')
@@ -122,7 +122,7 @@ Rectangle(common=rct, y=4, rounding=0.5, hatches_count=3)
 PageBreak()
 
 # ---- chevron
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: chevron")
 styles = Common(
     height=2, width=1,
@@ -166,7 +166,7 @@ Rectangle(
 PageBreak()
 
 # ---- peak
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: peaks")
 Rectangle(x=1, y=1, width=2, height=1,
           peaks=[("*", 0.2)], font_size=6,
@@ -177,7 +177,7 @@ Rectangle(x=1, y=3, width=2, height=1.5,
 PageBreak()
 
 # ---- rotation
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle: red => rotation 45\u00B0")
 Rectangle(cx=2, cy=3, width=1.5, height=3, dot=0.06)
 Rectangle(cx=2, cy=3, width=1.5, height=3, fill=None,
@@ -185,7 +185,7 @@ Rectangle(cx=2, cy=3, width=1.5, height=3, fill=None,
 PageBreak()
 
 # ---- notch_style
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle : Notch Styles")
 styles = Common(height=0.8, width=3.5, x=0.25, stroke_width=0.5,
                 notch=0.2, label_size=7, fill="lightsteelblue")
@@ -315,7 +315,7 @@ Rectangle(
 PageBreak()
 
 # ---- corners_style
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Rectangle : Corners Styles")
 styles = Common(
     height=1.0, width=3.5, x=0.25,
@@ -378,7 +378,7 @@ Rectangle(common=strp, x=3, y=4, stripes_directions='d', label="D")
 PageBreak()
 
 # ---- band - lanes & sections
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Band: Lanes & Sections")
 bnd = Common(
     x=1,

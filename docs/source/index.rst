@@ -29,16 +29,16 @@ which provides a logical reading order.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Getting Setup:
-
-   setting_up
-
-.. toctree::
-   :maxdepth: 2
    :caption: Introduction:
 
    overview
    guide
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Getting Setup:
+
+   setting_up
 
 .. toctree::
    :maxdepth: 2

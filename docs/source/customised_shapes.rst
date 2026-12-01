@@ -291,7 +291,7 @@ override the defaults for a chosen style.
 .. _blueFrame:
 
 Frame
-----
+-----
 `↑ <blueprint_>`_
 
 .. |blf| image:: images/custom/blueprint/frame.png
@@ -620,43 +620,43 @@ Example 1. Default Image
 ++++++++++++++++++++++++
 `^ <imageExamples_>`_
 
+If the Image was constructed using only default properties, there will
+be nothing to see and an error will be displayed:
+
+  .. code:: python
+
+      Image()
+
+Will show this message::
+
+  FEEDBACK:: Unable to load image - no name provided
+
 .. |im1| image:: images/customised/image_default.png
    :width: 330
 
 ===== ======
-|im1| If the Image was constructed using only default properties, there will
-      be nothing to see and an error will be displayed:
-
-      .. code:: python
-
-          Image()
-
-      Will show this message::
-
-          FEEDBACK:: Unable to load image - no name provided
-
-      This example then shows the shape constructed with just a single property:
+|im1| This example shows the shape constructed with just a single property:
 
       .. code:: python
 
         Image("sholes_typewriter.png")
 
-      This first, unnamed property is the filename of the image.
-
-      If no directory is supplied for the image, it is assumed to be
-      in the same directory as that of the script.
-
-      The image has the following other properties based on the defaults:
-
-      - upper-left corner - x-position ``1`` cm and y-position ``1`` cm
-      - *width* and *height* - default to ``1`` cm each
-
-      .. HINT::
-
-          The size set for the image may distort it if the ratios do not
-          match those of the image itself.
-
 ===== ======
+
+This first, unnamed property is the *filename* of the image.
+
+If no directory is supplied for the image, it is assumed to be
+in the same directory as that of the script.
+
+The image has the following other properties based on the defaults:
+
+- upper-left corner - x-position ``1`` cm and y-position ``1`` cm
+- *width* and *height* - default to ``1`` cm each
+
+.. HINT::
+
+  The size set for the image may distort it if the ratios do not
+  match those of the image itself.
 
 .. _image-rotation:
 
@@ -706,30 +706,30 @@ Example 2. Rotation & Scaling
           title="45\u00B0",
           rotation=45)
 
-      Each image has the following properties set for it:
-
-      - name of the image file; this must be the first property set
-      - *x* and *y* - these values set the upper-left corner
-
-      Each set of images has different sizes to simulate image scaling.
-
-      The two left-hand images have:
-
-      - *height* - set to ``2.0`` cm; this value may cause some distortion
-      - *width* - set to ``2.0`` cm; this value may cause some distortion
-
-      The two right-hand images have:
-
-      - *height* - set to ``1.5`` cm; this value may cause some distortion
-      - *width* - set to ``1.5`` cm; this value may cause some distortion
-
-      The two right-hand images are rotated about a centre point:
-
-      - *rotation* - degrees, anti-clockwise, about the centre
-
-      The image centre is calculated based on it's height and width.
-
 ===== ======
+
+Each image has the following properties set for it:
+
+- name of the image file; this must be the first property set
+- *x* and *y* - these values set the upper-left corner
+
+Each set of images has different sizes to simulate image scaling.
+
+The two left-hand images have:
+
+- *height* - set to ``2.0`` cm; this value may cause some distortion
+- *width* - set to ``2.0`` cm; this value may cause some distortion
+
+The two right-hand images have:
+
+- *height* - set to ``1.5`` cm; this value may cause some distortion
+- *width* - set to ``1.5`` cm; this value may cause some distortion
+
+The two right-hand images are rotated about a centre point:
+
+- *rotation* - degrees, anti-clockwise, about the centre
+
+The image centre is calculated based on it's height and width.
 
 
 .. _image-autoframe:
@@ -783,17 +783,17 @@ used.
           x=2, y=3, label="H",
           common=rred)
 
-      In the top-left example, the *width* has been set for the Image, and
-      then the height is automatically calculated; in this case because the
-      image is 900 pixels high by 600 pixels wide, the height is about
-      ``2.25`` cm.
-
-      In the lower-right example, the *height* has been set for the Image, and
-      then the width is automatically calculated; in this case because the
-      image is 900 pixels high by 600 pixels wide, the width is about
-      ``1.33`` cm.
-
 ===== ======
+
+In the top-left example, the *width* has been set for the Image, and
+then the height is automatically calculated; in this case because the
+image is 900 pixels high by 600 pixels wide, the height is about
+``2.25`` cm.
+
+In the lower-right example, the *height* has been set for the Image, and
+then the width is automatically calculated; in this case because the
+image is 900 pixels high by 600 pixels wide, the width is about
+``1.33`` cm.
 
 
 .. _image-align:
@@ -855,16 +855,16 @@ Example 4. Alignment
               title="mid-centre")
         Circle(common=rdot, cx=3, cy=5)
 
-      The top-left image is set using defaults i.e. no alignment.
-
-      The top right-hand image position is set using a centre point; for such
-      a setting, no alignment can be used.
-
-      The other images have a small red dot superimposed on them, set to the
-      same value as the *x* and *y* used to position the shape; this helps
-      show how the image is drawn relative to that position.
-
 ===== ======
+
+The top-left image is set using defaults i.e. no alignment.
+
+The top right-hand image position is set using a centre point; for such
+a setting, no alignment can be used.
+
+The other images have a small red dot superimposed on them, set to the
+same value as the *x* and *y* used to position the shape; this helps
+show how the image is drawn relative to that position.
 
 .. _image-caption:
 
@@ -898,18 +898,18 @@ Example 5. Captions and Markings
               title="Title",
               dot=0.1, dot_stroke='red')
 
-      In this example, a grey-filled rectangle, with dotted border, is
-      drawn just prior to the image.
-
-      The same image is used in two places here to demonstrate the following:
-
-      - how a "background" or "lower level" shape is visible through the
-        transparency of a PNG image;
-      - where the label, heading and title for an image will appear;
-      - where the cross for an image will appear;
-      - where the dot for an image will appear.
-
 ===== ======
+
+In this example, a grey-filled rectangle, with dotted border, is
+drawn just prior to the image.
+
+The same image is used in two places here to demonstrate the following:
+
+- how a "background" or "lower level" shape is visible through the
+  transparency of a PNG image;
+- where the label, heading and title for an image will appear;
+- where the cross for an image will appear;
+- where the dot for an image will appear.
 
 .. _image-sliced:
 
@@ -940,20 +940,20 @@ Example 6. Sliced Images
         Image("sholes_typewriter.png", sliced='b',
               width=3, height=1, x=0.5, y=5)
 
-      Here the *sliced* property is used to "slice" off portions of the
-      image. In the upper example:
-
-      - *l* - the left fraction, matching the image's width:height ratio
-      - *c* - the centre fraction, matching the image's width:height ratio
-      - *r* - the right fraction, matching the image's width:height ratio
-
-      In the lower example:
-
-      - *t* - the top fraction, matching the image's height:width ratio
-      - *m* - the middle fraction, matching the image's height:width ratio
-      - *b* - the botttom fraction, matching the image's height:width ratio
-
 ===== ======
+
+Here the *sliced* property is used to "slice" off portions of the
+image. In the upper example:
+
+- *l* - the left fraction, matching the image's width:height ratio
+- *c* - the centre fraction, matching the image's width:height ratio
+- *r* - the right fraction, matching the image's width:height ratio
+
+In the lower example:
+
+- *t* - the top fraction, matching the image's height:width ratio
+- *m* - the middle fraction, matching the image's height:width ratio
+- *b* - the botttom fraction, matching the image's height:width ratio
 
 .. _image-operations:
 
@@ -1004,13 +1004,13 @@ Example 7: Operations
               operation=['blur', 20]
         )
 
-      The top-left image is the original, while the others show the result
-      of an operation.
-
-      Note that the two *circle* operations use offset values to move the
-      centre of where the cutout happens.
-
 ===== ======
+
+The top-left image is the original, while the others show the result
+of an operation.
+
+Note that the two *circle* operations use offset values to move the
+centre of where the cutout happens.
 
 
 .. _image-alterations:
@@ -1067,24 +1067,24 @@ Example 8: Alterations: Single
           x=2, y=4,
           invert=True)
 
-      Note that the original image is shown at the top-left.
-
-      The top-right alteration shows the effect of setting the *brightness*
-      to ``3``.
-
-      The middle-left alteration shows the effect of of setting the *balance*
-      to ``0``.
-
-      The middle-right alteration shows the effect of setting the *sepia*
-      to ``True``.
-
-      The lower-left alteration shows the effect of setting the *sharpness*
-      to ``5``.
-
-      The lower-right alteration shows the effect of  setting the *invert*
-      to ``True``.
-
 ===== ======
+
+Note that the original image is shown at the top-left.
+
+The top-right alteration shows the effect of setting the *brightness*
+to ``3``.
+
+The middle-left alteration shows the effect of of setting the *balance*
+to ``0``.
+
+The middle-right alteration shows the effect of setting the *sepia*
+to ``True``.
+
+The lower-left alteration shows the effect of setting the *sharpness*
+to ``5``.
+
+The lower-right alteration shows the effect of  setting the *invert*
+to ``True``.
 
 
 .. _image-alterations-multiple:
@@ -1127,17 +1127,17 @@ Example 9: Alterations: Multiple
           transparent="black",
           sharpness=5)
 
-      Note that the original image is shown at the top-left.
-
-      The middle-right alterations shows the effect of setting the *balance*
-      to ``0`` ("black and white") and the *invert*  to ``True``.  This is
-      somewhat equivalent to making the image appear to be an old-style
-      `photograph negative <https://en.wikipedia.org/wiki/Negative_(photography)>`_
-
-      The lower-left alterations shows the effect of setting the transparent
-      color to ``black`` and also setting the *sharpness* to ``5``.
-
 ===== ======
+
+Note that the original image is shown at the top-left.
+
+The middle-right alterations shows the effect of setting the *balance*
+to ``0`` ("black and white") and the *invert*  to ``True``.  This is
+somewhat equivalent to making the image appear to be an old-style
+`photograph negative <https://en.wikipedia.org/wiki/Negative_(photography)>`_
+
+The lower-left alterations shows the effect of setting the transparent
+color to ``black`` and also setting the *sharpness* to ``5``.
 
 
 .. _image-resizing:
@@ -1198,19 +1198,19 @@ Example 10: Resizing
           resize=[363*1.5, 363*1.25],
           x=2.5, y=3)
 
-      Note that the original image is shown at the top-left.
-
-      The middle-left and bottom-left images shows the effect of setting the
-      *fit* property; either keeping the underlying image's pixel width fixed
-      and scaling the pixel height to match the ``Image`` command's *height*
-      property; or keeping the underlying image's pixel height fixed
-      and scaling the pixel width to match the ``Image`` command's *width*.
-
-      The middle-right shows the effect of manually resizing the image; in this
-      case each of the width and height of underlying image's pixel size are
-      changed to match the ratio of the ``Image`` command's *width* to *height*.
-
 ===== ======
+
+Note that the original image is shown at the top-left.
+
+The middle-left and bottom-left images shows the effect of setting the
+*fit* property; either keeping the underlying image's pixel width fixed
+and scaling the pixel height to match the ``Image`` command's *height*
+property; or keeping the underlying image's pixel height fixed
+and scaling the pixel width to match the ``Image`` command's *width*.
+
+The middle-right shows the effect of manually resizing the image; in this
+case each of the width and height of underlying image's pixel size are
+changed to match the ratio of the ``Image`` command's *width* to *height*.
 
 
 .. _lineIndex:
@@ -1352,61 +1352,61 @@ Example 1a. Dotted, Dashed, Angled and Wavy Lines
             stroke="firebrick", stroke_width=1,
             wave_style='sawtooth', wave_height=0.1)
 
-      The various black lines have these properties:
-
-      - *x* and *y* set as their starting point
-      - a default length of ``1`` cm
-      - *stroke_width* - set as value in points and labelled accordingly
-      - *dotted* - has a value of ``True``
-
-      The dotted line is just a series of small lines i.e. all of the "dots",
-      followed by gaps, are of sizes equal to the line's *stroke_width*.
-
-      The thin, bright red line has:
-
-      - *angle* - of ``15`` |deg| from the baseline, clockwise
-
-      The angle guides the direction in which the line is drawn; if not
-      given |dash| as in the case of most of the other lines |dash| this
-      will be 0 |deg|. The line length is then calculated based on these
-      points.
-
-      The green, gold, pink, bright red and aqua lines all have:
-
-      - *x* and *y* set as their starting point
-      - *length* - sets the specific size of the line
-
-      The thick green, gold, aqua and pink lines do **not** have
-      any *angle* property; this defaults to 0 |deg| which means the
-      line is drawn to the "east" (or right of the start).
-
-      The thick aqua line has:
-
-      - *stroke_ends* set to ``rounded`` so circles are drawn at line ends centres
-
-      The thick gold line has:
-
-      - *stroke_ends* set to ``squared`` so squares are drawn at line end centres
-
-      The dark blue line has:
-
-      - *dashed* - length of ``2`` mm and spacing of ``1`` mm
-      - *x1* and *y1* set as the ending point
-
-      Dashes are a list of two numbers. The first is the length of the dash;
-      the second is the length of the space between each dash.
-
-      The purple line has:
-
-      - *wave_style*  set to ``'wave'`` creating a wave-like effect
-      - *wave_height* set to ``1.9`` for the height of each "peak"
-
-      The dark red line has:
-
-      - *wave_style*  set to ``'sawtooth'`` creating a "zig-zag" effect
-      - *wave_height* set to ``0.1`` for the height of each "peak"
-
 ===== ======
+
+The various black lines have these properties:
+
+- *x* and *y* set as their starting point
+- a default length of ``1`` cm
+- *stroke_width* - set as value in points and labelled accordingly
+- *dotted* - has a value of ``True``
+
+The dotted line is just a series of small lines i.e. all of the "dots",
+followed by gaps, are of sizes equal to the line's *stroke_width*.
+
+The thin, bright red line has:
+
+- *angle* - of ``15`` |deg| from the baseline, clockwise
+
+The angle guides the direction in which the line is drawn; if not
+given |dash| as in the case of most of the other lines |dash| this
+will be 0 |deg|. The line length is then calculated based on these
+points.
+
+The green, gold, pink, bright red and aqua lines all have:
+
+- *x* and *y* set as their starting point
+- *length* - sets the specific size of the line
+
+The thick green, gold, aqua and pink lines do **not** have
+any *angle* property; this defaults to 0 |deg| which means the
+line is drawn to the "east" (or right of the start).
+
+The thick aqua line has:
+
+- *stroke_ends* set to ``rounded`` so circles are drawn at line ends centres
+
+The thick gold line has:
+
+- *stroke_ends* set to ``squared`` so squares are drawn at line end centres
+
+The dark blue line has:
+
+- *dashed* - length of ``2`` mm and spacing of ``1`` mm
+- *x1* and *y1* set as the ending point
+
+Dashes are a list of two numbers. The first is the length of the dash;
+the second is the length of the space between each dash.
+
+The purple line has:
+
+- *wave_style*  set to ``'wave'`` creating a wave-like effect
+- *wave_height* set to ``1.9`` for the height of each "peak"
+
+The dark red line has:
+
+- *wave_style*  set to ``'sawtooth'`` creating a "zig-zag" effect
+- *wave_height* set to ``0.1`` for the height of each "peak"
 
 
 .. _lineDotDashCurve:
@@ -1484,17 +1484,17 @@ Example 1b. Dotted, Dashed and Angled Lines - curved
             stroke_width=2,
             curve=0.25)
 
-      This example is almost exactly the same as the one above
-      `Example 1a. Dotted, Dashed, Angled and Wavy Lines`_ but with two key
-      changes.
-
-      1. Each ``Line`` now has a *curve* property added to it.
-      2. There are no wavy lines in this example; it is not possible to have
-         both curve and wave together.
-
-      For more on curves, see `Example 2. Curved Line`_.
-
 ===== ======
+
+This example is almost exactly the same as the one above
+`Example 1a. Dotted, Dashed, Angled and Wavy Lines`_ but with two key
+changes.
+
+1. Each ``Line`` now has a *curve* property added to it.
+2. There are no wavy lines in this example; it is not possible to have
+   both curve and wave together.
+
+For more on curves, see `Example 2. Curved Line`_.
 
 
 .. _lineCurve:
@@ -1555,16 +1555,16 @@ the curve is calculated as the arc of a circle joining the start, the
           stroke="red",
           length=1, curve=-1.5)
 
-      Here, the lines in the top-third of the drawing represent curved lines
-      drawn at various angles; the black lines on left side show a positive
-      curve, with lines curving "up" and the red lines on right side show a
-      negative curve, with lines curving "down".
-
-      The lines in the lower section shows how the curve approaches the shape
-      of a circle as the curve value increases. Again, black lines represent a
-      "positive" curve and red lines represent a "negative" curve.
-
 ===== ======
+
+Here, the lines in the top-third of the drawing represent curved lines
+drawn at various angles; the black lines on left side show a positive
+curve, with lines curving "up" and the red lines on right side show a
+negative curve, with lines curving "down".
+
+The lines in the lower section shows how the curve approaches the shape
+of a circle as the curve value increases. Again, black lines represent a
+"positive" curve and red lines represent a "negative" curve.
 
 
 .. _lineCentred:
@@ -1610,24 +1610,24 @@ A line can be drawn at a centre point by providing the following properties:
              length=2, stroke="red",
              arrow_style="c")
 
-      The top two lines are rotated at 45 |deg| (red) and 255 |deg|
-      (thick black). The direction of rotation is shown by the
-      circular "arrowhead" at the end of each line.
-
-      The bottom two lines are rotated at 135 |deg| (thick black) and
-      315 |deg| (red).  The direction of rotation is shown by the
-      circular "arrowhead" at the end of each line.
-
-      While each of the red/black pairs appear to be "in the same
-      direction" |dash| or parallel |dash| the use of the arrow property
-      displays the actual direction.
-
-      Similarly, in the circle, 45 |deg| (red) line in the circle points
-      north-east, while the 135 |deg| (thick black) points to north-west.
-
-      For more on use of arrowheads, see `Example 4. Arrowheads on Line`_.
-
 ===== ======
+
+The top two lines are rotated at 45 |deg| (red) and 255 |deg|
+(thick black). The direction of rotation is shown by the
+circular "arrowhead" at the end of each line.
+
+The bottom two lines are rotated at 135 |deg| (thick black) and
+315 |deg| (red).  The direction of rotation is shown by the
+circular "arrowhead" at the end of each line.
+
+While each of the red/black pairs appear to be "in the same
+direction" |dash| or parallel |dash| the use of the arrow property
+displays the actual direction.
+
+Similarly, in the circle, 45 |deg| (red) line in the circle points
+north-east, while the 135 |deg| (thick black) points to north-west.
+
+For more on use of arrowheads, see `Example 4. Arrowheads on Line`_.
 
 
 .. _line-with-arrow:
@@ -1760,51 +1760,51 @@ The following properties can be set:
              arrow_width=0.15,
              arrow_position=[0.1, 0.15, 0.2])
 
-      The first row shows default-sized arrows of differing styles;
-      ``triangle`` (the default), ``notch``,  ``angle``, and ``spear``.
-      As with other types of styles, these can be referred to by their
-      initial letters: *t*, *n*, *a*, or *s*.
-
-      To enable an arrow display, either use ``arrow=True`` **or**  set one
-      of the properties described in this example.
-
-      The second row shows the default arrow but with the line rotated in
-      different directions. In this case ``arrow_double=True`` means the
-      same arrow is drawn twice; facing in each direction.
-
-      The third row shows how arrows take on the stroke color of the line
-      to which they are attached.
-
-      The fourth row shows how the arrow's *height* and *width* (across the
-      "base" of the arrow) can be set to control it's size. **Note** that the
-      ``spear`` arrow is always twice the height of the others!
-
-      The fifth row shows how the arrow can be set to a different color from
-      that of its line.  **Note** that the ``angle`` arrow there is no *fill*
-      color, and that for the other styles, the *stroke* color is set to match
-      the *fill* color.
-
-      The sixth row shows how the *arrow_position* property can be set. The
-      value, or values, represent the fractional distance along the line at
-      which the arrow tip, or tips, is positioned relative to the start of
-      the line. So, ``0.66`` represents a distance 66% along the line from
-      the start towards the end. A list (inside the ``[``..``]`` brackets)
-      of values means the arrow is drawn in multiple places along the line.
-
-      The bottom left image shows how the default arrow expands in size
-      proportional to the thickness (*stroke_width*) of the line. Again,
-      because ``arrow_double=True`` the same arrow is drawn twice; facing
-      in each direction, but the ``arrow_position=0.66`` property means
-      the arrows are each drawn about two-thirds of the way along the line,
-      relative to their different "starts".
-
-      The bottom right image is a "cheat" of sorts.  Two lines are drawn in
-      the same location but with different styled arrows in different
-      positions.
-
-      An example of a circle arrowhead is shown in `Example 3. Centred Line`_
-
 ===== ======
+
+The first row shows default-sized arrows of differing styles;
+``triangle`` (the default), ``notch``,  ``angle``, and ``spear``.
+As with other types of styles, these can be referred to by their
+initial letters: *t*, *n*, *a*, or *s*.
+
+To enable an arrow display, either use ``arrow=True`` **or**  set one
+of the properties described in this example.
+
+The second row shows the default arrow but with the line rotated in
+different directions. In this case ``arrow_double=True`` means the
+same arrow is drawn twice; facing in each direction.
+
+The third row shows how arrows take on the stroke color of the line
+to which they are attached.
+
+The fourth row shows how the arrow's *height* and *width* (across the
+"base" of the arrow) can be set to control it's size. **Note** that the
+``spear`` arrow is always twice the height of the others!
+
+The fifth row shows how the arrow can be set to a different color from
+that of its line.  **Note** that the ``angle`` arrow there is no *fill*
+color, and that for the other styles, the *stroke* color is set to match
+the *fill* color.
+
+The sixth row shows how the *arrow_position* property can be set. The
+value, or values, represent the fractional distance along the line at
+which the arrow tip, or tips, is positioned relative to the start of
+the line. So, ``0.66`` represents a distance 66% along the line from
+the start towards the end. A list (inside the ``[``..``]`` brackets)
+of values means the arrow is drawn in multiple places along the line.
+
+The bottom left image shows how the default arrow expands in size
+proportional to the thickness (*stroke_width*) of the line. Again,
+because ``arrow_double=True`` the same arrow is drawn twice; facing
+in each direction, but the ``arrow_position=0.66`` property means
+the arrows are each drawn about two-thirds of the way along the line,
+relative to their different "starts".
+
+The bottom right image is a "cheat" of sorts.  Two lines are drawn in
+the same location but with different styled arrows in different
+positions.
+
+An example of a circle arrowhead is shown in `Example 3. Centred Line`_
 
 
 .. _lineCentreShapes:
@@ -1867,18 +1867,18 @@ Example 5a. Centre Shapes
              centre_shapes=[rho],
              centre_shapes_rotated=True)
 
-      This example shows how shapes can placed on a line, such that the
-      centre of the shapes are automatically at the line's centre point.
-
-      The *centre_shapes* property is set to a list (``[`` to ``]``) of one
-      or more shapes; typically these will have been predefined and assigned
-      to a name |dash| as is the case here.
-
-      If the shape should be rotated in the same direction as the line, then
-      the *centre_shapes_rotated* property should be set to ``True``. This is
-      shown in the lower set of examples.
-
 ===== ======
+
+This example shows how shapes can placed on a line, such that the
+centre of the shapes are automatically at the line's centre point.
+
+The *centre_shapes* property is set to a list (``[`` to ``]``) of one
+or more shapes; typically these will have been predefined and assigned
+to a name |dash| as is the case here.
+
+If the shape should be rotated in the same direction as the line, then
+the *centre_shapes_rotated* property should be set to ``True``. This is
+shown in the lower set of examples.
 
 
 .. _lineCentreShapesCurve:
@@ -1941,17 +1941,17 @@ Example 5b. Centre Shapes - curve
              centre_shapes=[rho],
              centre_shapes_rotated =True)
 
-      This example is almost exactly the same as the one above
-      `Example 5a. Centre Shapes`_ but with the addition of the *curve*
-      property to each line.
-
-      The value for the *curve* is set in each of the two ``Common``
-      statements.  The value set for it |dash| for example, ``0.25`` |dash|
-      represents the distance above the centre point of the line through
-      which the curve must pass; the curve is calculated as the arc of a
-      circle joining start, "elevated centre" and end of the lines.
-
 ===== ======
+
+This example is almost exactly the same as the one above
+`Example 5a. Centre Shapes`_ but with the addition of the *curve*
+property to each line.
+
+The value for the *curve* is set in each of the two ``Common``
+statements.  The value set for it |dash| for example, ``0.25`` |dash|
+represents the distance above the centre point of the line through
+which the curve must pass; the curve is calculated as the arc of a
+circle joining start, "elevated centre" and end of the lines.
 
 
 .. _lineLinksCircle:
@@ -2010,25 +2010,25 @@ specified as the *link point* to which the line will connect.
             links=[cy, cr, co, ca, cy],
             stroke_width=2)
 
-      This example shows how Circles that are defined and drawn as normal
-      can be assigned to a name e.g. ``cc`` for the white Circle, and then
-      connected by a Line via the *links* property.
-
-      The *links* property requires two or more shapes in a
-      list so that the Line can be drawn between them.
-
-      Using the *links* property means that the normal point locations,
-      or line angle, are **not** used but are superceded by calculated values.
-
-      The "start" of the line is at the centre of the first circular shape
-      and the "end" of the line is at the centre of the second circular shape.
-      However, the line itself is **only** drawn between the boundaries of
-      those shapes.
-
-      The thick black line is drawn between a series of shapes, starting and
-      ending at the yellow circle.
-
 ===== ======
+
+This example shows how Circles that are defined and drawn as normal
+can be assigned to a name e.g. ``cc`` for the white Circle, and then
+connected by a Line via the *links* property.
+
+The *links* property requires two or more shapes in a
+list so that the Line can be drawn between them.
+
+Using the *links* property means that the normal point locations,
+or line angle, are **not** used but are superceded by calculated values.
+
+The "start" of the line is at the centre of the first circular shape
+and the "end" of the line is at the centre of the second circular shape.
+However, the line itself is **only** drawn between the boundaries of
+those shapes.
+
+The thick black line is drawn between a series of shapes, starting and
+ending at the yellow circle.
 
 
 .. _lineLinksShapes:
@@ -2093,27 +2093,27 @@ and :ref:`Kensington <abstractGameKensington>`.
           stroke_width=2,
           curve=-0.5)
 
-      This example shows how Squares that are defined and drawn as normal
-      can be assigned to a name e.g. ``r1`` for the yellow Square, and then
-      connected by Lines via the *links* property.
-
-      The *links* property requires two or more shapes, together with
-      their link points, in a  list so that the Line can be drawn between
-      them.
-
-      Using the *links* property means that the normal point locations,
-      or line angle, are **not** used but are superceded by the calculated
-      values for the start and end of the line.
-
-      In this case, for example, the start of the ``red`` line is at the
-      north-east vertex of the yellow square, and the end of the line is at
-      the west perbis point of the white square.
-
-      The ``red`` line is a normal straight line, but the ``blue`` line has
-      the *curve* property set; because it is a negative number, the curve
-      direction is "downwards".
-
 ===== ======
+
+This example shows how Squares that are defined and drawn as normal
+can be assigned to a name e.g. ``r1`` for the yellow Square, and then
+connected by Lines via the *links* property.
+
+The *links* property requires two or more shapes, together with
+their link points, in a  list so that the Line can be drawn between
+them.
+
+Using the *links* property means that the normal point locations,
+or line angle, are **not** used but are superceded by the calculated
+values for the start and end of the line.
+
+In this case, for example, the start of the ``red`` line is at the
+north-east vertex of the yellow square, and the end of the line is at
+the west perbis point of the white square.
+
+The ``red`` line is a normal straight line, but the ``blue`` line has
+the *curve* property set; because it is a negative number, the curve
+direction is "downwards".
 
 
 .. _lineLinksArrow:
@@ -2142,14 +2142,14 @@ Example 8. Links - Arrow
              arrow=True,
              )
 
-      Similarly to `Example 4 <lineLinksCircle_>`_, the line is drawn
-      between a series of ``Circle`` shapes.
-
-      In this case, the line has been styled with color and thickness, and
-      the *arrow* has been "switched on".  The arrow points in the direction
-      corresponding to the order of the shapes in the *links* list.
-
 ===== ======
+
+Similarly to `Example 4 <lineLinksCircle_>`_, the line is drawn
+between a series of ``Circle`` shapes.
+
+In this case, the line has been styled with color and thickness, and
+the *arrow* has been "switched on".  The arrow points in the direction
+corresponding to the order of the shapes in the *links* list.
 
 
 .. _lineLinksPairs:
@@ -2188,17 +2188,17 @@ Example 9. Links - Pairs
            stroke_width=1,
            arrow=True)
 
-      In this example, lines, styled as arrows, are drawn between a series of
-      ``Rectangle`` shapes.  The connectivity here for the ``Line`` is enabled
-      by the *links* property, using point geometry as described in
-      `Links: Shapes <lineLinksShapes_>`_.
-
-      In this example, the "middle" boxes |dash| yellow and orange |dash| have
-      both incoming and outgoing arrows set by pairing the in and out points
-      for each rectangle together in a list, as shown by the square brackets
-      from ``[`` to ``]``.
-
 ===== ======
+
+In this example, lines, styled as arrows, are drawn between a series of
+``Rectangle`` shapes.  The connectivity here for the ``Line`` is enabled
+by the *links* property, using point geometry as described in
+`Links: Shapes <lineLinksShapes_>`_.
+
+In this example, the "middle" boxes |dash| yellow and orange |dash| have
+both incoming and outgoing arrows set by pairing the in and out points
+for each rectangle together in a list, as shown by the square brackets
+from ``[`` to ``]``.
 
 
 .. _lineLinksSpoke:
@@ -2230,16 +2230,16 @@ Example 10. Links - Spokes
              arrow=True,
              )
 
-      Similarly to `Example 6 <lineLinksArrow_>`_, the line is drawn
-      as an arrow between the shapes.
-
-      However, the use of the ``links_style='spoke'`` property means
-      each line is drawn from the first shape in the list to each of the
-      others, rather than as a series of links.
-
-      Note that ``Dot()`` shape is used here instead of a ``Circle()``.
-
 ===== ======
+
+Similarly to `Example 6 <lineLinksArrow_>`_, the line is drawn
+as an arrow between the shapes.
+
+However, the use of the ``links_style='spoke'`` property means
+each line is drawn from the first shape in the list to each of the
+others, rather than as a series of links.
+
+Note that ``Dot()`` shape is used here instead of a ``Circle()``.
 
 
 .. _lineLinksCurve:
@@ -2275,11 +2275,11 @@ Example 11. Links - Curved
              curve=0.5,
          )
 
-      Here a "spoke" arrangement is created with the small black dot acting
-      as the central hub and curved lines |dash| set by ``curve=0.5`` |dash|
-      connecting it to all of the colored circles.
-
 ===== ======
+
+Here a "spoke" arrangement is created with the small black dot acting
+as the central hub and curved lines |dash| set by ``curve=0.5`` |dash|
+connecting it to all of the colored circles.
 
 
 .. _rectangleIndex:
@@ -2326,12 +2326,12 @@ Centred
 
          Rectangle(cx=2, cy=3)
 
-      It has the following properties that differ from the defaults:
-
-      - *cx* and *cy* are used to set the centre of the Rectangle at
-        ``2`` and ``3`` centimetres respectively
-
 ===== ======
+
+The Rectangle has the following properties that differ from the defaults:
+
+- *cx* and *cy* are used to set the centre of the Rectangle at
+  ``2`` and ``3`` centimetres respectively
 
 .. _rectCorners:
 
@@ -2389,15 +2389,15 @@ directions e.g. ``corner_directions="ne sw"``.
             corner_style='photo',
             label='Corner: photo (p)')
 
-      Here all corners share a common stroke (``red``) and fill (``gold``),
-      as well as a size (``0.4``).  The "size" is the length of the corner
-      drawing along the side of the Rectangle.  It is possible to set different
-      sizes in the x- and y- direction by using the properties *corner_x* and
-      *corner_y*.
-
-      The default corner is a simple line, as shown in the top rectangle.
-
 ===== ======
+
+Here all corners share a common stroke (``red``) and fill (``gold``),
+as well as a size (``0.4``).  The "size" is the length of the corner
+drawing along the side of the Rectangle.  It is possible to set different
+sizes in the x- and y- direction by using the properties *corner_x* and
+*corner_y*.
+
+The default corner is a simple line, as shown in the top rectangle.
 
 
 .. _rectCross:
@@ -2417,18 +2417,21 @@ They are usually the last parts that are drawn.
 
       .. code:: python
 
-        Rectangle(height=3, width=2, cross=0.75, dot=0.15)
-
-      It has the following properties that differ from the defaults:
-
-      - *height* and *width* are used to set the size of the Rectangle at ``3``
-        and ``2`` centimetres respectively
-      - *cross* - the length of each of the two lines that cross at the centre
-        is set to ``0.75`` cm (7.5mm)
-      - *dot* - a circle with a diameter of ``0.15`` cm (1.5mm); the fill color
-        for the dot is the same as its stroke
+        Rectangle(
+          height=3, width=2,
+          cross=0.75,
+          dot=0.15)
 
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *height* and *width* are used to set the size of the Rectangle at ``3``
+  and ``2`` centimetres respectively
+- *cross* - the length of each of the two lines that cross at the centre
+  is set to ``0.75`` cm (7.5mm)
+- *dot* - a circle with a diameter of ``0.15`` cm (1.5mm); the fill color
+  for the dot is the same as its stroke
 
 .. _rectChevron:
 
@@ -2486,27 +2489,27 @@ that both point in a specified direction.  This creates an arrow-like effect.
             heading="head-E",
             )
 
-      These Rectangles all share the following Common properties that
-      differ from the defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *font_size* - the default size for any text associated with the
-        Rectangle
-
-      Each Rectangle has its own setting for:
-
-      - *x* and *y* - different positions on the page for the upper-left
-        corner
-      - *label*, *title* and *heading* - text to describe the shape's setting
-      - *chevron* - the primary compass direction in which the chevron is
-        pointing; N(orth), S(outh), E(ast) or W(est)
-      - *chevron_height* - the distance of the chevron peak from the side of
-        the Rectangle it is adjacent to
-
-      Note that the *label* is centered in the Rectangle and **not** between
-      the chevrons.
-
 ===== ======
+
+These Rectangles all share the following Common properties that
+differ from the defaults:
+
+- *height* and *width* - set the basic configuration
+- *font_size* - the default size for any text associated with the
+  Rectangle
+
+Each Rectangle has its own setting for:
+
+- *x* and *y* - different positions on the page for the upper-left
+    corner
+- *label*, *title* and *heading* - text to describe the shape's setting
+- *chevron* - the primary compass direction in which the chevron is
+  pointing; N(orth), S(outh), E(ast) or W(est)
+- *chevron_height* - the distance of the chevron peak from the side of
+  the Rectangle it is adjacent to
+
+Note that the *label* is centered in the Rectangle and **not** between
+the chevrons.
 
 .. _rectHatches:
 
@@ -2554,34 +2557,34 @@ of the Rectangle.
         Rectangle(
           common=htch, x=3, y=4, hatches='d', label="D")
 
-      These Rectangles all share the following Common properties that
-      differ from the defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *hatches_count* - sets the **number** of lines to be drawn; the
-        intervals between them are equal and depend on the direction
-      - *hatches_stroke_width* - set to ``0.1`` point; a fairly thin line
-      - *hatches_stroke* - set to the color ``red`` to make it stand out
-        from the rectangle sides
-
-      Each Rectangle has its own setting for:
-
-      - *x* and *y* - different positions on the page for the upper-left
-        corner
-      - *label* - text to help identify it
-      - *hatches* - if not specified, hatches will be drawn
-        in all directions |dash| otherwise:
-
-        - ``n`` (North) or ``s`` (South) draws vertical lines;
-        - ``w`` (West) or ``e`` (East) draws horizontal lines;
-        - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines
-          from top-left to bottom-right;
-        - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines
-          from bottom-left to top-right;
-        - ``o`` (orthogonal) draws vertical **and** horizontal lines;
-        - ``d`` (diagonal) draws diagonal lines between adjacent sides.
-
 ===== ======
+
+These Rectangles all share the following Common properties that
+differ from the defaults:
+
+- *height* and *width* - set the basic configuration
+- *hatches_count* - sets the **number** of lines to be drawn; the
+  intervals between them are equal and depend on the direction
+- *hatches_stroke_width* - set to ``0.1`` point; a fairly thin line
+- *hatches_stroke* - set to the color ``red`` to make it stand out
+  from the rectangle sides
+
+Each Rectangle has its own setting for:
+
+- *x* and *y* - different positions on the page for the upper-left
+  corner
+- *label* - text to help identify it
+- *hatches* - if not specified, hatches will be drawn
+  in all directions |dash| otherwise:
+
+    - ``n`` (North) or ``s`` (South) draws vertical lines;
+    - ``w`` (West) or ``e`` (East) draws horizontal lines;
+    - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines
+      from top-left to bottom-right;
+    - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines
+      from bottom-left to top-right;
+    - ``o`` (orthogonal) draws vertical **and** horizontal lines;
+    - ``d`` (diagonal) draws diagonal lines between adjacent sides.
 
 .. _rectHatchesVariable:
 
@@ -2612,18 +2615,18 @@ This is illustrated in the example below.
             hatches_stroke_width=0.5,
             hatches_stroke="red")
 
-      While other settings are similar to the previous example, in this
-      case the *hatches* property is in a list form, as shown by the square
-      brackets from ``[`` to ``]``, with each item in the list being a set
-      of two values.  These values are:
-
-      - firstly, the named direction, or directions,
-      - secondly, the number of lines to be drawn in that direction(s).
-
-      In this case, there are 2 lines in the ``east`` (horizontal) direction,
-      and 5 ``diagonal`` lines i.e. north-east and south-east.
-
 ===== ======
+
+While other settings are similar to the previous example, in this
+case the *hatches* property is in a list form, as shown by the square
+brackets from ``[`` to ``]``, with each item in the list being a set
+of two values.  These values are:
+
+- firstly, the named direction, or directions,
+- secondly, the number of lines to be drawn in that direction(s).
+
+In this case, there are 2 lines in the ``east`` (horizontal) direction,
+and 5 ``diagonal`` lines i.e. north-east and south-east.
 
 .. _rectLanesSections:
 
@@ -2681,27 +2684,27 @@ The use of lanes and sections is illustrated in the example below.
             sections_dotted=True,
         )
 
-      The top example shows the Rectangle divided into two lanes, simply by
-      setting *lanes* to the value ``2``.  In addition, the settings of the
-      *no_ends* property to ``True`` means that both end edge lines are
-      overwritten by two other lines of the same color as he Rectangle's
-      fill |dash| in this case ``white``.
-
-      The middle example shows the Rectangle divided into two lanes, but with
-      differing heights, because of the fractional values assigned to them
-      by the lane's list value of ``[1/3, 7/8]``.  Each lane is divided into
-      three equal *sections* by assigning ``3`` to that property.  Note how
-      the lanes can be styled by the common approach of adding *_stroke* or
-      *_stroke_width* to the property name.
-
-      The middle example shows the Rectangle divided into two lanes, by
-      setting *lanes* to the value ``2``.  Each lane is then divided into
-      different *sections* sizes by assigning ``[[0.5], [0.333, 0.666]]`` to
-      that property.  Note how the sections can be styled by the common
-      approach of adding *_stroke*, *_stroke_width* or *_dotted* to the
-      property name.
-
 ===== ======
+
+The top example shows the Rectangle divided into two lanes, simply by
+setting *lanes* to the value ``2``.  In addition, the settings of the
+*no_ends* property to ``True`` means that both end edge lines are
+overwritten by two other lines of the same color as he Rectangle's
+fill |dash| in this case ``white``.
+
+The middle example shows the Rectangle divided into two lanes, but with
+differing heights, because of the fractional values assigned to them
+by the lane's list value of ``[1/3, 7/8]``.  Each lane is divided into
+three equal *sections* by assigning ``3`` to that property.  Note how
+the lanes can be styled by the common approach of adding *_stroke* or
+*_stroke_width* to the property name.
+
+The middle example shows the Rectangle divided into two lanes, by
+setting *lanes* to the value ``2``.  Each lane is then divided into
+different *sections* sizes by assigning ``[[0.5], [0.333, 0.666]]`` to
+that property.  Note how the sections can be styled by the common
+approach of adding *_stroke*, *_stroke_width* or *_dotted* to the
+property name.
 
 
 .. _rectNotch:
@@ -2740,27 +2743,27 @@ Example 1. Size & Location
             notch_directions="NW SE",
         )
 
-      These share the following properties:
-
-      - *x* and *y*, *height* and *width* - set the basic configuration
-      - *label*, *label_size* - text to describe the shape's setting
-
-      The first Rectangle has:
-
-      - *notch* - the size of the triangular shape that will be "cut" off the
-        corners of the rectangle'; because no *notch_directions* property is set,
-        **all** corners will have a notch
-
-      The second Rectangle has:
-
-      - *notch_x* - the distance from the corner in the x-direction where the
-        notch will start
-      - *notch_y* - the distance from the corner in the y-direction where the
-        notch will start
-      - *notch_directions* - the direction of the specific corner or corners of
-        the rectangle where the notch will be applied
-
 ===== ======
+
+These share the following properties:
+
+- *x* and *y*, *height* and *width* - set the basic configuration
+- *label*, *label_size* - text to describe the shape's setting
+
+The first Rectangle has:
+
+- *notch* - the size of the triangular shape that will be "cut" off the
+  corners of the rectangle'; because no *notch_directions* property is set,
+  **all** corners will have a notch
+
+The second Rectangle has:
+
+- *notch_x* - the distance from the corner in the x-direction where the
+  notch will start
+- *notch_y* - the distance from the corner in the y-direction where the
+  notch will start
+- *notch_directions* - the direction of the specific corner or corners of
+  the rectangle where the notch will be applied
 
 Example 2. Styles
 +++++++++++++++++
@@ -2794,25 +2797,25 @@ Example 2. Styles
           common=styles, y=5, notch_style='arch',
           label='Notch: arch (a)')
 
-      These Rectangles all share the following Common properties that differ from the
-      defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *x* - sets the position of the left edge
-      - *fill* - set to the color ``lightsteelblue``
-      - *notch* - size of notch, in terms of distance from the corner
-
-      Each *notch_style* results in a slightly different corner effect:
-
-      - *snip* - is a small triangle "cut out"; this is the default style
-      - *step* - is sillohette of a step "cut out"
-      - *fold* - makes it appear there is a crease across the corner
-      - *flap* - makes it appear that the corner has a small, liftable flap
-      - *bite* - a curved portion is "cut out"; this will be a quarter-circle
-        if *notch_x* and *notch_y* are equal
-      - *arch* - a curved portion is cut out in the same way as a rounded edge
-
 ===== ======
+
+These Rectangles all share the following Common properties that differ from the
+defaults:
+
+- *height* and *width* - set the basic configuration
+- *x* - sets the position of the left edge
+- *fill* - set to the color ``lightsteelblue``
+- *notch* - size of notch, in terms of distance from the corner
+
+Each *notch_style* results in a slightly different corner effect:
+
+- *snip* - is a small triangle "cut out"; this is the default style
+- *step* - is sillohette of a step "cut out"
+- *fold* - makes it appear there is a crease across the corner
+- *flap* - makes it appear that the corner has a small, liftable flap
+- *bite* - a curved portion is "cut out"; this will be a quarter-circle
+  if *notch_x* and *notch_y* are equal
+- *arch* - a curved portion is cut out in the same way as a rounded edge
 
 .. _rectPeak:
 
@@ -2842,27 +2845,27 @@ a specified direction.
             peaks=[("s", 1), ("e", 0.25)]
         )
 
-      The Rectangles all have the following properties that differ from the defaults:
-
-      - *x* and *y*; *width* and *height* - set the basic configuration
-      - *label*, *font_size* - for the text to describe the shape's peak setting
-      - *peaks* - the value(s) used to create the peak
-
-      The *peaks* property is a list:
-
-      - the square brackets (``[`` to ``]``) contain one or more sets
-      - each set is enclosed by round brackets, consisting of a *direction*
-        and a peak *size*:
-
-        - Directions are the primary compass directions - (n)orth,
-          (s)outh, (e)ast and (w)est,
-        - Sizes are the distances of the centre of the peak from the edge
-          of the Rectangle.
-
-      *Note*: If the value ``*`` is used for a direction, it is a short-cut
-      meaning that peaks should drawn in all four directions.
-
 ===== ======
+
+The Rectangles all have the following properties that differ from the defaults:
+
+- *x* and *y*; *width* and *height* - set the basic configuration
+- *label*, *font_size* - for the text to describe the shape's peak setting
+- *peaks* - the value(s) used to create the peak
+
+The *peaks* property is a list:
+
+- the square brackets (``[`` to ``]``) contain one or more sets
+- each set is enclosed by round brackets, consisting of a *direction*
+  and a peak *size*:
+
+  - Directions are the primary compass directions - (n)orth,
+    (s)outh, (e)ast and (w)est,
+  - Sizes are the distances of the centre of the peak from the edge
+    of the Rectangle.
+
+*Note*: If the value ``*`` is used for a direction, it is a short-cut
+meaning that peaks should drawn in all four directions.
 
 
 .. _rectPerbii:
@@ -2900,26 +2903,26 @@ mid-points of its edges.
             common=prbs, x=2.5, y=4,
             perbii='e', label="E")
 
-      These Rectangles all share the following Common properties that
-      differ from the defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *perbii_stroke_width* - set to ``2`` points; a thick line
-      - *perbii_stroke* - set to the color ``red`` to make it stand out
-        from the Rectangle
-
-      Each Rectangle has its own setting for:
-
-      - *x* and *y* - different positions on the page for the upper-left
-        corner
-      - *label* - text to help identify it
-      - *perbii* - if specified with a ``*`` then perbii will be drawn
-        in all directions |dash| otherwise:
-
-        - ``n`` (North) or ``s`` (South) draw a vertical line
-        - ``w`` (West) or ``e`` (East) draw a horizontal line
-
 ===== ======
+
+These Rectangles all share the following Common properties that
+differ from the defaults:
+
+- *height* and *width* - set the basic configuration
+- *perbii_stroke_width* - set to ``2`` points; a thick line
+- *perbii_stroke* - set to the color ``red`` to make it stand out
+  from the Rectangle
+
+Each Rectangle has its own setting for:
+
+- *x* and *y* - different positions on the page for the upper-left
+  corner
+- *label* - text to help identify it
+- *perbii* - if specified with a ``*`` then perbii will be drawn
+  in all directions |dash| otherwise:
+
+  - ``n`` (North) or ``s`` (South) draw a vertical line
+  - ``w`` (West) or ``e`` (East) draw a horizontal line
 
 
 .. _rectProws:
@@ -2986,26 +2989,27 @@ Example 1. Defaults etc.
             prows=[("*", -0.8, (-0.3, -0.45))]
         )
 
-      The top rectangle has a single prow extending in the east direction;
-      this has a default distance of ``1`` cm away from the edge.
-
-      The middle-left rectangle has a single prow extending in the north
-      direction; this has a specified distance of ``0.5`` cm.  Because the
-      prow distance is equal to half the length of the edge, each curve of the
-      prow forms a quarter-circle and the prow as a whole forms a semi-circle.
-
-      The bottom-left rectangle has prows extending in all directions (``*``)
-      to a specified distance of ``0.8`` cm. The settings of *x* and *y*
-      values for the control point affect the shape of the prow curves.
-
-      The grey middle-right rectangle has a negative height of ``-0.1`` cm
-      for all directions and so all the lines are drawn inwards.
-
-      The yellow bottom-right rectangle has prows extending in all directions
-      and negative height and negative control point values.  This results in
-      the unusual pattern shown.
-
 ===== ======
+
+The top rectangle has a single prow extending in the east direction;
+this has a default distance of ``1`` cm away from the edge.
+
+The middle-left rectangle has a single prow extending in the north
+direction; this has a specified distance of ``0.5`` cm.  Because the
+prow distance is equal to half the length of the edge, each curve of the
+prow forms a quarter-circle and the prow as a whole forms a semi-circle.
+
+The bottom-left rectangle has prows extending in all directions (``*``)
+to a specified distance of ``0.8`` cm. The settings of *x* and *y*
+values for the control point affect the shape of the prow curves.
+
+The grey middle-right rectangle has a negative height of ``-0.1`` cm
+for all directions and so all the lines are drawn inwards.
+
+The yellow bottom-right rectangle has prows extending in all directions
+and negative height and negative control point values.  This results in
+the unusual pattern shown.
+
 
 Example 2. Inwards
 ++++++++++++++++++
@@ -3031,10 +3035,11 @@ Example 2. Inwards
             ]
         )
 
-      This example shows how an almost-seamless star-like shape can be formed
-      by appropriate setting of the control points for a rectangle.
-
 ===== ======
+
+This example shows how an almost-seamless star-like shape can be formed
+by appropriate setting of the control points for a rectangle.
+
 
 Example 3. Outwards
 +++++++++++++++++++
@@ -3058,10 +3063,10 @@ Example 3. Outwards
             ]
         )
 
-      This example shows how a ship-like shape can be formed by appropriate
-      setting of the heights and control points for a rectangle.
-
 ===== ======
+
+This example shows how a ship-like shape can be formed by appropriate
+setting of the heights and control points for a rectangle.
 
 .. _rectRadii:
 
@@ -3096,26 +3101,25 @@ Radii are lines from the centre of a Rectangle towards its vertices.
             common=rds, x=2.5, y=4,
             radii='se', label="SE")
 
-      These Rectangles all share the following Common properties that
-      differ from the defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *radii_stroke_width* - set to ``2`` points; a thick line
-      - *radii_stroke* - set to the color ``red`` to make it stand out
-        from the Rectangle
-
-      Each Rectangle has its own setting for:
-
-      - *x* and *y* - different positions on the page for the upper-left
-        corner
-      - *label* - text to help identify it
-      - *radii* - if specified with a ``*`` then radii will be drawn
-        in all directions |dash| otherwise:
-
-        - ``ne`` (NorthEast) or ``nw`` (NorthWest) draw a upward sloping line
-        - ``se`` (SouthEast) or ``sw`` (SouthWest) draw a downward sloping line
-
 ===== ======
+
+These Rectangles all share the following Common properties that
+differ from the defaults:
+
+- *height* and *width* - set the basic configuration
+- *radii_stroke_width* - set to ``2`` points; a thick line
+- *radii_stroke* - set to the color ``red`` to make it stand out
+  from the Rectangle
+
+Each Rectangle has its own setting for:
+
+- *x* and *y* - different positions on the page for the upper-left corner
+- *label* - text to help identify it
+- *radii* - if specified with a ``*`` then radii will be drawn
+  in all directions |dash| otherwise:
+
+  - ``ne`` (NorthEast) or ``nw`` (NorthWest) draw a upward sloping line
+  - ``se`` (SouthEast) or ``sw`` (SouthWest) draw a downward sloping line
 
 
 .. _rectRotation:
@@ -3142,21 +3146,21 @@ the centre of the Rectangle.
             fill=None,
             stroke="red", stroke_width=0.3, rotation=45,)
 
-      The first, upright, Rectangle is a normal one, with a black outline.
-
-      It is centred at x-location ``2`` cm and y-location ``3`` cm with a small
-      black centred *dot*.
-
-      The second Rectangle is similar to the first, except:
-
-      - *dot* - has the same color as the *stroke* (by default) and is smaller
-        than the *dot* of the  first Rectangle
-      - *fill* - set to ``None`` to make it fully transparent, allowing
-        the first Rectangle to show "below"
-      - *stroke* - set to ``red`` to highlight it
-      - *rotation* - of 45 |deg|; anti-clockwise from the horizontal
-
 ===== ======
+
+The first, upright, Rectangle is a normal one, with a black outline.
+
+It is centred at x-location ``2`` cm and y-location ``3`` cm with a small
+black centred *dot*.
+
+The second Rectangle is similar to the first, except:
+
+- *dot* - has the same color as the *stroke* (by default) and is smaller
+  than the *dot* of the  first Rectangle
+- *fill* - set to ``None`` to make it fully transparent, allowing
+  the first Rectangle to show "below"
+- *stroke* - set to ``red`` to highlight it
+- *rotation* - of 45 |deg|; anti-clockwise from the horizontal
 
 .. _rectRounding:
 
@@ -3191,43 +3195,43 @@ into the arc of a quarter-circle.
             rounding=0.5,
             hatches_count=3)
 
-      Both Rectangles share the Common properties of:
-
-      - *x* - left side location
-      - *height* and *width* - ``1.5`` and ``3.0`` cm
-      - *hatches_stroke* - set to ``red``
-      - *hatches* directions of ``o`` (for orthogonal)
-
-      These properties set the color and directions of the lines crossing
-      the Rectangles.
-
-      The upper Rectangle has these specific properties:
-
-      - *rounding* - set to ``0.1``; circle corner radius
-      - *hatches_count* - set to  ``10``; the number of lines
-        in both vertical and horizontal directions
-
-      The lower Rectangle has these specific properties:
-
-      - *rounding* - set to ``0.5``; circle corner radius
-      - *hatches_count* - set to ``3``; the number of lines
-        in both vertical and horizontal directions.
-
-      It should be noted that if the rounding is too large in comparison with
-      the number of hatches, as in this example:
-
-        .. code:: python
-
-          Rectangle(
-              common=rct, y=2,
-              rounding=0.5,
-              hatches_count=10)
-
-      then the program will issue an error::
-
-        No hatching permissible with this size rounding
-
 ===== ======
+
+Both Rectangles share the Common properties of:
+
+- *x* - left side location
+- *height* and *width* - ``1.5`` and ``3.0`` cm
+- *hatches_stroke* - set to ``red``
+- *hatches* directions of ``o`` (for orthogonal)
+
+These properties set the color and directions of the lines crossing
+the Rectangles.
+
+The upper Rectangle has these specific properties:
+
+- *rounding* - set to ``0.1``; circle corner radius
+- *hatches_count* - set to  ``10``; the number of lines
+  in both vertical and horizontal directions
+
+The lower Rectangle has these specific properties:
+
+- *rounding* - set to ``0.5``; circle corner radius
+- *hatches_count* - set to ``3``; the number of lines
+  in both vertical and horizontal directions.
+
+It should be noted that if the rounding is too large in comparison with
+the number of hatches, as in this example:
+
+.. code:: python
+
+  Rectangle(
+      common=rct, y=2,
+      rounding=0.5,
+      hatches_count=10)
+
+then the program will issue an error::
+
+  No hatching permissible with this size rounding
 
 .. _rectSlices:
 
@@ -3274,28 +3278,28 @@ colored triangular or quadilateral shapes.
             slices_stroke="silver",
             fill=None)
 
-      The top-left example shows the minimum required; the *slices* property is
-      a list of **two** colors (``[ ]`` with comma-separated color strings).
-      This causes **two** triangles to be drawn |dash| one in the top-left,
-      and one in the bottom-right of the rectangle.
-
-      The top-right example is similar to the top-left, but the addition of
-      a centred square of intermediate color creates a "3D" effect.
-
-      The middle example shows what happens when the *slices* property is given
-      a list of **four** colors (``[ ]`` with comma-separated color strings).
-      This causes **four** triangles to be drawn |dash| the rectangle is thus
-      subdivided into four triangular spaces.  Colors are allocated from the
-      top-most triangle, going clockwise.
-
-      The lower-most example shows what happens when the *slices* property is
-      given a list of **four** colors, plus a *slices_line* and a
-      *slices_stroke*. The *slices_line* is drawn centered in the rectangle,
-      and then the two triangles are created at either end, with quadilaterals
-      forming the top and bottom shapes. All lines are drawn with the
-      *slices_stroke* color.
-
 ===== ======
+
+The top-left example shows the minimum required; the *slices* property is
+a list of **two** colors (``[ ]`` with comma-separated color strings).
+This causes **two** triangles to be drawn |dash| one in the top-left,
+and one in the bottom-right of the rectangle.
+
+The top-right example is similar to the top-left, but the addition of
+a centred square of intermediate color creates a "3D" effect.
+
+The middle example shows what happens when the *slices* property is given
+a list of **four** colors (``[ ]`` with comma-separated color strings).
+This causes **four** triangles to be drawn |dash| the rectangle is thus
+subdivided into four triangular spaces.  Colors are allocated from the
+top-most triangle, going clockwise.
+
+The lower-most example shows what happens when the *slices* property is
+given a list of **four** colors, plus a *slices_line* and a
+*slices_stroke*. The *slices_line* is drawn centered in the rectangle,
+and then the two triangles are created at either end, with quadilaterals
+forming the top and bottom shapes. All lines are drawn with the
+*slices_stroke* color.
 
 .. |rf2| image:: images/custom/rectangle/slices_custom.png
    :width: 330
@@ -3320,24 +3324,24 @@ colored triangular or quadilateral shapes.
             slices_stroke="#767982",
             slices_line_mx=0.5)
 
-      Both examples shows what happens when the *slices* property is given
-      a list of **four** colors, plus a *slices_line* and a *slices_stroke*.
-      In both cases, the *slices_line* length is equal to the length of the
-      rectangle itself (``4`` and ``2`` cm respectively).
-
-      The right-hand rectangle shows how it appears to be subdivided into
-      two areas; this is because the *slices_line* runs the full length of the
-      rectangle so the end triangles have a height of zero and effectively
-      become "invisible".  In addition, because the rectangle has been
-      rotated by 90 |deg| (around its centre) the dividing line displays as
-      vertical.
-
-      The left-hand rectangle has an additional property *slices_line_mx*
-      which causes the middle-line to move that distance to the right (or
-      to the left, if it was a negative value).  This causes the right-hand
-      triangle to "project" to the right of the rectangle.
-
 ===== ======
+
+Both examples shows what happens when the *slices* property is given
+a list of **four** colors, plus a *slices_line* and a *slices_stroke*.
+In both cases, the *slices_line* length is equal to the length of the
+rectangle itself (``4`` and ``2`` cm respectively).
+
+The right-hand rectangle shows how it appears to be subdivided into
+two areas; this is because the *slices_line* runs the full length of the
+rectangle so the end triangles have a height of zero and effectively
+become "invisible".  In addition, because the rectangle has been
+rotated by 90 |deg| (around its centre) the dividing line displays as
+vertical.
+
+The left-hand rectangle has an additional property *slices_line_mx*
+which causes the middle-line to move that distance to the right (or
+to the left, if it was a negative value).  This causes the right-hand
+triangle to "project" to the right of the rectangle.
 
 
 .. _rectStripes:
@@ -3411,36 +3415,35 @@ fill, and transparency can also be set.
           common=strp, x=3, y=4,
           stripes_directions='d', label="D")
 
-      These Rectangles all share the following Common properties that
-      differ from the defaults:
-
-      - *height* and *width* - set the basic configuration
-      - *stripes* - sets the **number** of stripes to be drawn; the
-        intervals between them are equal and depend on the direction
-      - *stripes_breadth* - sets **width** of the stripe to be drawn
-      - *stripes_stroke* - set to the color ``red`` to make it stand out
-        from the rectangle sides
-      - *stripes_fill* - set to the color ``gold``
-
-      Each Rectangle has its own setting for:
-
-      - *x* and *y* - different positions on the page for the upper-left
-        corner
-      - *label* - text to help identify it
-      - *stripes_directions* - if not specified, stripes will be drawn
-        in the ``n`` (North) direction |dash|:
-
-        - ``n`` (North) or ``s`` (South) draws vertical lines;
-        - ``w`` (West) or ``e`` (East) draws horizontal lines;
-        - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines
-          from top-left to bottom-right;
-        - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines
-          from bottom-left to top-right;
-        - ``o`` (orthogonal) draws vertical **and** horizontal lines;
-        - ``d`` (diagonal) draws diagonal lines between adjacent sides;
-        - ``*`` draws diagonal **and** othorgonal lines between **all** sides.
-
 ===== ======
+
+These Rectangles all share the following Common properties that
+differ from the defaults:
+
+- *height* and *width* - set the basic configuration
+- *stripes* - sets the **number** of stripes to be drawn; the
+  intervals between them are equal and depend on the direction
+- *stripes_breadth* - sets **width** of the stripe to be drawn
+- *stripes_stroke* - set to the color ``red`` to make it stand out
+  from the rectangle sides
+- *stripes_fill* - set to the color ``gold``
+
+Each Rectangle has its own setting for:
+
+- *x* and *y* - different positions on the page for the upper-left corner
+- *label* - text to help identify it
+- *stripes_directions* - if not specified, stripes will be drawn in the
+  ``n`` (North) direction |dash|:
+
+  - ``n`` (North) or ``s`` (South) draws vertical lines;
+  - ``w`` (West) or ``e`` (East) draws horizontal lines;
+  - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines
+    from top-left to bottom-right;
+  - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines
+    from bottom-left to top-right;
+  - ``o`` (orthogonal) draws vertical **and** horizontal lines;
+  - ``d`` (diagonal) draws diagonal lines between adjacent sides;
+  - ``*`` draws diagonal **and** othorgonal lines between **all** sides.
 
 
 .. _rectBorders:
@@ -3492,30 +3495,30 @@ e.g. ``n s`` to draw both lines on both north **and** south sides.
             ]
         )
 
-      The lower rectangle has a yellow *fill* but no *stroke* i.e. no lines are
-      drawn around it.
-
-      There are two *borders* that are set in the list (shown in
-      the square brackets going from ``[`` to ``]``):
-
-      - first border sets a thick grey dotted line for the top (north) edge
-      - second border sets a thick line for the bottom (south) edge; no color
-        is given so it defaults to black
-
-      The top rectangle has a thick *stroke_width* as its outline, with a
-      default *fill* of white and default *stroke* of black.
-
-      There are three *borders* that are set in the list (the square brackets
-      going from ``[`` to ``]``):
-
-      - first border sets a thick yellow line for the left (west) edge
-      - second border sets a thick green *dotted* line for the top (north) edge
-      - third border sets a thick red dashed line for the right (east) edge
-
-      **Note** that for both dotted and dashed lines, any underlying color or
-      image will "show though" the gaps in the line
-
 ===== ======
+
+The lower rectangle has a yellow *fill* but no *stroke* i.e. no lines are
+drawn around it.
+
+There are two *borders* that are set in the list (shown in
+the square brackets going from ``[`` to ``]``):
+
+- first border sets a thick grey dotted line for the top (north) edge
+- second border sets a thick line for the bottom (south) edge; no color
+  is given so it defaults to black
+
+The top rectangle has a thick *stroke_width* as its outline, with a
+default *fill* of white and default *stroke* of black.
+
+There are three *borders* that are set in the list (the square brackets
+going from ``[`` to ``]``):
+
+- first border sets a thick yellow line for the left (west) edge
+- second border sets a thick green *dotted* line for the top (north) edge
+- third border sets a thick red dashed line for the right (east) edge
+
+**Note** that for both dotted and dashed lines, any underlying color or
+image will "show though" the gaps in the line
 
 
 .. _rectOrder:
@@ -3612,14 +3615,14 @@ Centre
               cx=2, cy=3,
               orientation='pointy')
 
-      Both Hexagons are positioned via their centres - *cx* and *cy*.
-
-      The upper Hexagon has the default *orientation* value of ``flat``.
-
-      The lower Hexagon also has the *orientation* property set to
-      ``pointy``, ensuring that the "peak" is at the top.
-
 ===== ======
+
+Both Hexagons are positioned via their centres - *cx* and *cy*.
+
+The upper Hexagon has the default *orientation* value of ``flat``.
+
+The lower Hexagon also has the *orientation* property set to
+``pointy``, ensuring that the "peak" is at the top.
 
 .. _hexCross:
 
@@ -3652,19 +3655,19 @@ Dot & Cross
             cross=0.25, cross_stroke="red",
             cross_stroke_width=1)
 
-      These Hexagons have properties set as follows:
-
-      - *x* and *y* - set the upper-left position of the Hexagon
-      - *height* - sets the distance from flat-edge to flat-edge
-      - *dot* - sets the size of dot at the centre
-      - *dot_stroke*  - sets the color of the dot (the dot is "filled
-        in" with the same color)
-      - *cross* - sets the length of each of the two lines that cross at the centre
-      - *cross_stroke*  - sets the color of the cross lines
-      - *cross_stroke_width* - sets the thickness of the cross lines
-      - *orientation* - if set to ``pointy``, there will be a "peak" at the top
-
 ===== ======
+
+These Hexagons have properties set as follows:
+
+- *x* and *y* - set the upper-left position of the Hexagon
+- *height* - sets the distance from flat-edge to flat-edge
+- *dot* - sets the size of dot at the centre
+- *dot_stroke*  - sets the color of the dot (the dot is "filled
+  in" with the same color)
+- *cross* - sets the length of each of the two lines that cross at the centre
+- *cross_stroke*  - sets the color of the cross lines
+- *cross_stroke_width* - sets the thickness of the cross lines
+- *orientation* - if set to ``pointy``, there will be a "peak" at the top
 
 .. _hexHatchesFlat:
 
@@ -3699,29 +3702,29 @@ of the Hexagon.
             common=hxgn, y=4,
             hatches='nw', label="nw/se")
 
-      These Hexagons all share the following Common properties that differ
-      from the defaults:
-
-      - *x* and *height* - set the basic configuration
-      - *orientation* - set to ``flat``, so there will be no "peak" at the top
-      - *hatches_count* - sets the **number** of equally-spaced lines
-      - *hatches_stroke* - set to the color ``red`` to make it stand out from the
-        hexagon sides
-
-      Each Hexagon has its own setting for:
-
-      - *y* - different positions on the page for the upper "corner"
-      - *label* - text for identification
-      - *hatches* - if not specified, hatches will be drawn in all directions;
-        otherwise:
-
-        - ``e`` (East) or ``w`` (West) draws horizontal lines
-        - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
-          bottom-left to top-right
-        - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
-          top-left to bottom-right
-
 ===== ======
+
+These Hexagons all share the following Common properties that differ
+from the defaults:
+
+- *x* and *height* - set the basic configuration
+- *orientation* - set to ``flat``, so there will be no "peak" at the top
+- *hatches_count* - sets the **number** of equally-spaced lines
+- *hatches_stroke* - set to the color ``red`` to make it stand out from the
+  hexagon sides
+
+Each Hexagon has its own setting for:
+
+- *y* - different positions on the page for the upper "corner"
+- *label* - text for identification
+- *hatches* - if not specified, hatches will be drawn in all directions;
+  otherwise:
+
+  - ``e`` (East) or ``w`` (West) draws horizontal lines
+  - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
+    bottom-left to top-right
+  - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
+    top-left to bottom-right
 
 .. _hexHatchesPointy:
 
@@ -3758,29 +3761,29 @@ diameter of the Hexagon.
             common=hxgn, y=4,
             hatches='nw', label="nw/se")
 
-      These Hexagons all share the following Common properties that differ
-      from the defaults:
-
-      - *x* and *height* - set the basic configuration
-      - *orientation* - set to ``pointy``, so there will be a "peak" at the top
-      - *hatches_count* - sets the **number** of equally-spaced lines
-      - *hatches_stroke* - set to the color ``red`` to make it stand out from the
-        Hexagon sides
-
-      Each Hexagon has its own setting for:
-
-      - *y* - different positions on the page for the upper corner
-      - *label* -text for identification
-      - *hatches* - if not specified, hatches will be drawn in all directions;
-        otherwise:
-
-        - ```n`` (North) or ``s`` (South) draws vertical lines
-        - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
-          bottom-left to top-right
-        - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
-          top-left to bottom-right
-
 ===== ======
+
+These Hexagons all share the following Common properties that differ
+from the defaults:
+
+- *x* and *height* - set the basic configuration
+- *orientation* - set to ``pointy``, so there will be a "peak" at the top
+- *hatches_count* - sets the **number** of equally-spaced lines
+- *hatches_stroke* - set to the color ``red`` to make it stand out from the
+  Hexagon sides
+
+Each Hexagon has its own setting for:
+
+- *y* - different positions on the page for the upper corner
+- *label* -text for identification
+- *hatches* - if not specified, hatches will be drawn in all directions;
+  otherwise:
+
+  - ```n`` (North) or ``s`` (South) draws vertical lines
+  - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
+    bottom-left to top-right
+  - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
+    top-left to bottom-right
 
 .. _hexHatchesVariable:
 
@@ -3815,23 +3818,23 @@ or set of directions, by changing the setting for the *hatches* property.
           orientation='flat',
           hatches=[('w', 3), ('ne', 5)])
 
-      While other settings are similar to the previous example, in this
-      case the *hatches* property is in a list form, as shown by the square
-      brackets from ``[`` to ``]``, with each item in the list being a set
-      of two values.  These values are:
-
-      - firstly, the named direction, or directions,
-      - secondly, the number of lines to be drawn in that direction(s).
-
-      In the top example ("pointy" hex), there are 3 lines in the ``north``
-      (vertical) direction, and 5 ``diagonal`` lines i.e. running
-      north-east to south-west.
-
-      In the top example ("flat" hex), there are 3 lines in the ``west``
-      (horizontal) direction, and 5 ``diagonal`` lines i.e. running
-      north-east to south-west.
-
 ===== ======
+
+While other settings are similar to the previous example, in this
+case the *hatches* property is in a list form, as shown by the square
+brackets from ``[`` to ``]``, with each item in the list being a set
+of two values.  These values are:
+
+- firstly, the named direction, or directions,
+- secondly, the number of lines to be drawn in that direction(s).
+
+In the upper example ("pointy" hex), there are 3 lines in the ``north``
+(vertical) direction, and 5 ``diagonal`` lines i.e. running
+north-east to south-west.
+
+In the lower example ("flat" hex), there are 3 lines in the ``west``
+(horizontal) direction, and 5 ``diagonal`` lines i.e. running
+north-east to south-west.
 
 
 .. _hexRadiiFlat:
@@ -3876,15 +3879,15 @@ of a Hexagon towards its vertices.
             common=hxg, x=2.25, y=0.25,
             radii='se', label="SE")
 
-      These have the following properties:
-
-      - *common* - sets Common values assigned to ``hxg``
-      - *x* and *y* to set the upper-left position
-      - *radii* - a compass direction in which the radius is drawn
-        (centre to vertex)
-      - *label* - the text displayed in the centre shows the compass direction
-
 ===== ======
+
+These have the following properties:
+
+- *common* - sets Common values assigned to ``hxg``
+- *x* and *y* to set the upper-left position
+- *radii* - a compass direction in which the radius is drawn
+  (centre to vertex)
+- *label* - the text displayed in the centre shows the compass direction
 
 .. _hexRadiiPointy:
 
@@ -3927,15 +3930,15 @@ of a Hexagon towards its vertices.
             common=hxg, x=2.25, y=2.15,
             radii='se', label="SE")
 
-      These have the following properties:
-
-      - *common* - sets Common values assigned to ``hxg``
-      - *x* and *y* to set the upper-left position
-      - *radii* - a compass direction in which the radius is drawn
-        (centre to vertex)
-      - *label* - the text displayed in the centre
-
 ===== ======
+
+These have the following properties:
+
+- *common* - sets Common values assigned to ``hxg``
+- *x* and *y* to set the upper-left position
+- *radii* - a compass direction in which the radius is drawn
+  (centre to vertex)
+- *label* - the text displayed in the centre
 
 
 .. _hexPerbiiFlat:
@@ -3980,15 +3983,15 @@ the centre of a Hexagon towards the mid-points of the edges.
             common=hxg, x=2.25, y=0.25,
             perbii='se', label="SE")
 
-      These have the following properties:
-
-      - *common* - sets Common values assigned to ``hxg``
-      - *x* and *y* to set the upper-left position
-      - *perbii* - a compass direction in which the bisector is drawn
-        (centre to mid-point)
-      - *label* - the text displayed in the centre shows the compass direction
-
 ===== ======
+
+These have the following properties:
+
+- *common* - sets Common values assigned to ``hxg``
+- *x* and *y* to set the upper-left position
+- *perbii* - a compass direction in which the bisector is drawn
+  (centre to mid-point)
+- *label* - the text displayed in the centre shows the compass direction
 
 .. _hexPerbiiPointy:
 
@@ -4032,16 +4035,16 @@ the mid-points of the edges.
             common=hxg, x=2.25, y=2.15,
             perbii='se', label="SE")
 
-      These have the following properties:
-
-      - *common* - all Hexagons drawn with the Common value of ``hxg`` will
-        share the same properties; height, font size, dot and orientation
-      - *x* and *y* to set the upper-left position
-      - *perbii* - a compass direction in which the bisector is drawn
-        (centre to mid-point)
-      - *label* - the text displayed in the centre
-
 ===== ======
+
+These have the following properties:
+
+- *common* - all Hexagons drawn with the Common value of ``hxg`` will
+  share the same properties; height, font size, dot and orientation
+- *x* and *y* to set the upper-left position
+- *perbii* - a compass direction in which the bisector is drawn
+  (centre to mid-point)
+- *label* - the text displayed in the centre
 
 .. _hexPath:
 
@@ -4050,7 +4053,7 @@ Path: Flat & Pointy
 `^ <hexagon_>`__
 
 Path lines are drawn between the mid-points of two edges; they can be arcs
-or straight lines depending on which edges they connnect.
+or straight lines depending on which edges they connect.
 
 .. |pp1| image:: images/custom/hexagon/hex_paths.png
    :width: 330
@@ -4090,24 +4093,24 @@ or straight lines depending on which edges they connnect.
             paths=["ne se", "e sw", "se w", "sw nw", "w ne", "nw e"],
             paths_dotted=True)
 
-      These have the following properties:
-
-      - *common* - all Hexagons drawn with the Common value of ``hxg`` will
-        share the same properties; height, font size, dot and orientation
-      - *x* and *y* to set the upper-left position
-      - *paths* - a list of one or more pairs of compass directions between
-        which a line |dash| straight or an arc |dash| is drawn
-
-      The Hexagons with normal line styles have links between opposing
-      edges.
-
-      The Hexagons with gold colored line have links between adjacent
-      edges.
-
-      The Hexagons with dotteed line styles have links between edges
-      that are not opposite or adjacent.
-
 ===== ======
+
+These have the following properties:
+
+- *common* - all Hexagons drawn with the Common value of ``hxg`` will
+  share the same properties; height, font size, dot and orientation
+- *x* and *y* to set the upper-left position
+- *paths* - a list of one or more pairs of compass directions between
+  which a line |dash| straight or an arc |dash| is drawn
+
+The Hexagons with normal line styles have links between opposing
+edges.
+
+The Hexagons with gold colored line have links between adjacent
+edges.
+
+The Hexagons with dotted line styles have links between edges
+that are not opposite or adjacent.
 
 .. _hexSlicesFlat:
 
@@ -4139,17 +4142,17 @@ colors are repeated, starting from the first one.
             slices=['red', 'orange', 'yellow', 'green', 'blue', 'pink'],
             orientation="flat")
 
-      These Hexagons all share the following Common properties that differ
-      from the defaults:
-
-      - *height*, *dot* and *dot_stroke* - set the basic configuration
-      - *orientation* - set to ``flat``, so there will be no "peak" at the top
-
-      Each Hexagon has its own setting for:
-
-      - *slices* - slices are drawn seqentially
-
 ===== ======
+
+These Hexagons all share the following Common properties that differ
+from the defaults:
+
+- *height*, *dot* and *dot_stroke* - set the basic configuration
+- *orientation* - set to ``flat``, so there will be no "peak" at the top
+
+Each Hexagon has its own setting for:
+
+- *slices* - slices are drawn sequentially
 
 .. _hexSlicesPointy:
 
@@ -4183,17 +4186,17 @@ colors are repeated, starting from the first one.
             slices=['red', 'orange', 'yellow', 'green', 'blue', 'pink'],
             orientation="pointy")
 
-      These Hexagons all share the following Common properties that differ
-      from the defaults:
-
-      - *height*, *dot* and *dot_stroke* - set the basic configuration
-      - *orientation* - set to ``pointy``, so there will be a "peak" at the top
-
-      Each Hexagon has its own setting for:
-
-      - *slices* - slices are drawn seqentially
-
 ===== ======
+
+These Hexagons all share the following Common properties that differ
+from the defaults:
+
+- *height*, *dot* and *dot_stroke* - set the basic configuration
+- *orientation* - set to ``pointy``, so there will be a "peak" at the top
+
+Each Hexagon has its own setting for:
+
+- *slices* - slices are drawn sequentially
 
 .. _hexSpikes:
 
@@ -4252,28 +4255,28 @@ triangle will point to the **inside** of the Hexagon.
             spikes_stroke="gold",
             spikes_fill="gold")
 
-      These Hexagons all share the following Common properties that differ
-      from the defaults:
-
-      - *height*, *dot* and *dot_stroke* - set the basic Hexagon properties
-      - *spikes_width* - sets the width at base of the triangle; if not
-        given, this will default to one-tenth of the edge length
-
-      The directions of all of the *spikes* are given in list form; but a
-      string format such as ``"n ne nw"`` is also usable.
-
-      The top- and bottom-left hexagons show typical spikes, each with a
-      *spikes_height* of ``0.5`` cm.
-
-      The centre left and right hexagons show spikes with a default height
-      equal to the hexagon's edge length.  They also have their line and fill
-      color both set to ``gold``.
-
-      The top- and bottom-right hexagons show inner-facing spikes, each with a
-      *spikes_height* of ``-0.5`` cm.  They also have their line style set to
-      ``dotted``.
-
 ===== ======
+
+These Hexagons all share the following Common properties that differ
+from the defaults:
+
+- *height*, *dot* and *dot_stroke* - set the basic Hexagon properties
+- *spikes_width* - sets the width at base of the triangle; if not
+  given, this will default to one-tenth of the edge length
+
+The directions of all of the *spikes* are given in list form; but a
+string format such as ``"n ne nw"`` is also usable.
+
+The top- and bottom-left hexagons show typical spikes, each with a
+*spikes_height* of ``0.5`` cm.
+
+The centre left and right hexagons show spikes with a default height
+equal to the hexagon's edge length.  They also have their line and fill
+color both set to ``gold``.
+
+The top- and bottom-right hexagons show inner-facing spikes, each with a
+*spikes_height* of ``-0.5`` cm.  They also have their line style set to
+``dotted``.
 
 
 .. _hexTextFlat:
@@ -4296,23 +4299,23 @@ Text: Flat
             title="Title",
             label="Label",
             heading="Heading")
-
-      It has the following properties that differ from the defaults:
-
-      - *y* and *height* used to draw the shape
-      - *heading* - this text appears above the shape  (slightly offset)
-      - *label* - this text appears in the middle of the shape
-      - *title* - this test appears below the shape (slightly offset)
-
-      All of this text is, by default, centred horizontally.
-
-      Each text item can be further customised in terms of its color, size and
-      font family.
-
-      The can be done by appending *_stroke*, *_stroke_width*, *_size* and
-      *_font* respectively to the text type's name.
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *y* and *height* used to draw the shape
+- *heading* - this text appears above the shape  (slightly offset)
+- *label* - this text appears in the middle of the shape
+- *title* - this test appears below the shape (slightly offset)
+
+All of this text is, by default, centred horizontally.
+
+Each text item can be further customised in terms of its color, size and
+font family.
+
+The can be done by appending *_stroke*, *_stroke_width*, *_size* and
+*_font* respectively to the text type's name.
+
 
 .. _hexTextPointy:
 
@@ -4336,23 +4339,23 @@ Text: Pointy
             label="Label",
             heading="Heading")
 
-      It has the following properties that differ from the defaults:
-
-      - *y* and *height* used to draw the shape
-      - *heading* - this text appears above the shape  (slightly offset)
-      - *label* - this text appears in the middle of the shape
-      - *title* - this text appears below the shape (slightly offset)
-
-      All of this text is, by default, centred horizontally.
-
-      Each text item can be further customised in terms of its color, size and
-      font family.
-
-      The can be done by appending *_stroke*, *_stroke_width*, *_size* and
-      *_font* respectively to the text type's name. For example, using
-      ``label_stroke_width=2`` to create a thicker line for the label.
-
 ===== ======
+
+It has the following properties that differ from the defaults:
+
+- *y* and *height* used to draw the shape
+- *heading* - this text appears above the shape  (slightly offset)
+- *label* - this text appears in the middle of the shape
+- *title* - this text appears below the shape (slightly offset)
+
+All of this text is, by default, centred horizontally.
+
+Each text item can be further customised in terms of its color, size and
+font family.
+
+The can be done by appending *_stroke*, *_stroke_width*, *_size* and
+*_font* respectively to the text type's name. For example, using
+``label_stroke_width=2`` to create a thicker line for the label.
 
 
 .. _hexBorders:
@@ -4411,13 +4414,13 @@ Example 1. Flat
             common=hxg, x=2.25, y=2.15,
             borders=('se', 2, "gold"), label="SE")
 
-      Each Hexagon has a normal *stroke_width* as its outline, with a
-      default *fill* and *stroke* color of black.
-
-      For each Hexagon, there is a single thick yellow line on one side set by
-      the direction in  *borders*.
-
 ===== ======
+
+Each Hexagon has a normal *stroke_width* as its outline, with a
+default *fill* and *stroke* color of black.
+
+For each Hexagon, there is a single thick yellow line on one side set by
+the direction in  *borders*.
 
 .. |hb2| image:: images/custom/hexagon/borders_pointy.png
    :width: 330
@@ -4453,13 +4456,13 @@ Example 2. Pointy
             common=hxg, x=2.25, y=2.15,
             borders=('se', 2, "gold"), label="SE")
 
-      Each Hexagon has a normal *stroke_width* as its outline, with a
-      default *fill* and *stroke* color of black.
-
-      For each Hexagon, there is a single thick yellow line on one side set by
-      the direction in *borders*.
-
 ===== ======
+
+Each Hexagon has a normal *stroke_width* as its outline, with a
+default *fill* and *stroke* color of black.
+
+For each Hexagon, there is a single thick yellow line on one side set by
+the direction in *borders*.
 
 
 .. _hexOrder:
@@ -4541,18 +4544,18 @@ Example 1.
                 perbii='sw n',
                 order_all=["base", "dot"])
 
-      The top-most pair of Hexagons show how changing the *order_first* property
-      means that the *spikes* are not visible because they are drawn before the
-      *slices* (which overwrite them).
-
-      The middle pair of Hexagons show how changing the *order_last* property
-      means that *hatches* are drawn after the *radii*, instead of before.
-
-      The lower-most pair of Hexagons show how setting the *order_all* property
-      means that only the Hexagon and the centre Dot will drawn, and not the
-      *perbii*.
-
 ===== ======
+
+The top-most pair of Hexagons show how changing the *order_first* property
+means that the *spikes* are not visible because they are drawn before the
+*slices* (which overwrite them).
+
+The middle pair of Hexagons show how changing the *order_last* property
+means that *hatches* are drawn after the *radii*, instead of before.
+
+The lower-most pair of Hexagons show how setting the *order_all* property
+means that only the Hexagon and the centre Dot will drawn, and not the
+*perbii*.
 
 .. _circleIndex:
 
@@ -4597,19 +4600,19 @@ Dot & Cross
             cross=0.25, cross_stroke="green",
             cross_stroke_width=1)
 
-      These Circles have properties set as follows:
-
-      - *cx* and *cy* - set the centre position of the Circle
-      - *radius* - sets the distance from centre to circumference
-      - *dot* - sets the size of dot at the centre
-      - *dot_stroke*  - sets the color of the dot. Note that the dot is
-        "filled in" with that same color.
-      - *cross* - sets the length of each of the two lines that cross
-        at the centre
-      - *cross_stroke*  - sets the color of the cross lines
-      - *cross_stroke_width* - sets the thickness of the cross lines
-
 ===== ======
+
+These Circles have properties set as follows:
+
+- *cx* and *cy* - set the centre position of the Circle
+- *radius* - sets the distance from centre to circumference
+- *dot* - sets the size of dot at the centre
+- *dot_stroke*  - sets the color of the dot. Note that the dot is
+  "filled in" with that same color.
+- *cross* - sets the length of each of the two lines that cross
+  at the centre
+- *cross_stroke*  - sets the color of the cross lines
+- *cross_stroke_width* - sets the thickness of the cross lines
 
 .. _circleHatches:
 
@@ -4657,31 +4660,31 @@ Circle.
             common=htc, cx=3, cy=0.7,
             hatches='nw', label='nw')
 
-      These Circles all share the following Common properties that differ
-      from the defaults:
-
-      - *radius* - sets the basic size
-      - *hatches_count* - sets the **number** of equi-spaced lines to be drawn
-      - *hatches_stroke* - set to the color `red` to set the line off from the
-        circumference
-
-      Each Circle has its own setting for:
-
-      - *cx* and *cy* - different positions on the page for the centres
-      - *label* - text to help identify it
-      - *hatches* - if not specified, hatches will be drawn in **all**
-        directions |dash| as seen in lower-most circle |dash| otherwise:
-
-        - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
-          bottom-left to top-right
-        - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
-          top-left to bottom-right
-        - ``e`` (East) or ``w`` (West) draws horizontal lines
-        - ``n`` (North) or ``s`` (South) draws vertical lines
-        - ``o`` (orthogonal) draws  horizontal and vertical lines
-        - ``d`` (diagonal) draws diagonal lines (``ne`` and ``nw``)
-
 ===== ======
+
+These Circles all share the following Common properties that differ
+from the defaults:
+
+- *radius* - sets the basic size
+- *hatches_count* - sets the **number** of equi-spaced lines to be drawn
+- *hatches_stroke* - set to the color `red` to set the line off from the
+  circumference
+
+Each Circle has its own setting for:
+
+- *cx* and *cy* - different positions on the page for the centres
+- *label* - text to help identify it
+- *hatches* - if not specified, hatches will be drawn in **all**
+  directions |dash| as seen in lower-most circle |dash| otherwise:
+
+  - ``ne`` (North-East) or ``sw`` (South-West) draws diagonal lines from
+    bottom-left to top-right
+  - ``nw`` (North-West) or ``se`` (South-East) draws diagonal lines from
+    top-left to bottom-right
+  - ``e`` (East) or ``w`` (West) draws horizontal lines
+  - ``n`` (North) or ``s`` (South) draws vertical lines
+  - ``o`` (orthogonal) draws  horizontal and vertical lines
+  - ``d`` (diagonal) draws diagonal lines (``ne`` and ``nw``)
 
 
 .. _circleHatchesVariable:
@@ -4712,18 +4715,18 @@ This is illustrated in the example below.
            hatches_stroke_width=0.5,
            hatches_stroke="red")
 
-      While other settings are similar to the previous example, in this
-      case the *hatches* property is in a list form, as shown by the square
-      brackets from ``[`` to ``]``, with each item in the list being a set
-      of two values.  These values are:
-
-      - firstly, the named direction, or directions,
-      - secondly, the number of lines to be drawn in that direction(s).
-
-      In this case, there are 3 lines in the ``east`` (horizontal) direction,
-      and 5 ``diagonal`` lines i.e. north-east and south-east.
-
 ===== ======
+
+While other settings are similar to the previous example, in this
+case the *hatches* property is in a list form, as shown by the square
+brackets from ``[`` to ``]``, with each item in the list being a set
+of two values.  These values are:
+
+- firstly, the named direction, or directions,
+- secondly, the number of lines to be drawn in that direction(s).
+
+In this case, there are 3 lines in the ``east`` (horizontal) direction,
+and 5 ``diagonal`` lines i.e. north-east and south-east.
 
 
 .. _circleRadii:
@@ -4764,26 +4767,26 @@ of a Circle towards its circumference.
                radii_stroke="orange",
                radii_length=0.8)
 
-      The top two circles are drawn at the same location with the same
-      basic properties; with their *fill* set to ``None`` to make them
-      transparent.
-
-      These Circles also have some of the following properties, which
-      demonstrate how radii can be set and customised:
-
-      - *x* and *y* to set the upper-left position; or *cx* and *cy* to set the
-        centre
-      - *radii* - a list of angles (in N|deg|), or compass points, sets the
-        directions at which the radii lines are drawn
-      - *radii_stroke_width* - if set, will determine the thickness of the radii
-      - *radii_dotted* - if set to True, will make the radii lines dotted
-      - *radii_stroke* - determines the color of the radii
-      - *radii_length* - changes the length of the radii lines
-        (centre to circumference)
-      - *radii_offset* - moves the endpoint of the radii line
-        **away** from the centre
-
 ===== ======
+
+The top two circles are drawn at the same location with the same
+basic properties; with their *fill* set to ``None`` to make them
+transparent.
+
+These Circles also have some of the following properties, which
+demonstrate how radii can be set and customised:
+
+- *x* and *y* to set the upper-left position; or *cx* and *cy* to set the
+  centre
+- *radii* - a list of angles (in N|deg|), or compass points, sets the
+  directions at which the radii lines are drawn
+- *radii_stroke_width* - if set, will determine the thickness of the radii
+- *radii_dotted* - if set to True, will make the radii lines dotted
+- *radii_stroke* - determines the color of the radii
+- *radii_length* - changes the length of the radii lines
+  (centre to circumference)
+- *radii_offset* - moves the endpoint of the radii line **away**
+  from the centre
 
 .. _circleRadiiLabels:
 
@@ -4823,32 +4826,32 @@ on |dash| and styled with stroke color, size, and face.
                radii_labels="ABC",
                dot=0.05)
 
-      Apart from the `radii lines <circleRadii_>`_ themselves, the labels'
-      properties can be set:
-
-      - *radii_labels* - a string or list of strings used for text
-      - *radii_labels_font* - name of the font used for the labels
-      - *radii_labels_rotation* - rotation in degrees relative to radius angle
-      - *radii_labels_size* - point size of labels
-      - *radii_labels_stroke* - the color of the labels
-      - *radii_labels_stroke_width* - thickness of the labels
-
-      The top-most example shows how text strings are created with a list.
-
-      The middle example shows how the text string is split using commas;
-      this results in a list whose members are used to create the labels.
-
-      The lower-most example shows how the same text is repeated for all radii.
-
-      The top example also shows how text is rotated and styled. The radii
-      lines' stroke color is set to match the circle fill, thereby making it
-      "invisible".
-
-      The label rotation is relative to its upright position on the line;
-      so 90 |deg| turns the text to the left and onto its "side", as shown
-      in the middle example.
-
 ===== ======
+
+Apart from the `radii lines <circleRadii_>`_ themselves, the labels'
+properties can be set:
+
+- *radii_labels* - a string or list of strings used for text
+- *radii_labels_font* - name of the font used for the labels
+- *radii_labels_rotation* - rotation in degrees relative to radius angle
+- *radii_labels_size* - point size of labels
+- *radii_labels_stroke* - the color of the labels
+- *radii_labels_stroke_width* - thickness of the labels
+
+The top-most example shows how text strings are created with a list.
+
+The middle example shows how the text string is split using commas;
+this results in a list whose members are used to create the labels.
+
+The lower-most example shows how the same text is repeated for all radii.
+
+The top example also shows how text is rotated and styled. The radii
+lines' stroke color is set to match the circle fill, thereby making it
+"invisible".
+
+The label rotation is relative to its upright position on the line;
+so 90 |deg| turns the text to the left and onto its "side", as shown
+in the middle example.
 
 .. _circlePetalsPetal:
 
@@ -4887,26 +4890,26 @@ effect.
                petals_stroke="red",
                petals_fill="yellow")
 
-      These Circles have the following properties:
-
-      - *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
-        `Circle`_; if these are set to ``None`` then the *petal_fill*
-        setting will be used for the whole area
-      - *petals* - sets the number of petals to drawn
-      - *petals_style* - a style of ``p`` or ``petal`` causes petals
-        to be drawn as arcs
-      - *petals_offset* - sets the distance of the lowest point of the petal
-        line away from the circle's circumference
-      - *petals_stroke_width* - sets the thickness of the line used to draw
-        the petals
-      - *petals_fill* - sets the color of the area inside the line used to
-        draw the petals. Any *fill* or *stroke* settings for the circle itself
-        may appear superimposed on this area.
-      - *petals_dotted* -if ``True``, sets the line style to *dotted*
-      - *petals_height* - sets the distance between the highest and the lowest
-        points of the petal line
-
 ===== ======
+
+These Circles have the following properties:
+
+- *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
+  `Circle`_; if these are set to ``None`` then the *petal_fill*
+  setting will be used for the whole area
+- *petals* - sets the number of petals to drawn
+- *petals_style* - a style of ``p`` or ``petal`` causes petals
+  to be drawn as arcs
+- *petals_offset* - sets the distance of the lowest point of the petal
+  line away from the circle's circumference
+- *petals_stroke_width* - sets the thickness of the line used to draw
+  the petals
+- *petals_fill* - sets the color of the area inside the line used to
+  draw the petals. Any *fill* or *stroke* settings for the circle itself
+  may appear superimposed on this area.
+- *petals_dotted* -if ``True``, sets the line style to *dotted*
+- *petals_height* - sets the distance between the highest and the lowest
+  points of the petal line
 
 
 .. _circlePetalsTriangle:
@@ -4942,27 +4945,26 @@ effect.
                petals_stroke="red",
                petals_fill="yellow")
 
-      These Circles have the following properties:
-
-      - *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
-        `Circle`_; if these are set to ``None`` then the *petal_fill*
-        setting will be used for the whole area
-      - *petals* - sets the number of petals to drawn
-      - *petals_offset* - sets the distance of the lowest point of the petal
-        line away from the circle's circumference
-      - *petals_stroke_width* - sets the thickness of the line used to draw
-        the petals
-      - *petals_fill* - sets the color of the area inside the line used to
-        draw the petals. Any *fill* or *stroke* settings for the circle itself
-        may appear superimposed on this area.
-      - *petals_dotted* - if ``True``, sets the line style to *dotted*
-      - *petals_height* - sets the distance between the highest and the lowest
-        points of the petal line
-
-      Note that these petals have a default *petals_style* of
-      ``t`` or ``triangle``.
-
 ===== ======
+
+These Circles have the following properties:
+
+- *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
+  `Circle`_; if these are set to ``None`` then the *petal_fill*
+  setting will be used for the whole area
+- *petals* - sets the number of petals to drawn
+- *petals_offset* - sets the distance of the lowest point of the petal
+  line away from the circle's circumference
+- *petals_stroke_width* - sets the thickness of the line used to draw
+  the petals
+- *petals_fill* - sets the color of the area inside the line used to
+  draw the petals. Any *fill* or *stroke* settings for the circle itself
+  may appear superimposed on this area.
+- *petals_dotted* - if ``True``, sets the line style to *dotted*
+- *petals_height* - sets the distance between the highest and the lowest
+  points of the petal line
+
+Note that these petals have a default *petals_style* of ``t`` or ``triangle``.
 
 
 .. _circlePetalsSun:
@@ -5000,26 +5002,26 @@ effect.
                petals_stroke="red",
                petals_fill="yellow")
 
-      These Circles have the following properties:
-
-      - *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
-        `Circle`_; if these are set to ``None`` then the *petal_fill*
-        setting will be used for the whole area
-      - *petals* - sets the number of petals to drawn
-      - *petals_offset* - sets the distance of the lowest point of the petal
-        line away from the circle's circumference
-      - *petals_stroke_width* - sets the thickness of the line used to draw
-        the petals
-      - *petals_fill* - sets the color of the area inside the line used to
-        draw the petals. Any *fill* or *stroke* settings for the circle itself
-        may appear superimposed on this area.
-      - *petals_dotted* - if ``True``, sets the line style to *dotted*
-      - *petals_height* - sets the distance between the highest and the lowest
-        points of the petal line
-
-      Note that these petals have the *petals_style* of ``s`` or ``sun``.
-
 ===== ======
+
+These Circles have the following properties:
+
+- *cx*, *cy*, *radius*, *stroke* and *fill* - set the properties of the
+  `Circle`_; if these are set to ``None`` then the *petal_fill*
+  setting will be used for the whole area
+- *petals* - sets the number of petals to drawn
+- *petals_offset* - sets the distance of the lowest point of the petal
+  line away from the circle's circumference
+- *petals_stroke_width* - sets the thickness of the line used to draw
+  the petals
+- *petals_fill* - sets the color of the area inside the line used to
+  draw the petals. Any *fill* or *stroke* settings for the circle itself
+  may appear superimposed on this area.
+- *petals_dotted* - if ``True``, sets the line style to *dotted*
+- *petals_height* - sets the distance between the highest and the lowest
+  points of the petal line
+
+Note that these petals have the *petals_style* of ``s`` or ``sun``.
 
 .. _circleSlices:
 
@@ -5080,38 +5082,38 @@ length to the  *slice* list.
                slices_fractions=[0.33, None, 1.5, 0.75],
                slices_angles=[60, 45, 45, 120])
 
-      The top-left example shows the minimum required; the *slices* property is
-      a list of colors (``[ ]`` with comma-separated color strings).
-      This causes **three** slices to be drawn |dash| starting from 0 |deg| to the
-      east, and continuing anti-clockwise.  Each slice is 120 |deg| in width.
-
-      The middle example shows what happens when the *slices* property includes
-      the ``None`` value; in this case, no slice is drawn between each ``red``
-      slice.  Each slice, including the "blanks" is 60 |deg| in width.
-
-      The lower-right example shows what happens when the *rotation* property
-      is also set; the slices start position is offset that many degrees
-      anti-clockwise from the 0 |deg| (east) position.
-
-      The top-right example shows the use of the *slices_fractions* property;
-      because values are less than ``1`` this causes the "length" of the
-      pie-slice to be shortened to that fraction of the circle's radius.
-
-      The bottom-left example show the use of the *slices_fractions* property
-      and what happens when the *slices* property and the matching
-      *slices_fractions* property both include the ``None`` value; in this
-      case, no slice is drawn.  A fraction of ``1.5`` means the slice will
-      extend beyond the circumference of the circle.  This example also
-      shows the use of *slices_angles* to control the width of the slices;
-      in this case they do not occupy the full circumference because the total
-      angles amount is less than 360 |deg|.
-
-      .. NOTE::
-
-          All slice lines are drawn with the  *slices_stroke* color,
-          which defaults to the slice color itself.
-
 ===== ======
+
+The top-left example shows the minimum required; the *slices* property is
+a list of colors (``[ ]`` with comma-separated color strings).
+This causes **three** slices to be drawn |dash| starting from 0 |deg| to the
+east, and continuing anti-clockwise.  Each slice is 120 |deg| in width.
+
+The middle example shows what happens when the *slices* property includes
+the ``None`` value; in this case, no slice is drawn between each ``red``
+slice.  Each slice, including the "blanks" is 60 |deg| in width.
+
+The lower-right example shows what happens when the *rotation* property
+is also set; the slices start position is offset that many degrees
+anti-clockwise from the 0 |deg| (east) position.
+
+The top-right example shows the use of the *slices_fractions* property;
+because values are less than ``1`` this causes the "length" of the
+pie-slice to be shortened to that fraction of the circle's radius.
+
+The bottom-left example show the use of the *slices_fractions* property
+and what happens when the *slices* property and the matching
+*slices_fractions* property both include the ``None`` value; in this
+case, no slice is drawn.  A fraction of ``1.5`` means the slice will
+extend beyond the circumference of the circle.  This example also
+shows the use of *slices_angles* to control the width of the slices;
+in this case they do not occupy the full circumference because the total
+angles amount is less than 360 |deg|.
+
+.. NOTE::
+
+  All slice lines are drawn with the  *slices_stroke* color,
+  which defaults to the slice color itself.
 
 .. _circleNested:
 
@@ -5143,23 +5145,23 @@ concentric circles.
             stroke="red",
             fill="yellow")
 
-      The *nested* property can either be a single whole number or a list of
-      fractional numbers.
-
-      Each fractional number in the list indicates a Circle to be drawn at
-      a distance corresponding to the fraction of the circle's radius.
-      For example, if circle's radius is ``8`` cm, then a fractional value
-      of ``0.75`` corresponds to a nested circle with a radius of ``6`` cm.
-
-      .. NOTE::
-
-          All nested Circles are drawn with the same line and fill
-          properties as the Circle shape to which they are part of.  For more
-          control over such features, rather use the *centre_shape* property
-          instead, as this will permit construction of a circle with
-          any/all properties being set.
-
 ===== ======
+
+The *nested* property can either be a single whole number or a list of
+fractional numbers.
+
+Each fractional number in the list indicates a Circle to be drawn at
+a distance corresponding to the fraction of the circle's radius.
+For example, if circle's radius is ``8`` cm, then a fractional value
+of ``0.75`` corresponds to a nested circle with a radius of ``6`` cm.
+
+.. NOTE::
+
+  All nested Circles are drawn with the same line and fill
+  properties as the Circle shape to which they are part of.  For more
+  control over such features, rather use the *centre_shape* property
+  instead, as this will permit construction of a circle with
+  any/all properties being set.
 
 
 .. _circleOrder:
@@ -5313,13 +5315,13 @@ Example 1. Default Triangle
 
           Triangle()
 
-      It has the following properties based on the defaults:
-
-      - lower-left, or south-west (``sw``) vertex at x-position ``1`` cm
-        and y-position ``1`` cm
-      - side - ``1`` cm i.e. all sides are equal
-
 ===== ======
+
+The Triangle has the following properties based on the defaults:
+
+- lower-left, or south-west (``sw``) vertex at x-position ``1`` cm
+  and y-position ``1`` cm
+- side - ``1`` cm i.e. all sides are equal
 
 Example 2. Custom Equilateral
 +++++++++++++++++++++++++++++
@@ -5340,16 +5342,16 @@ Example 2. Custom Equilateral
             fill="gold",
             title="Equilateral")
 
-      It has the following properties:
-
-      - *cx* and *cy* - set the centroid position
-      - *side* - ``3`` cm i.e. all sides are equal
-      - *stroke_width* - set the thickness of the Triangle's border line
-      - *fill* - set the area color
-      - *title* - set the text below the Triangle; note that the x-position
-        is centred below the centroid
-
 ===== ======
+
+The Triangle has the following properties:
+
+- *cx* and *cy* - set the centroid position
+- *side* - ``3`` cm i.e. all sides are equal
+- *stroke_width* - set the thickness of the Triangle's border line
+- *fill* - set the area color
+- *title* - set the text below the Triangle; note that the x-position
+  is centred below the centroid
 
 Example 3. Custom Isosceles
 +++++++++++++++++++++++++++
@@ -5370,17 +5372,17 @@ Example 3. Custom Isosceles
             fill="lime",
             title="Isosceles")
 
-      It has the following properties:
-
-      - *x* and *y* - set the lower-left, or ``sw`` vertex
-      - *side* - ``3`` cm for the base, or lower edge
-      - *height* - set to ``4`` cm; used to calculate length of other sides
-      - *stroke_width* - set the thickness of the Triangle's border line
-      - *fill* - set the area color
-      - *title* - set the text below the Triangle; note that the x-position
-        is centred below the centroid
-
 ===== ======
+
+The Triangle has the following properties:
+
+- *x* and *y* - set the lower-left, or ``sw`` vertex
+- *side* - ``3`` cm for the base, or lower edge
+- *height* - set to ``4`` cm; used to calculate length of other sides
+- *stroke_width* - set the thickness of the Triangle's border line
+- *fill* - set the area color
+- *title* - set the text below the Triangle; note that the x-position
+  is centred below the centroid
 
 Example 4a. Custom Irregular I
 ++++++++++++++++++++++++++++++
@@ -5401,20 +5403,18 @@ Example 4a. Custom Irregular I
             fill="tomato",
             title="Irregular")
 
-      It has the following properties:
-
-      - *x* and *y* - set the lower-left, or ``sw`` vertex
-      - *side* - ``3`` cm for the base, or lower edge (``s``)
-      - *side2* - ``4.5`` cm for the next edge in anti-clockwise direction
-        (``ne``)
-      - *side3* - ``2.5`` cm for the final edge in anti-clockwise direction
-        (``nw``)
-      - *stroke_width* - set the thickness of the Triangle's border line
-      - *fill* - set the area color
-      - *title* - set the text below the Triangle; note that the x-position
-        is centred below the centroid
-
 ===== ======
+
+The Triangle has the following properties:
+
+- *x* and *y* - set the lower-left, or ``sw`` vertex
+- *side* - ``3`` cm for the base, or lower edge (``s``)
+- *side2* - ``4.5`` cm for the next edge in anti-clockwise direction (``ne``)
+- *side3* - ``2.5`` cm for the final edge in anti-clockwise direction (``nw``)
+- *stroke_width* - set the thickness of the Triangle's border line
+- *fill* - set the area color
+- *title* - set the text below the Triangle; note that the x-position
+  is centred below the centroid
 
 Example 4b. Custom Irregular II
 +++++++++++++++++++++++++++++++
@@ -5476,13 +5476,13 @@ Example 4b. Custom Irregular II
             title="iso; pivot:90",
             title_size=7)
 
-      These examples illustrate the various construction techniques.
-
-      The lower two examples show how the other types of triangles can
-      also be constructed via setting the appropriate properties of an
-      irregular triangle.
-
 ===== ======
+
+These examples illustrate the various construction techniques.
+
+The upper pairs of examples show how the other types of triangles can
+be constructed via setting the appropriate properties of an irregular
+triangle.
 
 .. _triCustomisation:
 
@@ -5545,16 +5545,16 @@ Example 5. Triangle: Cross & Dot
             cross_stroke_width=1,
             title="Irregular")
 
-      The top example shows a dot, superimposed with a red cross, at the
-      centroid position of an equilateral Triangle.
-
-      The middle example shows a dot, superimposed with a red cross, at the
-      centroid position of an isosceles Triangle.
-
-      The lower example shows a dot, superimposed with a red cross, at the
-      centroid position of an irregular Triangle.
-
 ===== ======
+
+The top example shows a dot, superimposed with a red cross, at the
+centroid position of an equilateral Triangle.
+
+The middle example shows a dot, superimposed with a red cross, at the
+centroid position of an isosceles Triangle.
+
+The lower example shows a dot, superimposed with a red cross, at the
+centroid position of an irregular Triangle.
 
 
 .. _triHatches:
@@ -5599,16 +5599,16 @@ each of the sides of the Triangle.
             hatches_stroke="red",
             title="Irregular")
 
-      The top example shows hatches constructed in all directions for a
-      equilateral Triangle.
-
-      The middle example shows hatches constructed in all directions for a
-      isosceles Triangle.
-
-      The lower example shows hatches constructed in all directions for a
-      irregular Triangle.
-
 ===== ======
+
+The top example shows hatches constructed in all directions for a
+equilateral Triangle.
+
+The middle example shows hatches constructed in all directions for a
+isosceles Triangle.
+
+The lower example shows hatches constructed in all directions for a
+irregular Triangle.
 
 
 Example 6b. Triangle: Hatches - Variable
@@ -5635,18 +5635,18 @@ or set of directions, by changing the setting for the *hatches* property.
             hatches_stroke_width=0.5,
             hatches_stroke="red")
 
-      While other settings are similar to the previous example, in this
-      case the *hatches* property is in a list form, as shown by the square
-      brackets from ``[`` to ``]``, with each item in the list being a set
-      of two values.  These values are:
-
-      - firstly, the named direction, or directions,
-      - secondly, the number of lines to be drawn in that direction(s).
-
-      In this case, there are 3 lines in the ``east`` (horizontal) direction,
-      and 6 ``diagonal`` lines i.e. running north-west to south-east.
-
 ===== ======
+
+While other settings are similar to the previous example, in this
+case the *hatches* property is in a list form, as shown by the square
+brackets from ``[`` to ``]``, with each item in the list being a set
+of two values.  These values are:
+
+- firstly, the named direction, or directions,
+- secondly, the number of lines to be drawn in that direction(s).
+
+In this case, there are 3 lines in the ``east`` (horizontal) direction,
+and 6 ``diagonal`` lines i.e. running north-west to south-east.
 
 
 .. _triPerbii:
@@ -5680,19 +5680,19 @@ Example 7. Triangle: Perbii
             title="perbii",
             fill="gold")
 
-      All examples share a common small circle, or ``Dot`` drawn at their
-      centroid via the *centre_shapes* property.
-
-      The top example shows perbii constructed in all directions for an
-      equilateral Triangle.
-
-      The middle example shows perbii constructed in all directions for an
-      isosceles Triangle.
-
-      The lower example shows perbii constructed in all directions for an
-      irregular Triangle.
-
 ===== ======
+
+All examples share a common small circle, or ``Dot`` drawn at their
+centroid via the *centre_shapes* property.
+
+The top example shows perbii constructed in all directions for an
+equilateral Triangle.
+
+The middle example shows perbii constructed in all directions for an
+isosceles Triangle.
+
+The lower example shows perbii constructed in all directions for an
+irregular Triangle.
 
 
 .. _triRotation:
@@ -5736,16 +5736,16 @@ Example 8. Triangle: Rotation
             dot=.05,
             title="Irregular")
 
-      The top example shows rotation of 45 |deg| anti-clockwise for an
-      equilateral Triangle.
-
-      The middle example shows rotation of 45 |deg| anti-clockwise for an
-      isosceles Triangle.
-
-      The lower example shows rotation of 45 |deg| anti-clockwise for an
-      irregular Triangle.
-
 ===== ======
+
+The top example shows rotation of 45 |deg| anti-clockwise for an
+equilateral Triangle.
+
+The middle example shows rotation of 45 |deg| anti-clockwise for an
+isosceles Triangle.
+
+The lower example shows rotation of 45 |deg| anti-clockwise for an
+irregular Triangle.
 
 
 .. _triRadii:
@@ -5791,19 +5791,19 @@ Example 9. Triangle: Radii
             centre_shapes=[(a_dot)],
             title="Irregular")
 
-      All examples share a common small circle, or ``Dot`` drawn at their
-      centroid via the *centre_shapes* property.
-
-      The top example shows radii constructed in all directions for an
-      equilateral Triangle.
-
-      The middle example shows radii constructed in all directions for an
-      isosceles Triangle.
-
-      The lower example shows radii constructed in all directions for an
-      irregular Triangle.
-
 ===== ======
+
+All examples share a common small circle, or ``Dot`` drawn at their
+centroid via the *centre_shapes* property.
+
+The top example shows radii constructed in all directions for an
+equilateral Triangle.
+
+The middle example shows radii constructed in all directions for an
+isosceles Triangle.
+
+The lower example shows radii constructed in all directions for an
+irregular Triangle.
 
 
 .. _triSlices:
@@ -5856,19 +5856,19 @@ Example 10. Triangle: Slices
             centre_shapes=[(a_dot)],
             title="Irregular")
 
-      All examples share a common small circle, or ``Dot`` drawn at their
-      centroid via the *centre_shapes* property.
-
-      The top example shows slices constructed in three different colors for
-      an equilateral Triangle.
-
-      The middle example shows slices constructed in three different colors
-      for an isosceles Triangle.
-
-      The lower example shows slices constructed in three different colors for
-      an irregular Triangle.
-
 ===== ======
+
+All examples share a common small circle, or ``Dot`` drawn at their
+centroid via the *centre_shapes* property.
+
+The top example shows slices constructed in three different colors for
+an equilateral Triangle.
+
+The middle example shows slices constructed in three different colors
+for an isosceles Triangle.
+
+The lower example shows slices constructed in three different colors for
+an irregular Triangle.
 
 
 .. _triPivot:
@@ -5920,19 +5920,19 @@ Example 11. Triangle: Pivot
             dot=.05,
             title="Irregular")
 
-      All examples share a common small circle, drawn at their
-      centroid via the *dot* property.
-
-      The top example shows a pivot of 30 |deg| around the south-west vertex
-      for an equilateral Triangle.
-
-      The middle example shows a pivot of 30 |deg| around the south-west vertex
-      for an isosceles Triangle.
-
-      The lower example shows a pivot of 30 |deg| around the south-west vertex
-      for an irregular Triangle.
-
 ===== ======
+
+All examples share a common small circle, drawn at their
+centroid via the *dot* property.
+
+The top example shows a pivot of 30 |deg| around the south-west vertex
+for an equilateral Triangle.
+
+The middle example shows a pivot of 30 |deg| around the south-west vertex
+for an isosceles Triangle.
+
+The lower example shows a pivot of 30 |deg| around the south-west vertex
+for an irregular Triangle.
 
 
 .. _triOrder:

@@ -117,34 +117,33 @@ The examples below shows how a Domino can be created and styled.
                side=0.1, sides=6),
            rotation=15)
 
-
-      All of the Domino shapes are constructed in the same way |dash| setting
-      an *x* and *y* value (or *cx* and *cy*).
-
-      The red dominoes show how the pip *stroke* and *fill* can be set to
-      different colors.
-
-      The blue dominoes show how the pips *size* and *shape* can be changed.
-      Size is represented as a fraction of the height of the domino. The default
-      size is one-fifth (``0.2``) but it can be as small as ``0.1`` or as large
-      as ``0.33``.  The default pip shape is a ``circle``, but can also be
-      assigned to be a ``diamond``, or a custom shape.
-
-      The white dominoes in the lower-middle section show how the Domino, like
-      many other shapes, can be assigned text captions, and that it can be
-      rotated. The *stroke_width* of the rotated dominoes has also been made
-      thicker.
-
-      A domino can also be assigned *centre_line* and/or *centre_shape*
-      properties; this can be seen in the one lower-middle right example.
-      The *centre_line* can be styled using the usual appended names,
-      including ``_stroke``, ``_stroke_width``, ``_length``, ``_dashed``,
-      and ``_dotted``.
-
-      The white dominoes in the bottom-most section show how the Domino's
-      pips can be assigned to an shape that can be centred; in these
-      example, a ``Polygon`` is used.  **Note** that the Polygon is
-      not rotated with the Domino; you will need to assign it it's own
-      rotation value.
-
 ===== ======
+
+All of the Domino shapes are constructed in the same way |dash| setting
+an *x* and *y* value (or *cx* and *cy*).
+
+The red dominoes show how the pip *stroke* and *fill* can be set to
+different colors.
+
+The blue dominoes show how the pips *size* and *shape* can be changed.
+Size is represented as a fraction of the height of the domino. The default
+size is one-fifth (``0.2``) but it can be as small as ``0.1`` or as large
+as ``0.33``.  The default pip shape is a ``circle``, but can also be
+assigned to be a ``diamond``, or a custom shape.
+
+The white dominoes in the lower-middle section show how the Domino, like
+many other shapes, can be assigned text captions, and that it can be
+rotated. The *stroke_width* of the rotated dominoes has also been made
+thicker.
+
+A domino can also be assigned *centre_line* and/or *centre_shape*
+properties; this can be seen in the one lower-middle right example.
+The *centre_line* can be styled using the usual appended names,
+including ``_stroke``, ``_stroke_width``, ``_length``, ``_dashed``,
+and ``_dotted``.
+
+The white dominoes in the bottom-most section show how the Domino's
+pips can be assigned to an shape that can be centred; in these
+example, a ``Polygon`` is used.  **Note** that the Polygon is
+not rotated with the Domino; you will need to assign it it's own
+rotation value.

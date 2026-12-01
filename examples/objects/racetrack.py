@@ -17,7 +17,7 @@ Create(
 
 txt = Common(x=0, y=0, font_size=8, align="left")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="RaceTrack: Simple Paths")
 
 # ---- rectangles
@@ -44,7 +44,7 @@ RaceTrack(stages=[band1, band2])
 PageBreak()
 
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="RaceTrack: Joined Paths")
 
 joined = Common(
@@ -69,7 +69,7 @@ RaceTrack(stages=[bandJ, bandJ])
 PageBreak()
 
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="RaceTrack: Complex Path")
 
 mixed = Common(
@@ -117,7 +117,7 @@ RaceTrack(stages=[r1, b1, r2, b2, r3, b2, b3])
 
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="RaceTrack: Band Inverted")
 
 rtrack = Common(
@@ -132,19 +132,6 @@ rtrack = Common(
     no_ends=True,
     lanes=2)
 
-'''
-# TEST
-Rectangle(
-    common=rtrack,
-    x=1, y=2, width=0.75,
-    sections=2)
-Band(
-    common=rtrack,
-    cy=3, cx=3, angle_start=90,
-    radius=1,
-    sections=2)
-# TEST
-'''
 r1 = rectangle(
     common=rtrack,
     x=1, width=1.4,

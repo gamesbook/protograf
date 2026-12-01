@@ -244,7 +244,7 @@ Triangle(
 PageBreak()
 
 # ---- triangle - irregular - options
-Blueprint(numbering=False)
+Blueprint(numbering=False, frame=1)
 Text(common=txt, text="Triangle: irregular")
 
 Triangle(

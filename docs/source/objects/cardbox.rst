@@ -182,17 +182,17 @@ Example 1: A default CardBox
 
         CardBox()
 
-      All of the CardBox shapes are constructed with same basic layout:
-      the front, right, back and left areas in sequence across the midddle
-      with the top attached to the front and the bottom attached to the back.
-
-      The default template is designed to house a standard playing card deck
-      of *Poker*-sized cards.  The default *padding* for these cards is 2mm.
-
-      Part of the top flap has been cut off |dash| normally, the *y* value
-      would be set higher to "move" the template downwards.
-
 ===== ======
+
+All of the CardBox shapes are constructed with same basic layout:
+the front, right, back and left areas in sequence across the midddle
+with the top attached to the front and the bottom attached to the back.
+
+The default template is designed to house a standard playing card deck
+of *Poker*-sized cards.  The default *padding* for these cards is 2mm.
+
+Part of the top flap has been cut off |dash| normally, the *y* value
+would be set higher to "move" the template downwards.
 
 
 Example 2: CardBox Properties
@@ -216,21 +216,21 @@ Example 2: CardBox Properties
           thumb=1.25,
         )
 
-      All of the CardBox shapes are constructed with same basic layout:
-      the front, right, back and left areas in sequence across the midddle
-      with the top attached to the front and the bottom attached to the back.
-
-      The customisation here involves:
-
-      * *card_size* - changed fom "Poker" to "Mini"
-      * *fold* - set to ``True``; the dotted lines can be seen where
-        folds are required
-      * *rounded* - set to ``True``; the edges of the top and bottom flaps
-        can be seen to be rounded, not diagonal
-      * *thumb* - set to ``1.25`` cm; produces the semi-circle shown on the
-        centre of the upper-edge of the back area
-
 ===== ======
+
+All of the CardBox shapes are constructed with same basic layout:
+the front, right, back and left areas in sequence across the midddle
+with the top attached to the front and the bottom attached to the back.
+
+The customisation here involves:
+
+* *card_size* - changed fom "Poker" to "Mini"
+* *fold* - set to ``True``; the dotted lines can be seen where
+  folds are required
+* *rounded* - set to ``True``; the edges of the top and bottom flaps
+  can be seen to be rounded, not diagonal
+* *thumb* - set to ``1.25`` cm; produces the semi-circle shown on the
+  centre of the upper-edge of the back area
 
 
 Example 3: CardBox Shapes
@@ -286,31 +286,32 @@ Example 3: CardBox Shapes
             shapes_right=name_rgh,
         )
 
-      All of the CardBox shapes are constructed with same basic layout:
-      the front, right, back and left areas in sequence across the midddle
-      with the top attached to the front and the bottom attached to the back.
-
-      In addition to the same kind of customisation shown above in
-      `Example 2: CardBox Properties`_ the following are also set:
-
-      * the colors of the template area *fill* and the fold lines *stroke*
-      * the *padding* i.e. the value by which the height and width of the
-        front and back areas of template are increased i.e. values added to
-        the height and width of the chosen card size
-      * the various *flap* heights are set to absolute values, rather than
-        being calculated based on other box template values
-
-      In addition, various shapes are assigned to the different areas of the
-      box template.
-
-      Shapes are pre-defined in the preceding script and assigned
-      a name so they can be referenced by the ``CardBox`` properties.
-
-      Note that shapes assigned to three of the area properties |dash|
-      *shape_right*, *shape_top* and *shape_bottom* |dash| have all
-      been rotated.
-
 ===== ======
+
+All of the CardBox shapes are constructed with same basic layout:
+the front, right, back and left areas in sequence across the midddle
+with the top attached to the front and the bottom attached to the back.
+
+In addition to the same kind of customisation shown above in
+`Example 2: CardBox Properties`_ the following are also set:
+
+* the colors of the template area *fill* and the fold lines *stroke*
+* the *padding* i.e. the value by which the height and width of the
+  front and back areas of template are increased i.e. values added to
+  the height and width of the chosen card size
+* the various *flap* heights are set to absolute values, rather than
+  being calculated based on other box template values
+
+In addition, various shapes are assigned to the different areas of the
+box template.
+
+Shapes are pre-defined in the preceding script and assigned
+a name so they can be referenced by the ``CardBox`` properties.
+
+Note that shapes assigned to three of the area properties |dash|
+*shape_right*, *shape_top* and *shape_bottom* |dash| have all
+been rotated.
+
 
 Example 4: CardBox Wrap
 -----------------------
@@ -371,29 +372,30 @@ Example 4: CardBox Wrap
             "Photo by https://unsplash.com/@rogueli",
             y=13, x=0, align="left")
 
-      All of the CardBox shapes are constructed with same basic layout:
-      the front, right, back and left areas in sequence across the midddle
-      with the top attached to the front and the bottom attached to the back.
-
-      In addition to the same kind of customisation shown above in
-      `Example 3: CardBox Shapes`_ the following is also set:
-
-          ``shapes_wrap=wrapper``
-
-      This shape covers occupies all of the other areas excluding
-      ``shape_top`` and ``shape_bottom``, and within the bounds set by the
-      ``padding``, and is drawn first; that is why the text shapes from the
-      other areas appear over it.
-
-      The ``Image()`` used for the wrap makes use of the ``fit`` property
-      to ensure the whole area is occupied; this causes a small distortion
-      across the width of the image but, in this case, its less noticable
-      because of the landscape it depicts.
-
-      **Note:** The background image used for this example is sourced from:
-      https://unsplash.com/photos/dark-stormy-clouds-over-a-calm-blue-ocean-_bO-Wa0DHaU
-
 ===== ======
+
+All of the CardBox shapes are constructed with same basic layout:
+the front, right, back and left areas in sequence across the midddle
+with the top attached to the front and the bottom attached to the back.
+
+In addition to the same kind of customisation shown above in
+`Example 3: CardBox Shapes`_ the following is also set:
+
+  ``shapes_wrap=wrapper``
+
+This shape covers occupies all of the other areas excluding
+``shape_top`` and ``shape_bottom``, and within the bounds set by the
+``padding``, and is drawn first; that is why the text shapes from the
+other areas appear over it.
+
+The ``Image()`` used for the wrap makes use of the ``fit`` property
+to ensure the whole area is occupied; this causes a small distortion
+across the width of the image but, in this case, its less noticable
+because of the landscape it depicts.
+
+**Note:** The background image used for this example is sourced from:
+https://unsplash.com/photos/dark-stormy-clouds-over-a-calm-blue-ocean-_bO-Wa0DHaU
+
 
 .. _cardbox-resources:
 

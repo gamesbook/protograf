@@ -25,7 +25,7 @@ blu_wite = Common(
     pip_stroke="aqua",
     fill="blue", pip_fraction=0.15)
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Domino")
 # ---- basic Domino
 Domino(x=0, y=0)

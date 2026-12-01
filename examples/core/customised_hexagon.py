@@ -93,7 +93,7 @@ Hexagon(
 PageBreak()
 
 # ---- radii_flat
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hexagon: flat; radii")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", orientation="flat", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, radii='sw', label="SW")
@@ -105,7 +105,7 @@ Hexagon(common=hxg, x=2.25, y=0.25, radii='se', label="SE")
 PageBreak()
 
 # ---- radii_pointy
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hexagon: pointy; radii")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", orientation="pointy", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, radii='sw', label="SW")
@@ -117,7 +117,7 @@ Hexagon(common=hxg, x=2.25, y=2.15, radii='se', label="SE")
 PageBreak()
 
 # ---- borders_flat
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hexagon: flat; borders")
 hxg = Common(height=1.5, orientation="flat", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, borders=('sw', 2, "gold"), label="SW")
@@ -129,7 +129,7 @@ Hexagon(common=hxg, x=2.25, y=2.15, borders=('se', 2, "gold"), label="SE")
 PageBreak()
 
 # ---- borders_pointy
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hexagon: pointy; borders")
 hxg = Common(height=1.5, orientation="pointy", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, borders=('sw', 2, "gold"), label="SW")
@@ -141,7 +141,7 @@ Hexagon(common=hxg, x=2.25, y=2.15, borders=('se', 2, "gold"), label="SE")
 PageBreak()
 
 # ---- perbii_flat
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Flat: perbii")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", orientation="flat", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, perbii='sw', label="SW")
@@ -153,7 +153,7 @@ Hexagon(common=hxg, x=2.25, y=2.15, perbii='se', label="SE")
 PageBreak()
 
 # ---- perbii_pointy
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Pointy: perbii")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", orientation="pointy", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, perbii='sw', label="SW")
@@ -165,7 +165,7 @@ Hexagon(common=hxg, x=2.25, y=0.25, perbii='se', label="SE")
 PageBreak()
 
 # ---- perbii_all
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Flat&Pointy: perbii: *")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", font_size=8)
 Hexagon(common=hxg, cx=2, cy=2, perbii='*', orientation="flat")
@@ -173,7 +173,7 @@ Hexagon(common=hxg, cx=2, cy=4, perbii='*', orientation="pointy")
 PageBreak()
 
 # ---- slices_flat
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Flat: slices")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="white", font_size=8)
 Hexagon(common=hxg, cx=1.5, cy=1.5, slices=['red', 'blue'], orientation="flat")
@@ -183,7 +183,7 @@ Hexagon(common=hxg, cx=1.5, cy=3.5,
 PageBreak()
 
 # ---- slices_pointy
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Pointy: slices")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="white", font_size=8)
 Hexagon(common=hxg, cx=1.5, cy=1.5,  slices=['red', 'blue'], orientation="pointy")
@@ -193,7 +193,7 @@ Hexagon(common=hxg, cx=1.5, cy=3.5,
 PageBreak()
 
 # ---- paths
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Paths")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red", font_size=8)
 Hexagon(common=hxg, x=0.25, y=0.25, orientation="pointy",
@@ -214,7 +214,7 @@ Hexagon(common=hxg, x=2.25, y=0.25,  orientation="pointy",
 PageBreak()
 
 # ---- spikes
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Spikes")
 hxg = Common(height=1.5, dot=0.05, dot_stroke="red",
              spikes_width=0.25)
@@ -244,7 +244,7 @@ Hexagon(common=hxg, x=2.25, y=2.15,
 PageBreak()
 
 # ---- order
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Hex Order")
 hxg = Common(height=1.5,
              dot=0.05, dot_stroke="red",
