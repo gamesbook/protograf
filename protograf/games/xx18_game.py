@@ -3,8 +3,11 @@
 protograf 18XX games
 
 Credits:
-    * All symbols are sourced from the Noun Project (https://thenounproject.com)
+    * Most symbols are sourced from the Noun Project (https://thenounproject.com)
       and are licensed under CC BY 3.0; see resources/xx18/symbols/CREDITS.md
+    * Other icons are sourced as follows:
+        *  mountain-silhouette.svg and mountain-silhouette-grey.svg are from
+           https://www.freepatternsarea.com/designs/mountain-silhouette-vector-art-designs/
 
 Notes:
     * all arrays, such the hexagons of a board, are (col,row) with 1-based values
@@ -17,7 +20,7 @@ The 18xx map "blueprint" feature covers depiction of:
 * cities (different sizes) as white circles; may include
   the railroad logo or a custom shape or text inset into it
 * revenue as an open (default) circle with an amount
-* track, curved or straight
+* track, curved or straight (with optional styles)
 * track extending from a point to an edge
 * terminal spikes running off-board (short, medium and long)
 * blocked hex-sides as thick lines
@@ -144,6 +147,7 @@ DEFAULT_SETTINGS = {
     "XX18_REVENUE_DIAMETER": 0.8,  # cm
     "XX18_REVENUE_STROKE": "black",
     "XX18_REVENUE_FILL": "white",
+    "XX18_TRACK_SOLID_WIDTH": 0.3,  # cm
     "XX18_TRACK_DASHED_WIDTH": 0.3,  # cm
     "XX18_TRACK_INNER_WIDTH": 0.4,  # cm
     "XX18_TRACK_OUTER_WIDTH": 0.5,  # cm
@@ -151,6 +155,7 @@ DEFAULT_SETTINGS = {
     "XX18_TRACK_OUTER_THIN_WIDTH": 0.15,  # cm
     "XX18_TRACK_INNER_FILL": "black",
     "XX18_TRACK_OUTER_FILL": "white",
+    "XX18_TRACK_SOLID_FILL": "white",
     "XX18_TRACK_DASHED_FILL": "white",
     "XX18_TRACK_DASHED_RATIO": 2.0 / 3.0,  # ratio of width:height
     "XX18_MOUNTAIN_SIDE": 0.6,  # cm; side of triangle
@@ -174,6 +179,11 @@ DEFAULT_SETTINGS = {
     "XX18_STROKE_WIDTH_HIGHLIGHT": 8,  # points
     "XX18_STROKE_TRANSPARENCY_HIGHLIGHT": 50,  # percent
     "XX18_TEXT_STROKE": "black",
+    # text: offboard
+    "XX18_OFFBOARD_TEXT_STROKE": "black",
+    "XX18_OFFBOARD_TEXT_SIZE": 16,  # points
+    "XX18_OFFBOARD_TEXT_FONT": "Times-Bold",
+    # text: size
     "XX18_TEXT_XXS": 7,  # points
     "XX18_TEXT_XS": 9,  # points
     "XX18_TEXT_SMALL": 11,  # points
@@ -230,6 +240,8 @@ XX18_SYMBOL_SET = [
     "lock",
     "mine",
     "mountains",
+    "mountain-silhouette",
+    "mountain-silhouette-grey",
     "noentry",
     "oil",
     "pennant",
@@ -254,6 +266,7 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "mountain",
     "private",
     "revenue",
+    "offboard_label",
     "phase_revenue",
     "phase-revenue",
     "tile_letter",
@@ -846,7 +859,7 @@ class XX18GameObject(CoreGameObject):
             and not callable(ftype)
         ):
             feedback(
-                f"The feature '{ftype}' is not available; "
+                f"The feature '{ftype}' is not available for an XX18Game; "
                 f"choose from: \n{XX18_FEATURE_SET} or supply a shape.",
                 True,
                 True,
@@ -1042,6 +1055,14 @@ class XX18GameObject(CoreGameObject):
                     distance=fdistance,
                     **kwargs,
                 )
+            case "offboard_label" | "offboard-label" | "offboardlabel":
+                self.offboard_label(
+                    location=fhexagon,
+                    label=flabel,
+                    direction=fdirection,
+                    distance=fdistance,
+                    **kwargs,
+                )
             case "block":
                 self.block(
                     location=fhexagon,
@@ -1092,7 +1113,7 @@ class XX18GameObject(CoreGameObject):
                     ftype(**fkwargs)
                 else:
                     feedback(
-                        f"The feature '{ftype}' is not available; "
+                        f"The feature '{ftype}' is not available yet; "
                         f"choose from: \n{XX18_FEATURE_SET} or supply a shape.",
                         True,
                         True,
@@ -1496,22 +1517,37 @@ class XX18GameObject(CoreGameObject):
         """Determine what size / width a track should be.
 
         Args:
-            style (str): the name of the style to use for the track; thin or dashed
+            style (str): the name of the style for the track (thin; dashed; solid)
 
         Returns:
-            tuple (float, float): inner and outer width of track
+            tuple (float, float, float, float): inner, outer, dashed, solid width of track
         """
-        inner, outer, dashed = None, None, None
+        inner, outer, dashed, solid = None, None, None, None
         if style is None:
             inner = self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units
             outer = self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units
-        elif isinstance(style, str) and _lower(style) in ["t", "thin"]:
+        elif isinstance(style, str) and _lower(style) in [
+            "t",
+            "thin",
+            "c",
+            "constrained",
+        ]:
             inner = self.xxs["XX18_TRACK_INNER_THIN_WIDTH"] * self.units
             outer = self.xxs["XX18_TRACK_OUTER_THIN_WIDTH"] * self.units
-        elif isinstance(style, str) and _lower(style) in ["d", "dash", "dashed"]:
+        elif isinstance(style, str) and _lower(style) in [
+            "d",
+            "dash",
+            "dashed",
+            "narrow",
+            "n",
+        ]:
             inner = self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units
             outer = self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units
             dashed = self.xxs["XX18_TRACK_DASHED_WIDTH"] * self.units
+        elif isinstance(style, str) and _lower(style) in ["s", "solid", "dual", "d"]:
+            inner = self.xxs["XX18_TRACK_INNER_WIDTH"] * self.units
+            outer = self.xxs["XX18_TRACK_OUTER_WIDTH"] * self.units
+            solid = self.xxs["XX18_TRACK_SOLID_WIDTH"] * self.units
         else:
             feedback(
                 f'The track style "{style}" is not one that is available; use "dashed" or "thin".',
@@ -1519,7 +1555,7 @@ class XX18GameObject(CoreGameObject):
                 True,
             )
 
-        return inner, outer, dashed
+        return inner, outer, dashed, solid
 
     def track(
         self,
@@ -1539,7 +1575,7 @@ class XX18GameObject(CoreGameObject):
             label (str): the text to be drawn above/below the line
             town (str): position of a town "block" on the track; middle, start or end
             color (str): the name of color to use for the track
-            style (str): the name of the style to use for the track; thin or dashed
+            style (str): the name of the style for the track (thin; dashed; solid)
         """
         from protograf.protos import Hexagon, Rectangle
 
@@ -1549,7 +1585,9 @@ class XX18GameObject(CoreGameObject):
         _positions = tools.split(position, separator=" ", clean=True, no_blanks=True)
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
-        width_inner, width_outer, width_dashed = self.process_track_style(style)
+        width_inner, width_outer, width_dashed, width_solid = self.process_track_style(
+            style
+        )
         paths = []
         perbii = ""
 
@@ -1662,6 +1700,23 @@ class XX18GameObject(CoreGameObject):
                             perbii_dashed=[a_dash, a_dash],
                             **kwargs,
                         )
+                    if width_solid is not None:
+                        Hexagon(  # overlying solid
+                            cxy=geo.centre,
+                            height=self.hex_height,
+                            fill=None,
+                            stroke="white",
+                            stroke_width=0.1,
+                            stroke_transparency=100,
+                            orientation=self.orientation,
+                            paths_stroke=self.xxs["XX18_TRACK_SOLID_FILL"],
+                            paths_stroke_width=width_solid,
+                            paths=paths,
+                            perbii=perbii,
+                            perbii_stroke=self.xxs["XX18_TRACK_SOLID_FILL"],
+                            perbii_stroke_width=width_solid,
+                            **kwargs,
+                        )
                     if town:
                         Rectangle(
                             cxy=ccentre,  # as set for white above
@@ -1698,14 +1753,16 @@ class XX18GameObject(CoreGameObject):
             distance (float): distance from hex centre
             height (float): height of the curve above the baseline joining end points
             color (str): the name of color to use for the track
-            style (str): the name of the style to use for the track; thin or dashed
+            style (str): the name of the style for the track (thin; dashed; solid)
         """
         from protograf.protos import Line
 
         _locations = self.process_locations(location, "track_curve")
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
-        width_inner, width_outer, width_dashed = self.process_track_style(style)
+        width_inner, width_outer, width_dashed, width_solid = self.process_track_style(
+            style
+        )
         if height is None:
             height = 0.0
         if not isinstance(height, float):
@@ -1751,6 +1808,15 @@ class XX18GameObject(CoreGameObject):
                     dashed=[a_dash, a_dash],
                     **kwargs,
                 )
+            if width_solid is not None:
+                Line(  # overlying solid
+                    xy=bcentre,
+                    xy1=ccentre,
+                    stroke=self.xxs["XX18_TRACK_SOLID_FILL"],
+                    stroke_width=width_solid,
+                    curve=height,
+                    **kwargs,
+                )
 
     def track_edge(
         self,
@@ -1772,7 +1838,7 @@ class XX18GameObject(CoreGameObject):
             distance (float): distance from hex centre to end point
             height (float): height of the curve above the baseline joining its points
             color (str): the name of color to use for the track
-            style (str): the name of the style to use for the track; thin or dashed
+            style (str): the name of the style for the track (thin; dashed; solid)
         """
         from protograf.protos import Line
 
@@ -1782,7 +1848,9 @@ class XX18GameObject(CoreGameObject):
         _positions = tools.split(position, separator=" ", clean=True, no_blanks=True)
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
-        width_inner, width_outer, width_dashed = self.process_track_style(style)
+        width_inner, width_outer, width_dashed, width_solid = self.process_track_style(
+            style
+        )
 
         # ---- validate allowed track position
         for pos in _positions:
@@ -1804,8 +1872,8 @@ class XX18GameObject(CoreGameObject):
                         pos = "w" + pos
                 end = getattr(geo, pos, None)
                 # print(f"&&& track point {location=} {pos=} {end=}")
-                width_inner, width_outer, width_dashed = self.process_track_style(
-                    style=style
+                width_inner, width_outer, width_dashed, width_solid = (
+                    self.process_track_style(style=style)
                 )
                 # ---- draw curve track
                 Line(  # underlying white
@@ -1836,6 +1904,15 @@ class XX18GameObject(CoreGameObject):
                         stroke_width=width_dashed,
                         curve=height,
                         dashed=[a_dash, a_dash],
+                        **kwargs,
+                    )
+                if width_solid is not None:
+                    Line(  # overlying solid
+                        xy=start,
+                        xy1=end,
+                        stroke=self.xxs["XX18_TRACK_SOLID_FILL"],
+                        stroke_width=width_solid,
+                        curve=height,
                         **kwargs,
                     )
 
@@ -2450,6 +2527,44 @@ class XX18GameObject(CoreGameObject):
                 font_name=self.xxs["XX18_TEXT_FONT_BOLD"],
             )
 
+    def offboard_label(
+        self,
+        location: str = None,
+        label: str = None,
+        direction: float = None,
+        distance: float = None,
+        stroke: str = None,
+        **kwargs,
+    ):
+        """Draw offboard Text at hex location(s).
+
+        Args:
+            location (str): grid reference or references for one or more hexagons
+            label (str): the character for the offboard text
+            direction (float): degrees clockwise from East
+            distance (float): distance from hex centre
+            stroke (str): the name of a color (defaults to black)
+        """
+        from protograf.protos import Text
+
+        _locations = self.process_locations(location, "offboard_label")
+        text_stroke = self.process_color(stroke, self.xxs["XX18_OFFBOARD_TEXT_STROKE"])
+        text_size = kwargs.get("label_size", self.xxs["XX18_OFFBOARD_TEXT_SIZE"])
+        text_font = kwargs.get("label_font", self.xxs["XX18_OFFBOARD_TEXT_FONT"])
+        label_size = self.process_text_size(text_size)
+
+        for _loc in _locations:
+            geo = self.cells.get(_loc)
+            ccentre = self.feature_location(geo, direction, distance)
+            letter = label if label else ""
+            Text(
+                text=letter,
+                xy=ccentre,
+                stroke=text_stroke,
+                font_size=label_size,
+                font_name=text_font,
+            )
+
     def hex_fill(
         self,
         location: str = None,
@@ -2855,7 +2970,6 @@ class XX18GameObject(CoreGameObject):
             direction (float): degrees clockwise from East
             distance (float): distance from hexagon centre
             name (str): the name of the symbol
-            label_size
         """
         from protograf.protos import Image
 
@@ -2870,6 +2984,18 @@ class XX18GameObject(CoreGameObject):
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mine.svg")
             case "mountains":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountains.svg")
+            case "mountain-silhouette":
+                _file = files("protograf").joinpath(
+                    f"{XX18_RESOURCES}/mountain-silhouette.svg"
+                )
+                if not kwargs.get("width"):
+                    kwargs["width"] = 5
+            case "mountain-silhouette-grey" | "mountain-silhouette-gray":
+                _file = files("protograf").joinpath(
+                    f"{XX18_RESOURCES}/mountain-silhouette-grey.svg"
+                )
+                if not kwargs.get("width"):
+                    kwargs["width"] = 5
             case "oil":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/oil.svg")
             case "port":

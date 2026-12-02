@@ -93,15 +93,16 @@ Polyomino: Basic
 
          Polyomino()
 
-      This shape can be hard to see as it looks like a simple square
-      with a thin outline.
-
-      It uses only default values for size, stroke and color.
-
-      The default ``pattern`` is set to ``['1']`` - this is a monomino or
-      "size 1" Polyomino.
-
 ===== ======
+
+This shape can be hard to see as it looks like a simple square
+with a thin outline.
+
+It uses only default values for size, stroke and color.
+
+The default ``pattern`` is set to ``['1']`` - this is a monomino or
+"size 1" Polyomino.
+
 
 
 .. _polyomPattern:
@@ -122,20 +123,20 @@ Polyomino: Pattern
              fill="silver",
              pattern=['100', '111'])
 
-      The *pattern* is a key property for a Polyomino.
-
-      Each string in the pattern's list represents a row, starting with the
-      "top" row. Each number in the string represents a column.
-
-      **NOTE** Each row must be of the same length!
-
-      A square is drawn at each row/column position where the number is not
-      zero (0).
-
-      In this example, the first row has 1 square followed by two spaces
-      (the two ``0``), and the second row has 3 squares.
-
 ===== ======
+
+The *pattern* is a key property for a Polyomino.
+
+Each string in the pattern's list represents a row, starting with the
+"top" row. Each number in the string represents a column.
+
+**NOTE** Each row must be of the same length!
+
+A square is drawn at each row/column position where the number is not
+zero (0).
+
+In this example, the first row has 1 square followed by two spaces
+(the two ``0``), and the second row has 3 squares.
 
 
 .. _polyomGap:
@@ -160,18 +161,18 @@ Polyomino: Gap
              gap=0.1,
              rounding=0.1)
 
-      A **gap** ensures space between each square |dash| both in the vertical
-      and the horizontal direction.
-
-      In this example, a few other properties have been set.  These are ones
-      applicable to the drawing of a square - such as its size (``side``), fill
-      color, and corner **rounding**. Note that these properties are applied to
-      all the squares that are drawn.
-
-      Note that setting ``x`` and ``y`` determines the top-left corner where
-      the pattern starts |dash| even if that is a space.
-
 ===== ======
+
+A **gap** ensures space between each square |dash| both in the vertical
+and the horizontal direction.
+
+In this example, a few other properties have been set.  These are ones
+applicable to the drawing of a square - such as its size (``side``), fill
+color, and corner **rounding**. Note that these properties are applied to
+all the squares that are drawn.
+
+Note that setting ``x`` and ``y`` determines the top-left corner where
+the pattern starts |dash| even if that is a space.
 
 
 .. _polyomInvert:
@@ -199,15 +200,15 @@ Polyomino: Invert
             pattern=['100', '111'],
             invert="TB")
 
-      In this example, the *invert* property is used to alter the order of
-      the squares:
-
-      - ``LR`` or *left-right* changes the order of columns within the rows; in
-        this case the pattern becomes ``['001', '111']``
-      - ``TB`` or *top-bottom* swops the position of the rows; in
-        this case the pattern becomes ``['111', '100']``
-
 ===== ======
+
+In this example, the *invert* property is used to alter the order of
+the squares:
+
+- ``LR`` or *left-right* changes the order of columns within the rows; in
+  this case the pattern becomes ``['001', '111']``
+- ``TB`` or *top-bottom* swops the position of the rows; in
+  this case the pattern becomes ``['111', '100']``
 
 
 .. _polyomFlip:
@@ -235,15 +236,15 @@ Polyomino: Flip
             pattern=['100', '111'],
             flip="south")
 
-      In this example, the *flip* property is used to alter the order of
-      the squares:
-
-      - ``north`` transposes rows and columns such that the pattern is
-        rotated 90 |deg| "upwards"
-      - ``south`` transposes rows and columns such that the pattern is
-        rotated 90 |deg| "downwards"
-
 ===== ======
+
+In this example, the *flip* property is used to alter the order of
+the squares:
+
+- ``north`` transposes rows and columns such that the pattern is
+  rotated 90 |deg| "upwards"
+- ``south`` transposes rows and columns such that the pattern is
+  rotated 90 |deg| "downwards"
 
 
 .. _polyomOutline :
@@ -266,13 +267,13 @@ Polyomino: Outline
              outline_stroke='red',
              outline_width=2)
 
-      In this example, the *flip* property is used to draw a thick red line
-      around the perimeters of all the squares in the Polyomino.
-
-      Note that the *fill_stroke* propery is used to ensure that all the
-      squares are a uniform color.
-
 ===== ======
+
+In this example, the *flip* property is used to draw a thick red line
+around the perimeters of all the squares in the Polyomino.
+
+Note that the *fill_stroke* propery is used to ensure that all the
+squares are a uniform color.
 
 
 .. _polyomProps:
@@ -304,15 +305,15 @@ Polyomino: Properties
                 'red','yellow','silver','blue','green'],
         )
 
-      In this example, the pattern is made from numbers other than just ``1``.
-
-      In addition, values are assiged to the *fills*, *strokes* and
-      *labels* properties. The order of these values will determine how
-      they are used: the first value is assigned to square number ``1`` in
-      the pattern (top-centre); the second value is assigned to square number
-      ``2`` in the pattern (middle-left); and so on.
-
 ===== ======
+
+In this example, the pattern is made from numbers other than just ``1``.
+
+In addition, values are assiged to the *fills*, *strokes* and
+*labels* properties. The order of these values will determine how
+they are used: the first value is assigned to square number ``1`` in
+the pattern (top-centre); the second value is assigned to square number
+``2`` in the pattern (middle-left); and so on.
 
 
 .. _polyomShapes:
@@ -339,19 +340,19 @@ Polyomino: Shapes
                 hexagon(radius=0.3)]
         )
 
-      In this example, the pattern is made from numbers other than just ``1``.
-
-      In addition, values are assiged to the *centre_shapes* property. The order
-      of these values will determine how they are used: the Circle shape is
-      assigned to, and drawn in, polyomino square number ``1`` in the pattern
-      (top-centre); the Circle shape is assigned to, and drawn in, polyomino
-      square number ``3`` in the pattern (lower-centre); and so on.
-
-      It should be noted that a number can be used multiple times in the
-      pattern; in this example, the number ``2`` appears twice and so both
-      the outer polyomino square in the second row display the Dot().
-
 ===== ======
+
+In this example, the pattern is made from numbers other than just ``1``.
+
+In addition, values are assiged to the *centre_shapes* property. The order
+of these values will determine how they are used: the Circle shape is
+assigned to, and drawn in, polyomino square number ``1`` in the pattern
+(top-centre); the Circle shape is assigned to, and drawn in, polyomino
+square number ``3`` in the pattern (lower-centre); and so on.
+
+It should be noted that a number can be used multiple times in the
+pattern; in this example, the number ``2`` appears twice and so both
+the outer polyomino square in the second row display the Dot().
 
 
 .. _polyomDesign:
@@ -375,16 +376,16 @@ Polyomino: Adhoc Design
              pattern=[
                  '1001', '0110', '0100', '1001'])
 
-      In this example, the pattern |dash| made up of the green squares |dash|
-      is constructed in such a way that the squares comprising it are not
-      all adjacent to another square.
-
-      Technically, this is **not** a Polyomino but can provide a useful way
-      to construct a pattern made up of squares in an arbitrary layout.
-
-      This example shows how to color in "blank" areas that are **not**
-      filled in by the Polyomino i.e. those marked with ``0``. For an
-      example of their usage, see the "Attaxx" section of the script for
-      :ref:`New Classic Games <new-classic-games>`.
-
 ===== ======
+
+In this example, the pattern |dash| made up of the green squares |dash|
+is constructed in such a way that the squares comprising it are not
+all adjacent to another square.
+
+Technically, this is **not** a Polyomino but can provide a useful way
+to construct a pattern made up of squares in an arbitrary layout.
+
+This example shows how to color in "blank" areas that are **not**
+filled in by the Polyomino i.e. those marked with ``0``. For an
+example of their usage, see the "Attaxx" section of the script for
+:ref:`New Classic Games <new-classic-games>`.

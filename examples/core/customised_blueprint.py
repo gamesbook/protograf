@@ -20,7 +20,7 @@ Create(
 txt = Common(x=0, y=0, font_size=8, align="left")
 
 Blueprint()
-Text(common=txt, text="Blueprint:defaults")
+Text(common=txt, text="Blueprint: defaults")
 PageBreak()
 
 Blueprint(stroke_width=1, stroke="red")
@@ -61,6 +61,10 @@ PageBreak()
 
 Blueprint(edges="", edges_y=3, edges_x=2)
 Text(common=txt, text="Blueprint: label x & y")
+PageBreak()
+
+Blueprint(frame=1)
+Text(common=txt, text="Blueprint: frame")
 
 Save(
     output="png",
@@ -78,5 +82,6 @@ Save(
         "decimals",
         "edges",
         "edges_x_y",
+        "frame",
     ],
 )

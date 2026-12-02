@@ -40,7 +40,8 @@ and commands, which act as summary and cross-reference.
     appearance of text
 11. :doc:`Compound Objects <objects/index>` - special composite shapes not part
     of the core shapes; including cubes, dice, polyominoes, pentominoes,
-    tuckbox, and boards |dash| grid and hexagonal |dash| for abstract games
+    tuckbox, and boards |dash| grid and hexagonal |dash| for abstract games, as
+    well as 18xx-series games
 12. :doc:`Repetitive Elements <layouts/index>` - how to work with repeats,
     sequences, tracks and grid layouts
 13. :doc:`Hexagonal <hexagonal_grids>` and :doc:`HexHex <hexhex_grids>`

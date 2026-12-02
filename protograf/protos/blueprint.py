@@ -12,9 +12,7 @@ from protograf import globals
 from protograf.utils import colrs, tools
 from protograf.utils.messaging import feedback
 from protograf.protos.proto_shapes import Common, Text
-from protograf.shapes import (
-    GridShape,
-)
+from protograf.shapes import GridShape, RectangleShape
 from protograf.utils.structures import (
     DirectionGroup,
 )
@@ -48,6 +46,8 @@ def Blueprint(**kwargs):
     - edges_x (float): the number set for this determines where a vertical
       line of grid numbers will be drawn
     - numbering (bool): if True (default), will draw grid numbers on edges
+    - frame (float): the number set for this determines the stroke thickness
+      of the frame to be drawn around the edge of the page
 
     """
 
@@ -94,28 +94,33 @@ def Blueprint(**kwargs):
     side = 1.0
     decimals = tools.as_int(kwargs.get("decimals", 0), "Blueprint decimals")
     # override defaults ... otherwise grid not "next" to margins
-    numbering = kwargs.get("numbering", True)
+    numbering = tools.as_bool(kwargs.get("numbering", True), "Blueprint numbering")
     kwargs["side"] = kwargs.get("side", side)
     number_edges = kwargs.get("edges", "S,W")
-    kwargs["x"] = kwargs.get("x", 0)
-    kwargs["y"] = kwargs.get("y", 0)
+    kwargs["x"] = tools.as_float(kwargs.get("x", 0), "Blueprint x")
+    kwargs["y"] = tools.as_float(kwargs.get("y", 0), "Blueprint y")
     m_x = kwargs["units"] * (globals.margins.left + globals.margins.right)
     m_y = kwargs["units"] * (globals.margins.top + globals.margins.bottom)
     _cols = (globals.page.size[0] - m_x) / (kwargs["units"] * float(kwargs["side"]))
     _rows = (globals.page.size[1] - m_y) / (kwargs["units"] * float(kwargs["side"]))
     rows = int(_rows)
     cols = int(_cols)
-    kwargs["rows"] = kwargs.get("rows", rows)
-    kwargs["cols"] = kwargs.get("cols", cols)
-    kwargs["stroke_width"] = kwargs.get("stroke_width", 0.2)  # fine line
+    kwargs["rows"] = tools.as_int(kwargs.get("rows", rows), "Blueprint rows")
+    kwargs["cols"] = tools.as_int(kwargs.get("cols", cols), "Blueprint cols")
+    kwargs["stroke_width"] = tools.as_float(
+        kwargs.get("stroke_width", 0.2), "Blueprint stroke_width"
+    )  # fine line
     default_font_size = (
         10 * math.sqrt(globals.page.size[0]) / math.sqrt(globals.page.size[1])
     )
     dotted = kwargs.get("dotted", False)
-    kwargs["font_size"] = kwargs.get("font_size", default_font_size)
+    kwargs["font_size"] = tools.as_float(
+        kwargs.get("font_size", default_font_size), "Blueprint font_size"
+    )
     line_stroke, page_fill = set_style(kwargs.get("style", None))
     kwargs["stroke"] = kwargs.get("stroke", line_stroke)
     kwargs["fill"] = kwargs.get("fill", page_fill)
+    kwargs["frame"] = tools.as_float(kwargs.get("frame", 0.0), "Blueprint frame")
     # ---- page color (optional)
     if kwargs["fill"] is not None:
         fill = colrs.get_color(kwargs.get("fill", RGB_WHITE))
@@ -210,6 +215,23 @@ def Blueprint(**kwargs):
         #     text="0",
         #     common=_common,
         # )
+
+    # ---- draw frame
+    if kwargs["frame"] > 0:
+        local_kwargs = copy(kwargs)
+        thick = kwargs["frame"] / globals.units
+        local_kwargs["x"] = 0 - globals.margins.left + thick / 2.0
+        local_kwargs["y"] = 0 - globals.margins.top + thick / 2.0
+        local_kwargs["height"] = globals.page.height - thick
+        local_kwargs["width"] = globals.page.width - thick
+        local_kwargs["stroke_width"] = kwargs["frame"]
+        local_kwargs["fill"] = None
+        local_kwargs["dashed"] = None
+        local_kwargs["dotted"] = False
+        the_frame = RectangleShape(
+            canvas=globals.canvas, **local_kwargs
+        )  # don't add canvas as arg here!
+        the_frame.draw(cnv=globals.canvas)
 
     # ---- draw subgrid
     if kwargs.get("subdivisions"):

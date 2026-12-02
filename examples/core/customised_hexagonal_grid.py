@@ -19,7 +19,7 @@ Create(filename="customised_hexagonal_grid.pdf",
 header = Common(x=0, y=0, font_size=8, align="left")
 
 # ---- rectangular - flat
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: flat")
 Hexagons(
     side=0.5,
@@ -30,7 +30,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - pointy
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: pointy")
 Hexagons(
     side=0.5,
@@ -42,7 +42,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - flat - coords
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: flat; coordinates")
 Hexagons(
     side=0.6,
@@ -61,7 +61,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - pointy - coords
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: pointy; coordinates")
 Hexagons(
     side=0.6,
@@ -82,7 +82,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - flat - caltrops
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: flat; caltrops&dots")
 Hexagons(
     side=0.6,
@@ -94,7 +94,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - pointy - caltrops
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: pointy; caltrops/invert")
 Hexagons(
     side=0.6,
@@ -108,7 +108,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - offset
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: offset")
 Hexagons(
     side=0.5,
@@ -132,7 +132,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - hidden
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: hidden")
 Hexagons(
     side=0.5,
@@ -152,7 +152,7 @@ Hexagons(
 PageBreak()
 
 # ---- rectangular - radii
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: radii")
 Hexagons(
     side=0.5,
@@ -174,7 +174,7 @@ Hexagons(
 PageBreak()
 
 # ---- circular
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: circular")
 Hexagons(
     x=0.25, y=1,
@@ -187,7 +187,7 @@ Hexagons(
 PageBreak()
 
 # ---- circular - nested
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: circular; nested hex")
 Hexagons(
     x=0.25, y=1,
@@ -201,7 +201,7 @@ Hexagons(
 PageBreak()
 
 # ---- diamond
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Hexagons: diamond")
 Hexagons(
     x=0.25, y=1,

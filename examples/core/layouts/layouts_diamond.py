@@ -25,7 +25,7 @@ a_circle = circle(
 
 # ---- all defaults
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="DiamondLocations: default/debug")
 dia = DiamondLocations()
 Layout(dia, shapes=[d_circle,], debug='cr')
@@ -33,25 +33,25 @@ PageBreak()
 
 # ---- facing
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: east/3 cols; debug")
 dia = DiamondLocations(facing='east', y=3, x=3, side=.66, cols=3)
 Layout(dia, shapes=[d_circle,], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: west/5 rows; debug")
 dia = DiamondLocations(facing='west', y=3, x=1, side=.66, rows=5)
 Layout(dia, shapes=[d_circle,], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: north/3 cols; debug")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=3)
 Layout(dia, shapes=[d_circle,], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: south/5 rows; debug")
 dia = DiamondLocations(facing='south', y=4, x=2, side=.66, rows=5)
 Layout(dia, shapes=[d_circle,], debug='cr')
@@ -61,21 +61,21 @@ PageBreak()
 red_circle = circle(radius=0.33, fill="tomato")
 gold_circle = circle(radius=0.33, fill="gold")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: north; locations")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=7)
 Layout(dia, shapes=[gold_circle,])
 Layout(dia, locations=[(3,2), (5,2), (3,6), (5,6)], shapes=[red_circle], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: north; cols")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=7)
 Layout(dia, shapes=[gold_circle])
 Layout(dia, cols=[1,2,6,7], shapes=[red_circle], debug='c')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: north; rows")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=7)
 Layout(dia, shapes=[gold_circle])
@@ -85,7 +85,7 @@ PageBreak()
 # ---- layout with grid line & fill
 small_circle = circle(radius=0.15, fill="tomato")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: gridlines; NE & N")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=7)
 Layout(
@@ -96,7 +96,7 @@ Layout(
    shapes=[small_circle])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Dia.Locations: gridlines; fill")
 dia = DiamondLocations(facing='north', y=2, x=2, side=.66, cols=7)
 Layout(

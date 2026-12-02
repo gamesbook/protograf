@@ -118,7 +118,8 @@ The key properties that can be set for an AbstractGame are:
   * each be chosen individually and **independently** of the board name from
     any of the pre-existing sets: ``chess``, ``checkers``, ``go``,
     ``shogi``, ``shogi-int`` (see below for
-    `Reusing built-in pieces from a game`_); or
+    `Reusing some built-in some pieces from a game`_ and
+    `Reusing all built-in some pieces from a game`_); or
   * be defined with a customised list of piece names and shapes; see below
     for `AbstractGame Pieces`_
 * *cols*: this is the number of cells in the horizontal direction, for a
@@ -237,13 +238,13 @@ Example 1. Default Board
          agd = AbstractGame()
          AbstractState(board=agd)
 
-      The default settings for a board are those of a 8x8 grid of square cells.
-
-      As can be seen, the board is drawn when it is referenced by the *board*
-      property of an ``AbstractState`` command.  In short: the ``AbstractGame``
-      is assigned to ``adg`` which in turn is referenced by ``board=agd``.
-
 ===== ======
+
+The default settings for a board are those of a 8x8 grid of square cells.
+
+As can be seen, the board is drawn when it is referenced by the *board*
+property of an ``AbstractState`` command.  In short: the ``AbstractGame``
+is assigned to ``adg`` which in turn is referenced by ``board=agd``.
 
 
 Example 2. Board Size and Position
@@ -273,21 +274,21 @@ Example 2. Board Size and Position
         )
         AbstractState(board=ahsp)
 
-      Each of the two boards shown have their own *rows*, *cols* and *height*
-      values set in order to determine their size.
-
-      Each of the two boards shown make use of custom *x* and *y* values to
-      set their position on the page.
-
-      The board on the lower-right also has the *name* set to ``hexagons``
-      in order to change its layout; more example of these types can be
-      seen in :ref:`Hexagonal AbstractGame Boards <abstractGameHexagonal>`.
-
-      As can be seen, the boards are drawn when the name assigned to them is
-      referenced by the *board* property of the ``AbstractState`` commands
-      (``agsp`` and ``ahsp`` respectively).
-
 ===== ======
+
+Each of the two boards shown have their own *rows*, *cols* and *height*
+values set in order to determine their size.
+
+Each of the two boards shown make use of custom *x* and *y* values to
+set their position on the page.
+
+The board on the lower-right also has the *name* set to ``hexagons``
+in order to change its layout; more example of these types can be
+seen in :ref:`Hexagonal AbstractGame Boards <abstractGameHexagonal>`.
+
+As can be seen, the boards are drawn when the name assigned to them is
+referenced by the *board* property of the ``AbstractState`` commands
+(``agsp`` and ``ahsp`` respectively).
 
 
 Example 3. Styled Board
@@ -315,30 +316,30 @@ Example 3. Styled Board
         )
         AbstractState(board=ags)
 
-      The default board size is a 8x8 ``grid`` of square cells; in this
-      example the type of board is explicitly set by its *name* property.
-
-      In this case, the board is further styled by setting:
-
-      - *fills* - a list one or more colors; in this case just a single one
-      - *stroke* - the color of the grid lines
-      - *stroke_width* - the thickness of the grid lines (in point units)
-      - *frame* - if ``True``, the frame will be drawn
-      - *frame_width* - the thickness of the frame lines (in point units)
-      - *frame_stroke* - the color of the frame
-      - *label* - if ``True``, the labels will be drawn
-      - *label_stroke* - the color of the labels
-
-      The *label_start* defaults to the *bottom-left* (``BL``),
-      and the *label_type* defaults to  *alpha-numeric* (``AN```); so
-      letters for the columns go from left to right along the bottom edge
-      and numbers for the rows increase from ``1`` up along the left edge.
-
-      As can be seen, the board is drawn when the name assigned to it
-      (``ags``) is referenced by the *board* property of an
-      ``AbstractState`` command.
-
 ===== ======
+
+The default board size is a 8x8 ``grid`` of square cells; in this
+example the type of board is explicitly set by its *name* property.
+
+In this case, the board is further styled by setting:
+
+- *fills* - a list one or more colors; in this case just a single one
+- *stroke* - the color of the grid lines
+- *stroke_width* - the thickness of the grid lines (in point units)
+- *frame* - if ``True``, the frame will be drawn
+- *frame_width* - the thickness of the frame lines (in point units)
+- *frame_stroke* - the color of the frame
+- *label* - if ``True``, the labels will be drawn
+- *label_stroke* - the color of the labels
+
+The *label_start* defaults to the *bottom-left* (``BL``),
+and the *label_type* defaults to  *alpha-numeric* (``AN```); so
+letters for the columns go from left to right along the bottom edge
+and numbers for the rows increase from ``1`` up along the left edge.
+
+As can be seen, the board is drawn when the name assigned to it
+(``ags``) is referenced by the *board* property of an
+``AbstractState`` command.
 
 
 Example 4. Board with custom areas
@@ -373,27 +374,27 @@ Example 4. Board with custom areas
         )
         AbstractState(board=agcb)
 
-      In this example the type of ``AbstractGame`` board is set by its
-      *name* property to ``chess``.
-
-      This board appears as a square layout of 8 rows by 8 columns
-      such is used for a regular game of Chess.
-
-      In addition, the *areas* for the board are supplied as a list of
-      two customised rectangles.  These are drawn in turn at alternating
-      positions on the underlying row/column grid.
-
-      Each rectangle has the same shape, as set by the
-      :ref:`Default() <the-default-command>` command named ``sqr``, but
-      the second one also contains a series of :ref:`hatches <rectHatches>`,
-      as set by the :ref:`Default() <the-default-command>` command
-      named ``htch``.
-
-      Because the Chess tiling pattern is a snake-like one, starting at the
-      upper-left and then wrapping around at the end of each row, these
-      rectangle shapes appear at different positions on alternating rows.
-
 ===== ======
+
+In this example the type of ``AbstractGame`` board is set by its
+*name* property to ``chess``.
+
+This board appears as a square layout of 8 rows by 8 columns
+such is used for a regular game of Chess.
+
+In addition, the *areas* for the board are supplied as a list of
+two customised rectangles.  These are drawn in turn at alternating
+positions on the underlying row/column grid.
+
+Each rectangle has the same shape, as set by the
+:ref:`Default() <the-default-command>` command named ``sqr``, but
+the second one also contains a series of :ref:`hatches <rectHatches>`,
+as set by the :ref:`Default() <the-default-command>` command
+named ``htch``.
+
+Because the Chess tiling pattern is a snake-like one, starting at the
+upper-left and then wrapping around at the end of each row, these
+rectangle shapes appear at different positions on alternating rows.
 
 
 Example 5. Board with cell shape
@@ -421,13 +422,13 @@ Example 5. Board with cell shape
         )
         AbstractState(board=ags)
 
-      The *cell_shape* property is assigned to another shape |dash| one which
-      has a centre |dash| and this is drawn at the centre of each hexagon.
-
-      By setting the *stroke* to white, the hexagonal grid becomes "invisible",
-      effectively leaving the circles as the only visible grid cells.
-
 ===== ======
+
+The *cell_shape* property is assigned to another shape |dash| one which
+has a centre |dash| and this is drawn at the centre of each hexagon.
+
+By setting the *stroke* to white, the hexagonal grid becomes "invisible",
+effectively leaving the circles as the only visible grid cells.
 
 
 .. _abstractGameHexagonal:
@@ -458,18 +459,17 @@ Example 1. Rectangular Hexagonal Grid
             label=True)
         AbstractState(board=aghd)
 
-      The default hexagonal board size is a 8x8 arrangement of hexagonal
-      cells in a "pointy" orientation.
-
-      As shown, this type of board is  set via its *name* property to
-      ``hexagons`` |dash| a *name* property of ``hexagonal`` can also be
-      used.
-
-      Setting ``label=True`` activates the default labellng; stating at the
-      bottom-left of the grid, letters are assigned to the diagonally-sloping
-      columns, and numbers to the rows.
-
 ===== ======
+
+The default hexagonal board size is a 8x8 arrangement of hexagonal
+cells in a "pointy" orientation.
+
+As shown, this type of board is  set via its *name* property to
+``hexagons`` |dash| a *name* property of ``hexagonal`` can also be used.
+
+Setting ``label=True`` activates the default labellng; stating at the
+bottom-left of the grid, letters are assigned to the diagonally-sloping
+columns, and numbers to the rows.
 
 
 Example 2. Hex Game Grid
@@ -490,16 +490,15 @@ Example 2. Hex Game Grid
             label_size=7)
         AbstractState(board=aghd)
 
-      In this example the type of board is set via its *name* property to
-      ``hex``.
-
-      This board appears as a rhombus shaped layout of 11 rows by 11 columns
-      and is used for the game called **Hex**.
-
-      The game of  **Hex** was created by Piet Hein in 1942; see
-      https://en.wikipedia.org/wiki/Hex_(board_game)
-
 ===== ======
+
+In this example the type of board is set via its *name* property to ``hex``.
+
+This board appears as a rhombus shaped layout of 11 rows by 11 columns
+and is used for the game called **Hex**.
+
+The game of  **Hex** was created by Piet Hein in 1942; see
+https://en.wikipedia.org/wiki/Hex_(board_game)
 
 
 Example 3. HexHex Grid
@@ -538,16 +537,16 @@ This type of board is constructed by:
         )
         AbstractState(board=aghh)
 
-      In this example the type of board is set via its *name* property to
-      ``hexhex``.
-
-      The *hexes* property is set to ``4`` |dash| this results in a grid with
-      7 rows; and 7 columns in the centre row.
-
-      The labels are activated by setting ``label=True`` and then styled by
-      setting their font name and size |dash| ``Courier`` and ``16``.
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``hexhex``.
+
+The *hexes* property is set to ``4`` |dash| this results in a grid with
+7 rows; and 7 columns in the centre row.
+
+The labels are activated by setting ``label=True`` and then styled by
+setting their font name and size |dash| ``Courier`` and ``16``.
 
 
 Example 4. Pattern Grid
@@ -600,21 +599,21 @@ single ``O`` (capital "oh").
             """)
         AbstractState(board=aghp)
 
-      In this example the type of board is set via its *name* property to
-      ``hexagons``.
-
-      The *pattern* property shows, in string format, an arrangement of
-      hexagonal cells (``O``) and empty cells (``.``).
-
-      Note that the spaces in the pattern are ignored when constructing the
-      board; they are just used to help visualise the pattern being created.
-
-      .. NOTE::
-
-          It is important that the correct number of *rows* and *cols* are
-          set; the pattern has to fit **exactly** into these dimensions.
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``hexagons``.
+
+The *pattern* property shows, in string format, an arrangement of
+hexagonal cells (``O``) and empty cells (``.``).
+
+Note that the spaces in the pattern are ignored when constructing the
+board; they are just used to help visualise the pattern being created.
+
+.. NOTE::
+
+    It is important that the correct number of *rows* and *cols* are
+    set; the pattern has to fit **exactly** into these dimensions.
 
 
 .. _abstractGamePieces:
@@ -650,18 +649,17 @@ corresponding to that game will automatically be selected.
             board=agcs,
             setup=True)
 
-      In this example the type of board is set via its *name* property to
-      ``chess``.  This results in the default grid with alternating colored
-      squares.
-
-      Because of the use of ``setup=True`` in the ``AbstractState``, the
-      built-in Chess pieces are displayed in their starting positions.
-
 ===== ======
 
+In this example the type of board is set via its *name* property to
+``chess``.  This results in the default grid with alternating colored squares.
 
-Reusing built-in pieces from a game
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Because of the use of ``setup=True`` in the ``AbstractState``, the
+built-in Chess pieces are displayed in their starting positions.
+
+
+Reusing some built-in pieces from a game
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 `^ <abstractGamePieces_>`_
 
 It is possible to select a piece, or pieces, from any of the built-in games.
@@ -692,19 +690,23 @@ King from **Chess** is referenced by ``chess_white_king``.
             .
             """)
 
-      In this example the type of board is set via its *name* property to
-      ``grid`` of size 4 rows by 4 columns.
-
-      The AbstractGame's *pieces* property is assigned to a list of pieces;
-      in which each letter |dash| one that *you* choose to represent the piece
-      for the purpose of displaying it on the board |dash| is paired with an
-      existing piece from a built-in game;  in this case the Black and White
-      Knights from **Chess**, using the ``game_color_piece`` notation.
-
-      The use of the *positions* property is described in
-      :ref:`AbstractState Positions <abstractStatePositions>`.
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``grid`` of size 4 rows by 4 columns.
+
+The AbstractGame's *pieces* property is assigned to a list of pieces;
+in which each letter |dash| one that *you* choose to represent the piece
+for the purpose of displaying it on the board |dash| is paired with an
+existing piece from a built-in game;  in this case the Black and White
+Knights from **Chess**, using the ``game_color_piece`` notation.
+
+The use of the *positions* property is described in
+:ref:`AbstractState Positions <abstractStatePositions>`.
+
+Reusing all built-in pieces from a game
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+`^ <abstractGamePieces_>`_
 
 It is also possible to use *all* the pieces from any of the built-in games.
 
@@ -728,18 +730,18 @@ pieces from the game **Go** can be used with ``pieces_type='go'``.
             positions='8/8/8/3BW3/3WB3/8/8/8'
         )
 
-      In this example the type of board is set via its *name* property to
-      ``chess`` i.e. checkered style with 8 rows by 8 columns.
-
-      However, for this game, the *pieces_type* is set to ``go``, a game which
-      uses black and white pieces (aka "stones"), which are referenced by the
-      first letter color of their color - ``B`` or ``W``.
-
-      The example shows two stones of each color placed at the centre of the
-      board using the *positions* property; this is described in
-      :ref:`AbstractState Positions <abstractStatePositions>`.
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``chess`` i.e. checkered style with 8 rows by 8 columns.
+
+However, for this game, the *pieces_type* is set to ``go``, a game which
+uses black and white pieces (aka "stones"), which are referenced by the
+first letter color of their color - ``B`` or ``W``.
+
+The example shows two stones of each color placed at the centre of the
+board using the *positions* property; this is described in
+:ref:`AbstractState Positions <abstractStatePositions>`.
 
 
 Defining and using custom pieces
@@ -805,21 +807,20 @@ or by referencing a pre-created image.
             positions="4/lacal/6/7/6/LACAL/4"
         )
 
-      In this example the type of board is set via its *name* property to
-      ``hexhex``, with 4 *hexes* per side.
-
-      The board's *pieces* property is set to the name ``all_pieces``.  This
-      in turn is assigned to a list of paired values:  a letter and another
-      name, for example, ``('L', RL)``.
-
-      The ``RL`` in turn is defined by a Circle shape, with various properties
-      creating the red circle piece with six black lines drawn through it.
-
-      The use of the *positions* property to display these pieces on the
-      board is described in
-      :ref:`AbstractState Positions <abstractStatePositions>`.
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``hexhex``, with 4 *hexes* per side.
+
+The board's *pieces* property is set to the name ``all_pieces``.  This
+in turn is assigned to a list of paired values:  a letter and another
+name, for example, ``('L', RL)``.
+
+The ``RL`` in turn is defined by a Circle shape, with various properties
+creating the red circle piece with six black lines drawn through it.
+
+The use of the *positions* property to display these pieces on the
+board is described in :ref:`AbstractState Positions <abstractStatePositions>`.
 
 
 .. _abstractstate-command:
@@ -963,16 +964,16 @@ If a row on the board contains **no** pieces, this can be shown with a single
             """
         )
 
-      In this example the type of board is set via its *name* property to
-      ``chess``.  This results in the default grid with alternating colored
-      squares.
-
-      The *positions* property of AbstractState is used to show **Chess**
-      pieces on the board; in this case, the "state" at the end of move 15
-      in the 1963/64 USA Chess Championship with R.J. Fischer (Black) playing
-      R.E. Byrne (White).
-
 ===== ======
+
+In this example the type of board is set via its *name* property to
+``chess``.  This results in the default grid with alternating colored
+squares.
+
+The *positions* property of AbstractState is used to show **Chess**
+pieces on the board; in this case, the "state" at the end of move 15
+in the 1963/64 USA Chess Championship with R.J. Fischer (Black) versus
+R.E. Byrne (White).
 
 
 .. _abstractStateAnnotations:
@@ -1051,19 +1052,19 @@ as well as c (centre/center).
             annotations=annotations,
         )
 
-      In this example, *annotations* for the board are defined with a list
-      of shapes: a :ref:`circle <circle-command>` and four
-      :ref:`squares <square-command>`.  These have some styling added |dash|
-      color and transparency for the circle and :ref:`hatches <rectHatches>`
-      for the squares.
-
-      The centre locations of the shapes being used for the annotations are
-      set with their *cxy* property.  This property's value uses the
-      **board.reference.position** notation described earlier to place the
-      shape on the board.  For example, the circle's centre is set to the
-      north-east corner of cell ``c3``.
-
 ===== ======
+
+In this example, *annotations* for the board are defined with a list
+of shapes: a :ref:`circle <circle-command>` and four
+:ref:`squares <square-command>`.  These have some styling added |dash|
+color and transparency for the circle and :ref:`hatches <rectHatches>`
+for the squares.
+
+The centre locations of the shapes being used for the annotations are
+set with their *cxy* property.  This property's value uses the
+**board.reference.position** notation described earlier to place the
+shape on the board.  For example, the circle's centre is set to the
+north-east corner of cell ``c3``.
 
 
 .. _abstractStateMarkers:
@@ -1115,18 +1116,18 @@ set in the same way as :ref:`Annnotations Locations <abstractStateLocations>`.
             ]
         )
 
-      In this example, a **Chess** game shows three markers being used:
-
-      1. The **dot** shape appears at the centre of the Knight's square,
-      2. The **line** shape uses the *links* property to join the centre
-         of the two squares making up the first part of the Knight's move
-         and ending at the west-edge of square ``e6``.
-      3. The **square** shape is drawn with its centre in square ``e6``.
-
-      All shapes are given a *stroke* color of ``red``, and the line and
-      square are drawn with a *stroke_width* of 2.
-
 ===== ======
+
+In this example, a **Chess** game shows three markers being used:
+
+1. The **dot** shape appears at the centre of the Knight's square,
+2. The **line** shape uses the *links* property to join the centre
+   of the two squares making up the first part of the Knight's move
+   and ending at the west-edge of square ``e6``.
+3. The **square** shape is drawn with its centre in square ``e6``.
+
+All shapes are given a *stroke* color of ``red``, and the line and
+square are drawn with a *stroke_width* of 2.
 
 .. _abstractStateMarkersShortcuts:
 
@@ -1215,22 +1216,21 @@ same list.
             ]
         )
 
-      In this example, markers are drawn with default color and stroke
-      thickness, but the *markers_transparency* is set to ``50`` percent.
-
-      Markers are drawn on a ``hexhex`` board; as can be seen, the square
-      marker does not really suit this style of cell.
-
-      In this example, the *l* (line) marker has a number of different
-      grid references included |dash| this means that a continuous line
-      is drawn between the centre of each cell in the sequence.  This
-      drawing method is making use of a Line's
-      :ref:`Links <lineLinksShapes>` property.
-
-      In this example, two cells |dash| ``b2`` and ``d5`` |dash| are
-      completely "colored in" with a green color defined by ``#7FFF00``.
-
 ===== ======
+
+In this example, markers are drawn with default color and stroke
+thickness, but the *markers_transparency* is set to ``50`` percent.
+
+Markers are drawn on a ``hexhex`` board; as can be seen, the square
+marker does not really suit this style of cell.
+
+In this example, the *l* (line) marker has a number of different grid
+references included |dash| this means that a continuous line is drawn
+between the centre of each cell in the sequence.  This drawing method
+is making use of a Line's :ref:`Links <lineLinksShapes>` property.
+
+In this example, two cells |dash| ``b2`` and ``d5`` |dash| are
+completely "colored in" with a green color defined by ``#7FFF00``.
 
 .. |sp5| image:: ../images/objects/abstracts_grid_markers_shortcuts.png
    :width: 330
@@ -1262,18 +1262,18 @@ same list.
             ]
         )
 
-      In this example, the markers styles are changed: *markers_stroke*
-      (their color) is set to ``red``; while the *markers_fraction* is set to
-      ``0.05`` |dash| the line thickness relative to the cell size.
-
-      Markers are drawn on a ``grid`` board; as can be seen, the hexagon
-      marker does not really suit this style of cell.
-
-      In this example, the *d* (dot) marker has a number of different
-      grid references listed with it |dash| this means that the dot is
-      drawn at the centres of all of those cells.
-
 ===== ======
+
+In this example, the markers styles are changed: *markers_stroke*
+(their color) is set to ``red``; while the *markers_fraction* is set to
+``0.05`` |dash| the line thickness relative to the cell size.
+
+Markers are drawn on a ``grid`` board; as can be seen, the hexagon
+marker does not really suit this style of cell.
+
+In this example, the *d* (dot) marker has a number of different
+grid references listed with it |dash| this means that the dot is
+drawn at the centres of all of those cells.
 
 
 .. _abstractStateExamples:
@@ -1307,14 +1307,13 @@ Example 1. Chess Board: Colored
         )
         AbstractState(board=agcs, setup=True)
 
-      This example shows a **Chess** board using custom *fills* colors
-      of shades of brown for the alternating squares.
-
-      A frame is drawn; the styled labels, with a custom offset distance
-      for both row and column labels, are drawn last and therefore appear
-      drawn over the frame.
-
 ===== ======
+
+This example shows a **Chess** board using custom *fills* colors
+of shades of brown for the alternating squares.
+
+A frame is drawn; the styled labels, with a custom offset distance for both
+row and column labels, are drawn last and therefore appear above the frame.
 
 
 Example 2. Checkers Board: Setup
@@ -1331,11 +1330,11 @@ Example 2. Checkers Board: Setup
         agks = AbstractGame(name="checkers")
         AbstractState(board=agks, setup=True)
 
-      This example shows a Checkers game setup, using the pieces which are
-      predefined with **protograf** |dash| in this case, simple red and and
-      white :ref:`circles <circle-command>`.
-
 ===== ======
+
+This example shows a Checkers game setup, using the pieces which are
+predefined by **protograf** |dash| in this case, simple red and and
+white :ref:`circles <circle-command>`.
 
 
 Example 3. Shogi Board: Setup
@@ -1354,10 +1353,10 @@ Example 3. Shogi Board: Setup
           label=True)
         AbstractState(board=agss, setup=True)
 
-      This example shows a **Shogi** game setup, using the pieces whose images
-      are available with **protograf**.
-
 ===== ======
+
+This example shows a **Shogi** game setup, using the pieces whose images
+are predefined by, and available with, **protograf**.
 
 
 Example 4. Shogi Board: Positions
@@ -1392,15 +1391,14 @@ Example 4. Shogi Board: Positions
             """
         )
 
-      This example shows a **Shogi** game in progress, using the
-      "international style" of pieces types, as set with
-      ``pieces_type="shogi-int"``, whose images are available as
-      part of **protograf**.
-
-      In addition, the board itself is styled with a different color of cells
-      and thicker, white lines.
-
 ===== ======
+
+This example shows a **Shogi** game in progress, using the "international
+style" of pieces, as set with ``pieces_type="shogi-int"``, whose images are
+available as part of **protograf**.
+
+In addition, the board itself is styled with a different color of cells
+and thicker, white lines.
 
 
 Example 5. Go Board: Positions
@@ -1423,14 +1421,13 @@ Example 5. Go Board: Positions
             positions="99/"*7 + ".B.B.W..W.BBB..B.W/" + "99/"*10
         )
 
-      This example shows a **Go** game with a few stones placed on it, using
-      the :ref:`"FEN-like" notation <abstractStateFEN>`.
-
-      In addition, the board itself is styled with a different color of cells,
-      and the labels have been activated.
-
 ===== ======
 
+This example shows a **Go** game with a few stones placed on it, using
+the :ref:`"FEN-like" notation <abstractStateFEN>`.
+
+In addition, the board itself is styled with a different color of cells,
+and the labels have been activated.
 
 
 .. _abstract-resources:

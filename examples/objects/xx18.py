@@ -133,12 +133,13 @@ xgft = XX18Game(
         ('B2', 'mountain'),
         ('B4 C1 C3', 'mountain', (270, .5), '$40'),
         ('B6', 'mountains', None, "mountains"),
+        ('C5', 'mountain-silhouette-grey', None),
         ('D2', triangle(side=1.5, fill=None, stroke_width=2, label="$20")),
         ('D4', triangle(side=1.5, fill="tan", stroke_width=1, title="$20")),
     ]
 )
 XX18State(board=xgft)
-Text("XX18Game: Town and Mountain/s", common=footer)
+Text("XX18Game: Town and Mountains", common=footer)
 
 # ---- XX18Game: Features: Track
 PageBreak()
@@ -258,7 +259,10 @@ xgfi = XX18Game(
         ('A5', 'phase_revenue', None, '20 40', ['xbrown', 'pink']),
         ('C1', 'phase_revenue', (180, .3), '10 20 30 40'),
         ('D4', 'phase_revenue', (90, .2), '20 30'),
-
+        # offboard labels
+        ('A1', 'hex_fill', None, 'xoffboard'),
+        ('A1', 'offboard_label', None, 'WESTWARD'),
+        ('A5', 'offboard_label', (270, .4), 'Eastward'),
     ]
 )
 XX18State(board=xgfi)
@@ -285,6 +289,10 @@ xgfif = XX18Game(
         ('C1', 'phase_revenue', (180, 0.1), '10 20 30 40'),
         ('B8', 'phase_revenue', (90, 0.2), '30 50'),
         ('A5', 'phase_revenue', None, '30 50 60', ['xgrey', 'pink', 'purple']),
+        # offboard labels
+        ('A1', 'hex_fill', None, 'xoffboard'),
+        ('A1', 'offboard_label', None, 'WESTWARD'),
+        ('C1', 'offboard_label', (270, .4), 'Eastward'),
     ]
 )
 XX18State(board=xgfif)
@@ -456,6 +464,22 @@ xgtsf = XX18Game(
 XX18State(board=xgtsf)
 
 xgtsf.track(
+    'A1', position='nw,se', style="dashed")
+xgtsf.track(
+    'C3', position='ne,n', color="blue", style="d")
+xgtsf.track_edge(
+    'B2', 'n', 30, .3, 0, style="narrow")
+xgtsf.track(
+    'C1', position='sw,ne', town="middle", color=None, style="n")
+
+xgtsf.track(
+    'A3', position='nw,se', style="solid")
+xgtsf.track_edge(
+    'B4', 'n', 30, .3, 0, style="s")
+xgtsf.track(
+    'C5', position='sw,ne', town="middle", color=None, style="dual")
+
+xgtsf.track(
     'A5 B6', position='nw,se', style="thin")
 xgtsf.track(
     'C7', position='ne,n', style="thin")
@@ -463,15 +487,6 @@ xgtsf.track_edge(
     'A7', 'nw', 30, .3, 0, color="red", style="thin")
 xgtsf.track(
     'B8', position='sw,ne', town="middle", color=None, style="thin")
-
-xgtsf.track(
-    'A1 B2', position='nw,se', style="dashed")
-xgtsf.track(
-    'C3', position='ne,n', color="blue", style="dashed")
-xgtsf.track_edge(
-    'A3', 'nw', 30, .3, 0, style="dashed")
-xgtsf.track(
-    'B4', position='sw,ne', town="middle", color=None, style="dashed")
 
 Text("XX18Game: Track Style Functions", common=footer)
 

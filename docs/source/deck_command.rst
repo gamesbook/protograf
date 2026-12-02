@@ -257,14 +257,14 @@ Example 1. Changing Defaults
             height=3.2,
             width=2.1)
 
-      Here the default for number of cards (``9``) and their size (``Poker``)
-      are changed by setting properties for the Deck.
-
-      The frame for each card is shown by default as a thin black line.
-      The shape, or shapes drawn on a card are located within that frame,
-      relative to its boundaries.
-
 ===== ======
+
+Here the default for number of cards (``9``) and their size (``Poker``)
+are changed by setting properties for the Deck.
+
+The frame for each card is shown by default as a thin black line.
+The shape, or shapes drawn on a card are located within that frame,
+relative to its boundaries.
 
 
 Example 2. Full Bleed
@@ -288,23 +288,23 @@ Example 2. Full Bleed
             fill="lightsteelblue",
             bleed_fill="gray")
 
-      The whole area occupised by the cards can be assigned a background color
-      via the *fill* property of the Deck.
-
-      This is sometimes known as a "bleed" area, and is useful in case where
-      the cutting is misaligned; allowing the main area of the card to still
-      be contain the required color.
-
-      The bleed area for the cards can also be extended to the whole page
-      (up to the margins) by using the *bleed_fill* color.
-
-      In this example, the *bleed_fill* is shown as a different color from
-      the *fill*, so it's clear what its coverage is, but usually
-      these colors would match.
-
-      See also `Example 5a. Grid Marks: Edge`_ below.
-
 ===== ======
+
+The whole area occupised by the cards can be assigned a background color
+via the *fill* property of the Deck.
+
+This is sometimes known as a "bleed" area, and is useful in case where
+the cutting is misaligned; allowing the main area of the card to still
+be contain the required color.
+
+The bleed area for the cards can also be extended to the whole page
+(up to the margins) by using the *bleed_fill* color.
+
+In this example, the *bleed_fill* is shown as a different color from
+the *fill*, so it's clear what its coverage is, but usually
+these colors would match.
+
+See also `Example 5a. Grid Marks: Edge`_ below.
 
 
 Example 3. Card Bleed
@@ -339,26 +339,26 @@ Example 3. Card Bleed
             bleed_y=0.1,
             bleed_fill="red")
 
-      Unlike `Example 2. Full Bleed`_, there is no *fill* and *bleed_fill*
-      area set via the ``Deck()`` command; rather the bleed area is set for
-      specific cards.
-
-      The ``Card()`` command properties used are as follows:
-
-      - *bleed_fill* - set the fill color of the bleed area
-      - *bleed_x* - set the distance by which the bleed area extends beyond
-        the card frame in both horizontal directions
-      - *bleed_y* - set the distance by which the bleed area extends beyond
-        the card frame in both vertical directions
-
-      Note the use of *spacing_x* and *spacing_y* in the ``Deck()`` command
-      to create a gap between the cards and prevent the bleed areas being
-      overdrawn.  In general, that spacing should be at least twice the bleed
-      distance.
-
-      See also `Example 6. Card Spacing`_ below.
-
 ===== ======
+
+Unlike `Example 2. Full Bleed`_, there is no *fill* and *bleed_fill*
+area set via the ``Deck()`` command; rather the bleed area is set for
+specific cards.
+
+The ``Card()`` command properties used are as follows:
+
+- *bleed_fill* - set the fill color of the bleed area
+- *bleed_x* - set the distance by which the bleed area extends beyond
+  the card frame in both horizontal directions
+- *bleed_y* - set the distance by which the bleed area extends beyond
+  the card frame in both vertical directions
+
+Note the use of *spacing_x* and *spacing_y* in the ``Deck()`` command
+to create a gap between the cards and prevent the bleed areas being
+overdrawn.  In general, that spacing should be at least twice the bleed
+distance.
+
+See also `Example 6. Card Spacing`_ below.
 
 
 Example 4. Offset
@@ -386,18 +386,18 @@ Example 4. Offset
             bleed_fill="gray",
             offset=0.25)
 
-      To allow for the possibility that a page may not printed all the way
-      to the margin, the printing area for the card frames can be offset
-      from the margin by any amount (in this example, by ``0.25`` cm).
-
-      Its also possible to offset only from the left by using **offset_x**
-      or only from the bottom by using **offset_y**.
-
-      Note that in this example, the color of the Cards frame line has been
-      changed to *red*; depending on the *bleed_fill* color it can be helpful
-      to set this.
-
 ===== ======
+
+To allow for the possibility that a page may not printed all the way
+to the margin, the printing area for the card frames can be offset
+from the margin by any amount (in this example, by ``0.25`` cm).
+
+Its also possible to offset only from the left by using **offset_x**
+or only from the bottom by using **offset_y**.
+
+Note that in this example, the color of the Cards frame line has been
+changed to *red*; depending on the *bleed_fill* color it can be helpful
+to set this.
 
 
 Example 5a. Grid Marks: Edge
@@ -428,31 +428,31 @@ Example 5a. Grid Marks: Edge
             grid_marks_stroke="black",
             grid_marks_stroke_width=1)
 
-      In this example, there are two main changes from previous ones.
-
-      There is now a consistent bleed color across both page background and
-      within the cards themselves; if no separate *fill* property is used,
-      then the fill color within the card frame will be set to match that of
-      the *bleed_fill*.
-
-      The edge of the page has small marks along it that are designed to help
-      with card cutting; ``grid_marks=True`` enables these marks |dash| also
-      referred to as trim or crop marks |dash| and the optional
-      *grid_marks_length* allows the length of these lines to be set;
-      the default length is ``0.85`` cm (one-third of an inch).
-
-      .. HINT::
-
-          Be aware that the grid marks used to assist with cutting are being
-          drawn at the page edge; depending on their length and your printer
-          settings, this may result in them not being printed!
-
-      In this example, the ``grid_marks_stroke`` has been changed from the
-      default color of ``"gray"`` to ``"black"`` and the
-      ``grid_marks_stroke_width`` has been increased to ``1`` point.
-      (Normally, the stroke width should be thin to better aid with cutting.)
-
 ===== ======
+
+In this example, there are two main changes from previous ones.
+
+There is now a consistent bleed color across both page background and
+within the cards themselves; if no separate *fill* property is used,
+then the fill color within the card frame will be set to match that of
+the *bleed_fill*.
+
+The edge of the page has small marks along it that are designed to help
+with card cutting; ``grid_marks=True`` enables these marks |dash| also
+referred to as trim or crop marks |dash| and the optional
+*grid_marks_length* allows the length of these lines to be set;
+the default length is ``0.85`` cm (one-third of an inch).
+
+.. HINT::
+
+    Be aware that the grid marks used to assist with cutting are being
+    drawn at the page edge; depending on their length and your printer
+    settings, this may result in them not being printed!
+
+In this example, the ``grid_marks_stroke`` has been changed from the
+default color of ``"gray"`` to ``"black"`` and the ``grid_marks_stroke_width``
+has been increased to ``1`` point. Normally, the stroke width should be thin
+to better aid with cutting.
 
 
 Example 5b. Grid Marks: Cross
@@ -484,22 +484,22 @@ Example 5b. Grid Marks: Cross
             grid_marks_stroke="black",
             grid_marks_stroke_width=1)
 
-      This example is exactly the same as the one above, except for one change.
-
-      The *grid_marks_style* is changed from the default value of ``"edge"`` to
-      that of ``"cross"`` so that small cross-shapes, of length equal to ``0.2``
-      cm, are drawn at the corners of each card's frame, to help the cards to be
-      cut or trimmed more easily.
-
-      .. HINT::
-
-          This style is perhaps suited to the case where cards are expected
-          to be rounded, otherwise the marks might be drawn on the cards.
-
-      The *grid_marks_style* can also be set to ``"both"`` if both edge marks
-      **and** crosses are required.
-
 ===== ======
+
+This example is exactly the same as the one above, except for one change.
+
+The *grid_marks_style* is changed from the default value of ``"edge"`` to
+that of ``"cross"`` so that small cross-shapes, of length equal to ``0.2``
+cm, are drawn at the corners of each card's frame, to help the cards to be
+cut or trimmed more easily.
+
+.. HINT::
+
+    This style is perhaps suited to the case where cards are expected
+    to be rounded, otherwise the marks might be drawn on the cards.
+
+The *grid_marks_style* can also be set to ``"both"`` if both edge lines
+**and** crosses are required.
 
 
 Example 6. Card Spacing
@@ -530,24 +530,24 @@ Example 6. Card Spacing
             spacing_x=0.1,
             spacing_y=0.15)
 
-      Depending on the printing and cutting requirements, it can be useful
-      to add spacing (unused area) between the cards.
-
-      The *spacing* property can sets spacing distance in both x- and
-      y-directions.
-
-      This example show spacing set for each direction separately |dash|
-      using **spacing_x** for horizontal spacing and **spacing_y** for
-      vertical spacing.
-
-      Note that using spacing also adds extra grid marks.
-
-      .. HINT::
-
-        For simple "print, cut and use" cards, spacing is usually *not* needed
-        as it just adds more work to the cutting step without much more value!
-
 ===== ======
+
+Depending on the printing and cutting requirements, it can be useful
+to add spacing (unused area) between the cards.
+
+The *spacing* property can sets spacing distance in both x- and
+y-directions.
+
+This example show spacing set for each direction separately |dash|
+using **spacing_x** for horizontal spacing and **spacing_y** for
+vertical spacing.
+
+Note that using spacing also adds extra grid marks.
+
+.. HINT::
+
+  For simple "print, cut and use" cards, spacing is usually *not* needed
+  as it just adds more work to the cutting step without much more value!
 
 
 Example 7. Clean Layout
@@ -575,16 +575,16 @@ Example 7. Clean Layout
             grid_marks_length=0.2,
             spacing=0.15)
 
-      Here, all the other adjustments to the Deck layout |dash| *bleed_fill*,
-      *offset*, *grid_marks* and (possibly) *spacing* are as above.
-
-      In this example, drawing of the Card frames is disabled by setting
-      ``stroke=None``.
-
-      The result is a "clean" layout where small mistakes in cutting will mean
-      cards can still retain a fair visual appearance.
-
 ===== ======
+
+Here, all the other adjustments to the Deck layout |dash| *bleed_fill*,
+*offset*, *grid_marks* and (possibly) *spacing* are as above.
+
+In this example, drawing of the Card frames is disabled by setting
+``stroke=None``.
+
+The result is a "clean" layout where small mistakes in cutting will mean
+cards can still retain a reasonable visual appearance.
 
 
 Example 8. Column Limit
@@ -614,14 +614,14 @@ Example 8. Column Limit
             grid_marks_length=0.2,
             cols=1)
 
-      By default, **protograf** will fit as many cards as possible into the
-      available page area.
-
-      If for any reason, there needs to be fewer cards on a page, then setting
-      the *cols* property will limit the creation of the number of columns on
-      each one.
-
 ===== ======
+
+By default, **protograf** will fit as many cards as possible into the
+available page area.
+
+If for any reason, there needs to be fewer cards on a page, then setting
+the *cols* property will limit the creation of the number of columns on
+each one.
 
 
 Example 9. Row Limit
@@ -651,14 +651,13 @@ Example 9. Row Limit
             grid_marks_length=0.2,
             rows=1)
 
-      By default, **protograf** will fit as many cards as possible into the
-      available page area.
-
-      If for any reason, there needs to be fewer cards on a page, then
-      setting the *rows* property will limit the creation of the
-      number of rows on each one.
-
 ===== ======
+
+By default, **protograf** will fit as many cards as possible into the
+available page area.
+
+If for any reason, there needs to be fewer cards on a page, then setting the
+*rows* property will limit the creation of the number of rows on each one.
 
 
 Example 10. Circular Frame
@@ -687,17 +686,17 @@ Example 10. Circular Frame
             spacing=0.15,
             frame='circle')
 
-      The default frame for a Card is a rectangle, but this can be changed
-      by setting the **frame** property to either **circle** or **hexagon**.
-
-      In this example, because the cards are circular, the *radius* property
-      needs to be set.
-
-      The **frame** property also can be seen "in action" in various
-      examples; see a :ref:`hexagonal example <hexagonal-cards>`
-      and another :ref:`circular example <circular-cards>`.
-
 ===== ======
+
+The default frame for a Card is a rectangle, but this can be changed
+by setting the **frame** property to either **circle** or **hexagon**.
+
+In this example, because the cards are circular, the *radius* property
+needs to be set.
+
+The **frame** property also can be seen "in action" in various
+examples; see a :ref:`hexagonal example <hexagonal-cards>`
+and another :ref:`circular example <circular-cards>`.
 
 
 Example 11. Card Grouping
@@ -741,14 +740,14 @@ Example 11. Card Grouping
                 label='{{sequence}}'),
         )
 
-      By default, **protograf** will fit as many cards as possible into the
-      available page area.
-
-      This example shows how cards in the same grouping |dash| whether in a row
-      or column |dash| are kept together, and how the spacing is inserted
-      between each *group* rather than between each *individual card*.
-
 ===== ======
+
+By default, **protograf** will fit as many cards as possible into the
+available page area.
+
+This example shows how cards in the same grouping |dash| whether in a row
+or column |dash| are kept together, and how the spacing is inserted
+between each *group* rather than between each *individual card*.
 
 
 Example 12. CardBack and Gutter
@@ -801,10 +800,10 @@ Example 12. CardBack and Gutter
                 label='{{sequence}}*\n{{id}}'),
         )
 
-      The ``gutter`` property for Deck() sets the space between the fronts
-      and the backs, which face each other across the page.
-
 ===== ======
+
+The ``gutter`` property for Deck() sets the space between the fronts
+and the backs, which face each other across the page.
 
 
 Example 13. Deck Zones
@@ -872,29 +871,27 @@ Example 13. Deck Zones
                 label='{{sequence}}'),
         )
 
-      This example is similar to `Example 11. Card Grouping`_.
-
-      The ``zones`` property for ``Deck()`` defines a list of shapes that must
-      be drawn on the specified pages.
-
-      ..NOTE::
-
-          Ensure that you do **not** set a page range for ``zones`` greater
-          than the actual number in your document; so a range of ``1-2``
-          will trigger an error here.
-
-      Each item in the list is a set of two values: the first is the page
-      number |dash| or range of page numbers |dash| and the second is the
-      shape to be drawn on the page(s); this is defined as usual for such
-      a shape i.e. the *x* and *y* values are relative to the page margins
-      and not those of the card.
-
-      In this case, there is ``Text()`` that is drawn on every specified
-      page in the range, as well as colored rectangles that are drawn on the
-      specified pages; ``silver`` color at the top and ``gold`` color lower
-      down.
-
 ===== ======
+
+This example is similar to `Example 11. Card Grouping`_.
+
+The ``zones`` property for ``Deck()`` defines a list of shapes that must
+be drawn on the specified pages.
+
+..NOTE::
+
+    Ensure that you do **not** set a page range for ``zones`` greater
+    than the actual number in your document; so a range of ``1-2``
+    will trigger an error here.
+
+Each item in the list is a set of two values: the first is the page number
+|dash| or range of page numbers |dash| and the second is the shape to be
+drawn on the page(s); this is defined as usual for such a shape i.e. the
+*x* and *y* values are relative to the page margins and not those of the card.
+
+In this case, there is ``Text()`` that is drawn on every specified page in
+the range, as well as colored rectangles that are drawn on the specified
+pages; ``silver`` color at the top and ``gold`` color lower down.
 
 
 Example 14. Card Grid
@@ -927,11 +924,11 @@ Example 14. Card Grid
                 label='{{sequence}}\n{{id}}')
         )
 
-      Here, the *card_grid* property for ``Deck()`` is used to draw a grid
-      of lines inside of every Card's frame.  The value assigned to this
-      property sets the spacing between the lines.
-
-      In this example, the *fill* of the Rectangle is disabled by setting
-      ``fill=None`` and so the grid is visible "through" it.
-
 ===== ======
+
+Here, the *card_grid* property for ``Deck()`` is used to draw a grid
+of lines inside of every Card's frame.  The value assigned to this
+property sets the spacing between the lines.
+
+In this example, the *fill* of the Rectangle is disabled by setting
+``fill=None`` and so the grid is visible "through" it.

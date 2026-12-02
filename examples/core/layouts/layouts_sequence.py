@@ -19,7 +19,7 @@ Create(filename="layouts_sequence.pdf",
 txt = Common(x=0, y=0, font_size=8, align="left")
 
 # ---- sequence_values
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #1")
 Sequence(
     text(text="{{sequence}}", x=1, y=3),
@@ -28,7 +28,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #2")
 Sequence(
     text(text="{{sequence}}", x=1, y=2.5),
@@ -38,7 +38,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #3")
 Sequence(
     text(text="{{sequence}}", x=1, y=4),
@@ -48,7 +48,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #4")
 Sequence(
     text(text="{{sequence}}", x=0.5, y=3),
@@ -57,7 +57,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #5")
 Sequence(
     text(text="{{sequence}}", x=0.5, y=3),
@@ -66,7 +66,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Values #6")
 Sequence(
     text(text="{{sequence}}", x=2, y=1),
@@ -76,7 +76,7 @@ Sequence(
 PageBreak()
 
 # ---- sequence_shapes
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Shapes #3")
 Sequence(
     circle(cx=2, cy=4, radius=0.3, label="{{sequence}}"),
@@ -85,7 +85,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Shapes #1")
 Sequence(
     rectangle(x=0.25, y=0.25, height=1, width=1,
@@ -95,7 +95,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Shapes #2")
 Sequence(
     [hexagon(cx=1, cy=1, radius=0.5, title_size=8, title="Fig. {{sequence}}"),
@@ -106,7 +106,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Shapes #4")
 Sequence(
     [square(x=1.5, y=1, side=0.75, rounded=True, label_size=10, label ="{{sequence}}")],
@@ -116,7 +116,7 @@ Sequence(
     )
 PageBreak()
 
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Sequence: Shapes #5")
 Sequence(
     [polygon(

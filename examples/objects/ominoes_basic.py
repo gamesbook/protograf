@@ -17,7 +17,7 @@ Create(filename="pentominoes_basic.pdf",
 header = Common(x=0, y=0, font_size=12, align="left")
 
 # ---- basic Pentomino - upper
-Blueprint(stroke_width=0.5, subdivisions=1)
+Blueprint(stroke_width=0.5, subdivisions=1, frame=1)
 Text(common=header, text="Pentomino: Basic")
 
 basics = Common(side=0.5, outline_stroke="black", outline_width=1)
@@ -40,7 +40,7 @@ PageBreak()
 
 
 # ---- basic Pentomino - lower
-Blueprint(stroke_width=0.5, subdivisions=1)
+Blueprint(stroke_width=0.5, subdivisions=1, frame=1)
 Text(common=header, text="Pentomino: Lowercase")
 Pentomino(x=0, y=0, letter="i", label="i", common=basics)
 Pentomino(x=0.5, y=0, letter="y", label="y", common=basics, fill="silver")
@@ -59,7 +59,7 @@ Pentomino(x=2.5, y=4.5, letter="z", label="z", common=basics)
 PageBreak()
 
 # ---- basic Tetromino - upper
-Blueprint(stroke_width=0.5, subdivisions=1)
+Blueprint(stroke_width=0.5, subdivisions=1, frame=1)
 Text(common=header, text="Tetromino: Basic")
 
 tbasics = Common(side=0.75, outline_stroke="black", outline_width=1)
@@ -72,7 +72,7 @@ Tetromino(x=1.75, y=4, letter="T", label="T", common=tbasics)
 PageBreak()
 
 # ---- basic Tetromino - lower
-Blueprint(stroke_width=0.5, subdivisions=1)
+Blueprint(stroke_width=0.5, subdivisions=1, frame=1)
 Text(common=header, text="Tetromino: Lowercase")
 
 tbasics = Common(side=0.75, outline_stroke="black", outline_width=1)
@@ -86,7 +86,7 @@ PageBreak()
 
 
 # ---- Tetromino - tetris style
-Blueprint(stroke_width=0.5, subdivisions=1)
+Blueprint(stroke_width=0.5, subdivisions=1, frame=1)
 Text(common=header, text="Tetromino: Tetris")
 
 Tetromino(x=0.5, y=0.5, letter="I", tetris=True, side=0.5)

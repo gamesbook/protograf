@@ -22,7 +22,7 @@ header = Common(x=0, y=0, font_size=8, align="left")
 a_circle = Common(radius=0.3)
 
 # ---- location - single shape -  hexgrid_location_single
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Location: single shape")
 hexgrid = Hexagons(
     side=0.5,
@@ -37,7 +37,7 @@ Location(
 PageBreak()
 
 # ---- location - multiple shapes -  hexgrid_location_multiple
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Location: multiple shapes")
 hexgrid = Hexagons(
     side=0.5,
@@ -52,7 +52,7 @@ Location(
 PageBreak()
 
 # ---- locations - multiple shapes -  hexgrid_locations_multi
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Locations: multiple shapes")
 hexgrid = Hexagons(
     side=0.5,
@@ -67,7 +67,7 @@ Locations(
 PageBreak()
 
 # ---- locations - sequence numbers -  hexgrid_locations_seq
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Locations: sequence numbers")
 hexgrid = Hexagons(
     side=0.5,
@@ -82,7 +82,7 @@ Locations(
 PageBreak()
 
 # ---- locations - col & row numbers -  hexgrid_locations_colrow
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Locations: col&row")
 hexgrid = Hexagons(
     side=0.5,
@@ -97,7 +97,7 @@ Locations(
 PageBreak()
 
 # ---- locations - labels -  hexgrid_locations_labels
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Locations: labels")
 hexgrid = Hexagons(
     side=0.5,
@@ -113,7 +113,7 @@ PageBreak()
 
 
 # ---- gridlines - single line
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: locations: single")
 hexgrid = Hexagons(
     side=0.5,
@@ -130,7 +130,7 @@ PageBreak()
 
 
 # ---- gridlines - double-line
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: locations: double")
 hexgrid = Hexagons(
     side=0.5,
@@ -146,7 +146,7 @@ GridLine(
 PageBreak()
 
 # ---- gridlines - double-line style
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: locations: multi style")
 hexgrid = Hexagons(
     side=0.5,
@@ -168,7 +168,7 @@ GridLine(
 PageBreak()
 
 # ---- gridlines - double-line & offset
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: locations: style & offset")
 hexgrid = Hexagons(
     side=0.5,
@@ -187,7 +187,7 @@ GridLine(
 PageBreak()
 
 # ---- gridlines - edges
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: edges: multi style")
 hexgrid = Hexagons(
     side=0.5, x=0, y=0.1, rows=6, cols=5)
@@ -230,7 +230,7 @@ PageBreak()
 
 
 # ---- gridlines - paths
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: paths: multi style")
 hexgrid = Hexagons(
     side=0.5,
@@ -264,7 +264,7 @@ Hexagons(
 PageBreak()
 
 # ---- gridlines - paths+edges
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: paths+edges: custom")
 hexgrid = Hexagons(
     side=0.5,
@@ -319,7 +319,7 @@ Hexagons(
 PageBreak()
 
 # ---- gridlines - paths+edges - offset grid
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="GridLine: paths+edges: offset")
 hexgrid = Hexagons(
     side=0.5,
@@ -373,7 +373,6 @@ Hexagons(
     fill=None,
     hex_offset="odd",
 )
-
 
 
 Save(

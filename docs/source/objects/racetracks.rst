@@ -108,22 +108,22 @@ Example 1. Simple Track
 
          RaceTrack(stages=[band1, band2])
 
-      The start of the RaceTrack is determined by the position of ``rect1``
-      as it is first in the *stages* list.
-
-      The top example shows a RaceTrack composed of Rectangles.
-
-      The position and height of ``rect2`` are both changed; the *height* is
-      set to match that of ``rect1``, while its position is changed so that its
-      right-edge aligns with the left-edge of of ``rect1``.
-
-      The middle example shows a RaceTrack composed of Bands.
-
-      The position and height of ``band2`` are both changed; the *height* is
-      set to match that of ``band1``, while its position is changed so that its
-      right-edge aligns with the left-edge of of ``band1``.
-
 ===== ======
+
+The start of the RaceTrack is determined by the position of ``rect1``
+as it is first in the *stages* list.
+
+The top example shows a RaceTrack composed of Rectangles.
+
+The position and height of ``rect2`` are both changed; the *height* is
+set to match that of ``rect1``, while its position is changed so that its
+right-edge aligns with the left-edge of of ``rect1``.
+
+The middle example shows a RaceTrack composed of Bands.
+
+The position and height of ``band2`` are both changed; the *height* is
+set to match that of ``band1``, while its position is changed so that its
+right-edge aligns with the left-edge of of ``band1``.
 
 
 Example 2. Joined Track
@@ -158,23 +158,23 @@ Example 2. Joined Track
 
         RaceTrack(stages=[bandJ, bandJ])
 
-      The start of the uppper RaceTrack is determined by the position of
-      ``rectJ`` as it is first in the *stages* list; whereas the start of
-      the lower RaceTrack is determined by the position of ``bandJ``.
-
-      In this example, as in the one above, the use of the ``Common`` command
-      enables shared properties between the elements of the RaceTrack.
-
-      The use of the *no_ends* property means that the ends of the stages are
-      drawn in the same color as the *fill* of each shape |dash| in this case,
-      ``silver``.
-
-      As in the previous example, the *stages* are drawn in sequence, with the
-      right, or east, end of the current stage aligning with the left, or west,
-      end of the previous.  The start of each RaceTrack is determined by the
-      position of the first stage in the list of *stages*.
-
 ===== ======
+
+The start of the uppper RaceTrack is determined by the position of
+``rectJ`` as it is first in the *stages* list; whereas the start of
+the lower RaceTrack is determined by the position of ``bandJ``.
+
+In this example, as in the one above, the use of the ``Common`` command
+enables shared properties between the elements of the RaceTrack.
+
+The use of the *no_ends* property means that the ends of the stages are
+drawn in the same color as the *fill* of each shape |dash| in this case,
+``silver``.
+
+As in the previous example, the *stages* are drawn in sequence, with the
+right, or east, end of the current stage aligning with the left, or west,
+end of the previous.  The start of each RaceTrack is determined by the
+position of the first stage in the list of *stages*.
 
 
 Example 3. Complex Track
@@ -231,26 +231,26 @@ Example 3. Complex Track
 
         RaceTrack(stages=[r1, b1, r2, b2, r3, b2, b3])
 
-      In this example, as in the ones above, the use of the ``Common`` command
-      enables shared properties between the elements of the RaceTrack.
-      In particular, the *lanes* and the *sections* are styled in a similar
-      fashion for both the Rectangles and the Bands.
-
-      While it often makes sense for the the different *stages* to share the same
-      number of lanes, this example shows how each can have their own differing
-      number of sections, which in turn can be different on a per-lane basis.
-      For details, consult the relevant examples for
-      :ref:`Rectangles <rectangle-command>` and :ref:`Bands <band-command>`.
-
-      .. HINT::
-
-          Getting "closure" on a RaceTrack composed of multiple elements can
-          be tricky. In this case, some experimentation was needed to "flatten"
-          the last Band (``b3``) by giving it a longer radius, while also
-          extending the width of first Rectangle by a small amount, such the two
-          shapes joned in a more natural way.
-
 ===== ======
+
+In this example, as in the ones above, the use of the ``Common`` command
+enables shared properties between the elements of the RaceTrack.
+In particular, the *lanes* and the *sections* are styled in a similar
+fashion for both the Rectangles and the Bands.
+
+While it often makes sense for the the different *stages* to share the same
+number of lanes, this example shows how each can have their own differing
+number of sections, which in turn can be different on a per-lane basis.
+For details, consult the relevant examples for
+:ref:`Rectangles <rectangle-command>` and :ref:`Bands <band-command>`.
+
+.. HINT::
+
+  Getting "closure" on a RaceTrack composed of multiple elements can
+  be tricky. In this case, some experimentation was needed to "flatten"
+  the last Band (``b3``) by giving it a longer radius, while also
+  extending the width of first Rectangle by a small amount, such the two
+  shapes joned in a more natural way.
 
 
 Example 4. Inverted Track
@@ -311,18 +311,18 @@ Example 4. Inverted Track
             sections=2,
             angle_width=25)
 
-      In this example, as in the ones above, the use of the ``Common`` command
-      enables shared properties between the elements of the RaceTrack.
-      In particular, the *lanes* and the *sections* are styled in a similar
-      fashion for both the Rectangles and the Bands.
-
-      This is example is much the same as `Example 3. Complex Track`_, but there
-      is a change for the third Band |dash| ``b3`` |dash| that is drawn.
-
-      The use of the ``inverted=True`` means that Band is not drawn with its
-      centre point "inside" the track area |dash| what is called the *infield*
-      in racing terms |dash| but outside of this.  This also means that the
-      Band is drawn in the opposite direction from the others; which may in
-      turn impact where the *sections* appear.
-
 ===== ======
+
+In this example, as in the ones above, the use of the ``Common`` command
+enables shared properties between the elements of the RaceTrack.
+In particular, the *lanes* and the *sections* are styled in a similar
+fashion for both the Rectangles and the Bands.
+
+This is example is much the same as `Example 3. Complex Track`_, but there
+is a change for the third Band |dash| ``b3`` |dash| that is drawn.
+
+The use of the ``inverted=True`` means that Band is not drawn with its
+centre point "inside" the track area |dash| what is called the *infield*
+in racing terms |dash| but outside of this.  This also means that the
+Band is drawn in the opposite direction from the others; which may in
+turn impact where the *sections* appear.

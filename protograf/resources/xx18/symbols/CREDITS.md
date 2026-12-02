@@ -144,3 +144,10 @@ No Entry
 https://thenounproject.com/icon/no-entry-8295755/
 
 No Entry by lailistudio from https://thenounproject.com/browse/icons/term/no-entry/
+
+
+mountain-silhouette
+-------------------
+
+mountain-silhouette.svg and mountain-silhouette-grey.svg are sourced from
+https://www.freepatternsarea.com/designs/mountain-silhouette-vector-art-designs/

@@ -122,11 +122,11 @@ Example 1. Rows and Columns
           Layout(
             dia, shapes=[d_circle,], debug='cr')
 
-      Here, because there is only the default ``3`` *rows* and *cols*,
-      located at x-position ``1`` cm and y-position ``1`` cm,
-      all the Circle shapes that are drawn are super-imposed.
-
 ===== ======
+
+Here, because there is only the default ``3`` *rows* and *cols*,
+located at x-position ``1`` cm and y-position ``1`` cm,
+all the Circle shapes that are drawn are super-imposed.
 
 
 Example 2. East - 3 Columns
@@ -148,13 +148,13 @@ Example 2. East - 3 Columns
           Layout(
             dia, shapes=[d_circle,], debug='cr')
 
-      Here, the layout starts on the mid-right side - because the facing
-      is ``east`` the triangle extends leftwards into the interior of
-      the drawing.
-
-      The *debug* value shows the column and row values (in that order).
-
 ===== ======
+
+Here, the layout starts on the mid-right side - because the facing
+is ``east`` the triangle extends leftwards into the interior of
+the drawing.
+
+The *debug* value shows the column and row values (in that order).
 
 
 Example 3. West - 5 Rows
@@ -176,13 +176,13 @@ Example 3. West - 5 Rows
           Layout(
             dia, shapes=[d_circle,], debug='cr')
 
-      Here, the layout starts on the mid-left side - because the facing
-      is ``west`` the triangle extends rightwards into the interior of
-      the drawing.
-
-      The *debug* value shows the column and row values (in that order).
-
 ===== ======
+
+Here, the layout starts on the mid-left side - because the facing
+is ``west`` the triangle extends rightwards into the interior of
+the drawing.
+
+The *debug* value shows the column and row values (in that order).
 
 
 Example 4. North - 3 Columns
@@ -204,13 +204,13 @@ Example 4. North - 3 Columns
           Layout(
             dia, shapes=[d_circle,], debug='cr')
 
-      Here, the layout starts on the top-centre side - because the facing
-      is ``north`` the grid extends downwards into the interior of
-      the drawing.
-
-      The *debug* value shows the column and row values (in that order).
-
 ===== ======
+
+Here, the layout starts on the top-centre side - because the facing
+is ``north`` the grid extends downwards into the interior of
+the drawing.
+
+The *debug* value shows the column and row values (in that order).
 
 
 Example 5. South - 5 Rows
@@ -232,13 +232,12 @@ Example 5. South - 5 Rows
           Layout(
             dia, shapes=[d_circle,], debug='cr')
 
-      Here, the layout starts on the lower-centre side - because the facing
-      is ``south`` the grid extends upwards into the interior of
-      the drawing.
-
-      The *debug* value shows the column and row values (in that order).
-
 ===== ======
+
+Here, the layout starts on the lower-centre side - because the facing
+is ``south`` the grid extends upwards into the interior of the drawing.
+
+The *debug* value shows the column and row values (in that order).
 
 
 Example 6. Shapes - by Rows
@@ -267,18 +266,17 @@ Example 6. Shapes - by Rows
           rows=[1,2,6,7],
           debug='r')
 
-      Here, two sets of circles are drawn onto the diamond grid.
-
-      The first set |dash| the ``gold`` circles |dash| are drawn at every
-      location.
-
-      The second set |dash| the ``red`` circles |dash| are drawn on specific
-      rows; in this case, the top two and the bottom two, via the list of
-      numbers assigned to the *rows* property.
-
-      The *debug* value in the red circles shows the row number (in order).
-
 ===== ======
+
+Here, two sets of circles are drawn onto the diamond grid.
+
+The first set |dash| the ``gold`` circles |dash| are drawn at every location.
+
+The second set |dash| the ``red`` circles |dash| are drawn on specific
+rows; in this case, the top two and the bottom two, via the list of
+numbers assigned to the *rows* property.
+
+The *debug* value in the red circles shows the row number (in order).
 
 
 Example 7. Shapes - by Columns
@@ -307,18 +305,17 @@ Example 7. Shapes - by Columns
           cols=[1,2,6,7],
           debug='c')
 
-      Here, two sets of circles are drawn onto the diamond grid.
-
-      The first set |dash| the ``gold`` circles |dash| are drawn at every
-      location.
-
-      The second set |dash| the ``red`` circles |dash| are drawn on specific
-      columns; in this case, the leftmost two and the rightmost two, via the
-      list of numbers assigned to the *cols* property.
-
-      The *debug* value in the red circles shows the column number (in order).
-
 ===== ======
+
+Here, two sets of circles are drawn onto the diamond grid.
+
+The first set |dash| the ``gold`` circles |dash| are drawn at every location.
+
+The second set |dash| the ``red`` circles |dash| are drawn on specific
+columns; in this case, the leftmost two and the rightmost two, via the
+list of numbers assigned to the *cols* property.
+
+The *debug* value in the red circles shows the column number (in order).
 
 
 Example 8. Shapes - by Locations
@@ -348,18 +345,17 @@ Example 8. Shapes - by Locations
            (3,2), (5,2), (3,6), (5,6)],
           debug='c')
 
-      Here, two sets of circles are drawn onto the diamond grid.
-
-      The first set |dash| the ``gold`` circles |dash| are drawn at every
-      location.
-
-      The second set |dash| the ``red`` circles |dash| are drawn at specific
-      locations; using a pair of ``(col, row)`` numbers in the list of
-      values assigned to the *locations* property.
-
-      The *debug* value shows the column and row values (in that order).
-
 ===== ======
+
+Here, two sets of circles are drawn onto the diamond grid.
+
+The first set |dash| the ``gold`` circles |dash| are drawn at every location.
+
+The second set |dash| the ``red`` circles |dash| are drawn at specific
+locations; using a pair of ``(col, row)`` numbers in the list of
+values assigned to the *locations* property.
+
+The *debug* value shows the column and row values (in that order).
 
 
 Example 9. Gridlines - Direction
@@ -389,19 +385,19 @@ Example 9. Gridlines - Direction
           gridlines_stroke_width=2,
           shapes=[small_circle])
 
-      Here, the grid itself is displayed |dash| it is always drawn first
-      before any shapes.
-
-      The outline of the grid is always drawn.
-
-      The key prefix is *gridlines* and the value assigned to it will
-      determine in which direction, or directions, the gridlines are drawn;
-      in this case, north and north-east.
-
-      The usual customisation settings are possible for the gridlines;
-      color, thickness, etc.
-
 ===== ======
+
+Here, the grid itself is displayed |dash| it is always drawn first
+before any shapes.
+
+The outline of the grid is always drawn.
+
+The key prefix is *gridlines* and the value assigned to it will
+determine in which direction, or directions, the gridlines are drawn;
+in this case, north and north-east.
+
+The usual customisation settings are possible for the gridlines;
+color, thickness, etc.
 
 
 Example 10. Gridlines - Fill
@@ -432,19 +428,19 @@ Example 10. Gridlines - Fill
           gridlines_stroke_width=2,
           shapes=[small_circle])
 
-      Here, the grid itself is displayed |dash| it is always drawn first
-      before any shapes.
-
-      The outline of the grid is always drawn.  If the *gridlines_fill*
-      property is assigned a color, then the grid will be filled with that
-      color before any gridlines are drawn.
-
-      The key prefix is *gridlines* and the value assigned to it will
-      determine in which direction, or directions, the gridlines are drawn;
-      in this case, because of the ``*`` value, they are drawn in all
-      possible directions.
-
-      The usual customisation settings are possible for the gridlines;
-      color, thickness, etc.
-
 ===== ======
+
+Here, the grid itself is displayed |dash| it is always drawn first
+before any shapes.
+
+The outline of the grid is always drawn.  If the *gridlines_fill*
+property is assigned a color, then the grid will be filled with that
+color before any gridlines are drawn.
+
+The key prefix is *gridlines* and the value assigned to it will
+determine in which direction, or directions, the gridlines are drawn;
+in this case, because of the ``*`` value, they are drawn in all
+possible directions.
+
+The usual customisation settings are possible for the gridlines;
+color, thickness, etc.

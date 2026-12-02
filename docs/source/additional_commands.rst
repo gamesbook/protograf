@@ -78,7 +78,8 @@ A shape's *default* can make use of a single ``Default`` or can be supplied
 with a list of names of different ``Default`` s; note that the property values
 from the second (and onwards) ``Default`` s override those of earlier ones.
 
-For example:
+Example 1. Default Command
+--------------------------
 
 .. |dfc| image:: images/custom/commands/defaults.png
    :width: 330
@@ -103,27 +104,27 @@ For example:
             default=[def1, def2],
             cx=3, cy=5, radius=1)
 
-      Here the various circles make use of the ``default`` properties that
-      have been assigned to the ``def1`` and ``def2`` names.
-
-      The top circle makes use of properties assigned to ``def2`` to set
-      the properties of *radius*, *fill* and *stroke_width*.
-
-      The middle circle makes use of properties assigned to ``def1``.
-      However, the *fill* color is set to ``aqua`` and not ``gold``
-      because the property value set in the shape itself overrides the
-      one supplied in ``def1``.
-
-      The bottom circle makes use of properties assigned to **both** of the
-      ``def1`` and ``def2`` names.  It does this by using them in a list
-      format, as shown by the square brackets from ``[`` to ``]``.
-
-      Note that the **order**, when using multiple Defaults, is important.
-      Its clear in the bottom circle that ``stroke_width=2`` from ``def2``
-      supercedes ``stroke_width=4`` from ``def1`` i.e. the property values
-      from the second (and onwards) Defaults override those of earlier ones.
-
 ===== ======
+
+Here the various circles make use of the ``default`` properties that
+have been assigned to the ``def1`` and ``def2`` names.
+
+The top circle makes use of properties assigned to ``def2`` to set
+the properties of *radius*, *fill* and *stroke_width*.
+
+The middle circle makes use of properties assigned to ``def1``.
+However, the *fill* color is set to ``aqua`` and not ``gold``
+because the property value set in the shape itself overrides the
+one supplied in ``def1``.
+
+The bottom circle makes use of properties assigned to **both** of the
+``def1`` and ``def2`` names.  It does this by using them in a list
+format, as shown by the square brackets from ``[`` to ``]``.
+
+Note that the **order**, when using multiple Defaults, is important.
+Its clear in the bottom circle that ``stroke_width=2`` from ``def2``
+supercedes ``stroke_width=4`` from ``def1`` i.e. the property values
+from the second (and onwards) Defaults override those of earlier ones.
 
 
 .. _the-font-command:
@@ -186,27 +187,27 @@ Example 1. Common Fonts
         Text(text="Arial 12pt black",
              x=0, y=4, align="left")
 
-      The first three are examples of the :ref:`standard fonts <builtin-fonts>`
-      available to a PDF.
-
-      Standard fonts can be safely used anywhere that
-      :doc:`protograf <index>` can be run.
-
-      The fourth font is a *custom* one that would need to first be installed
-      onto the machine where the script is to be run.
-
-      .. IMPORTANT::
-
-        The first time that *any* custom font is used, in any of your scripts,
-        will trigger a "discovery" process whereby *all* fonts are catalogued.
-        This will cause a long delay |dash| however, after that the catalogue
-        details are stored in a single file. This can be used directly and
-        quickly, so after that your scripts will not have the delay.
-
-      In each example, the name of the font appears first, followed by any
-      further details as to its properties.
-
 ===== ======
+
+The first three are examples of the :ref:`standard fonts <builtin-fonts>`
+available to a PDF.
+
+Standard fonts can be safely used anywhere that
+:doc:`protograf <index>` can be run.
+
+The fourth font is a *custom* one that would need to first be installed
+onto the machine where the script is to be run.
+
+.. IMPORTANT::
+
+  The first time that *any* custom font is used, in any of your scripts,
+  will trigger a "discovery" process whereby *all* fonts are catalogued.
+  This will cause a long delay |dash| however, after that the catalogue
+  details are stored in a single file. This can be used directly and
+  quickly, so after that your scripts will not have the delay.
+
+In each example, the name of the font appears first, followed by any
+further details as to its properties.
 
 .. _the-extract-command:
 
@@ -373,7 +374,7 @@ Example 1. Common Usage
 
 ===== ======
 |df1| This example shows the use of the command with different *details*
-      and *style* - the first example just uses defaults.
+      and *style*.
 
       .. code:: python
 
@@ -395,11 +396,11 @@ Example 1. Common Usage
             stroke=red,
             text="5.  "+Today(details="datetime", style="eur"))
 
-      Because the output of the ``Today()`` command is provided as text,
-      it can be used for the *text* property of the ``Text()`` command
-      and located and styled as part of that command.
-
 ===== ======
+
+Because the output of the ``Today()`` command is provided as text,
+it can be used for the *text* property of the ``Text()`` command
+and located and styled as part of that command.
 
 
 .. _the-bgg-command:

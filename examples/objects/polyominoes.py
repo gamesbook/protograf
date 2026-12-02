@@ -17,39 +17,39 @@ Create(filename="polyominoes.pdf",
 header = Common(x=0, y=0, font_size=12, align="left")
 
 # ---- basic
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Basic")
 Polyomino()  # a "monomo"
 PageBreak()
 
 # ---- pattern
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Pattern")
 Polyomino(pattern=['100', '111'], fill="silver")
 PageBreak()
 
 # ---- gap
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Gap (0.1)")
 Polyomino(x=0, fill="silver", pattern=['100', '111'], side=1.2, gap=0.1, rounding=0.1)
 PageBreak()
 
 # ---- invert
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Invert")
 Polyomino(x=0, y=0, pattern=['100', '111'], fill="silver", invert="LR")
 Polyomino(x=1, y=3, pattern=['100', '111'], fill="grey", invert="TB")
 PageBreak()
 
 # ---- flip
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Flip")
 Polyomino(x=0, y=0, pattern=['100', '111'], fill="silver", flip="north")
 Polyomino(x=2, y=3, pattern=['100', '111'], fill="grey", flip="south")
 PageBreak()
 
 # ---- outline
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Outline")
 Polyomino(
     pattern=['100', '111'],
@@ -58,7 +58,7 @@ Polyomino(
 PageBreak()
 
 # ---- props
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Props")
 Polyomino(
     x=0, y=1,
@@ -74,7 +74,7 @@ Polyomino(
 PageBreak()
 
 # ---- shapes
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Polyomino: Shapes")
 Polyomino(
     x=0, y=1,
@@ -89,7 +89,7 @@ Polyomino(
 PageBreak()
 
 # ---- generic pattern
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="AdHoc Design")
 Polyomino(
     x=0, y=1,

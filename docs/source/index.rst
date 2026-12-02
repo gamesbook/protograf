@@ -9,11 +9,11 @@ Welcome to protograf's documentation!
   :alt: protograf logo
   :target: https://github.com/gamesbook/protograf
 
-`protograf <https://github.com/gamesbook/protograf>`_ is a utility written in
+`protograf <https://github.com/gamesbook/protograf>`_ is a library written in
 Python for designing and creating simple, regular, graphical outputs in PDF
 (or PNG/GIF/SVG) format via a script.
 
-**protograf**  has been primarily created to handle the prototyping of cards,
+**protograf** has been primarily created to handle the prototyping of cards,
 counters, tiles, boards, playmats, and boxes for board games, including
 hexagonal grids, but can also be used for creating any simple design that
 has regular or repetitive elements; typically a mix of graphics and text.
@@ -22,16 +22,10 @@ and markets.
 
 **protograf** is written in Python (but you *don't* have to know Python to use it!).
 Under-the-hood, its built on decades of well-tested tools and libraries and is
-extensible with this solid and user-friendly language.
+readily extensible with this solid and user-friendly language.
 
 If it's your first time here, *please consult the* `guide <guide.html>`_
 which provides a logical reading order.
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Getting Setup:
-
-   setting_up
 
 .. toctree::
    :maxdepth: 2
@@ -39,6 +33,12 @@ which provides a logical reading order.
 
    overview
    guide
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Getting Setup:
+
+   setting_up
 
 .. toctree::
    :maxdepth: 2

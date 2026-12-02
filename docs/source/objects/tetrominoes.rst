@@ -68,10 +68,11 @@ Tetromino: Uppercase Letter
              label="S",
              common=tbasics)
 
-      Each of the five shapes is constructed in the same way |dash| setting
-      the *letter* property to one of: I, S, L, O, or T.
-
 ===== ======
+
+Each of the five shapes is constructed in the same way |dash| setting
+the *letter* property to one of: I, S, L, O, or T.
+
 
 
 Tetromino: Lowercase Letter
@@ -96,10 +97,10 @@ Tetromino: Lowercase Letter
              label="s",
              common=tbasics)
 
-      Each of the five shapes is constructed in the same way |dash| setting
-      the *letter* property to one of: i, s, l, o, or t.
-
 ===== ======
+
+Each of the five shapes is constructed in the same way |dash| setting
+the *letter* property to one of: i, s, l, o, or t.
 
 
 Tetromino: Tetris-styled
@@ -120,15 +121,15 @@ Tetromino: Tetris-styled
              letter="I",
              tetris=True)
 
-      Each of the five shapes is constructed in the same way |dash| setting
-      the *letter* property to one of: I, S, L, O, or T (or their lowercase
-      equivalent).
-
-      In addition, the ``*`` value for the letter can be used to create a
-      single grey monominoe.
-
-      The *tetris* property overrides the default color and stroke of the
-      shapes and creates a style that mimics that used in the original
-      Tetris computer game.
-
 ===== ======
+
+Each of the five shapes is constructed in the same way |dash| setting
+the *letter* property to one of: I, S, L, O, or T (or their lowercase
+equivalent).
+
+In addition, the ``*`` value for the letter can be used to create a
+single grey monominoe.
+
+The *tetris* property overrides the default color and stroke of the
+shapes and creates a style that mimics that used in the original
+Tetris computer game.

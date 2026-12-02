@@ -27,8 +27,8 @@ tiles, cards, playmat, box, and so on.
 .. IMPORTANT::
 
    **protograf** is *NOT* a full-blown graphics editor or sketching program
-   |dash| like, for example, thr Adobe Photoshop, GIMP, or Inkscape packages
-   |dash| or a desktop publishing tool |dash| suc as Scribus, InDesign, or
+   |dash| like, for example, the Adobe Photoshop, GIMP, or Inkscape packages
+   |dash| or a desktop publishing tool |dash| such as Scribus, InDesign, or
    Xpress |dash| which allow sophisticated creation of complex graphics,
    sketches, and text layouts; and does not attempt in **any** way to replicate
    their extensive functionality!
@@ -171,7 +171,7 @@ other platforms e.g. virtual "gaming tables".
 *protograf* is not aimed at a "professional software level" for creating
 production-ready graphics and does *NOT* handle "special effects" such kerning,
 skewing, image tiling, gradient colors, or fancy text-effects (e.g. drop shadows;
-3D), etc.
+curved text; 3D), etc.
 
 
 How do I get started?

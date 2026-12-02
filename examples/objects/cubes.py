@@ -17,7 +17,7 @@ Create(
 
 header = Common(x=0, y=0, font_size=12, align="left")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Cubes")
 
 YELLOW = "#CEB316"  # old gold

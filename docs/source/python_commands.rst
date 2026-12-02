@@ -289,13 +289,13 @@ This example is shown below.
                 Rectangle(x=1, y=number, label=number)
         PageBreak()
 
-      The value of ``number`` is used to locate the lower
-      corner positions of the shapes that are being drawn.
-
-      The value of ``number`` can easily be seen as it is also used
-      to create the text for the shapes' labels.
-
 ===== ======
+
+The value of ``number`` is used to locate the lower
+corner positions of the shapes that are being drawn.
+
+The value of ``number`` can easily be seen as it is also used
+to create the text for the shapes' labels.
 
 
 Multi-part If Statements
@@ -393,37 +393,38 @@ Function Example 1. Drawing Shapes
         PageBreak()
         Save()
 
-      The function named ``capitol`` has three **properties** that
-      can be set, called: *a*, *b* and *c*. These, in turn, are used to
-      help control or determine some of the properties of the three
-      shapes that are drawn by this function.
-
-      The values have defaults - ``0``, ``0`` and ``"red"``
-      - respectively, which are used if no values are provided;
-      this can be seen in the first example on the upper left.
-
-      If values are provided to *a* and *b*,
-      these will change where the shapes are drawn; if a value
-      is provided to *c* it will change the shape's color.
-
-      These changes to the function's properties can be seen in
-      the other uses made of it above; the shapes are drawn in
-      different colors and different locations.
-
-      The function is activated by simply including its name as
-      part of the script, along with its brackets, such as in the line:
-
-      .. code:: python
-
-        capitol()
-
-      or, if setting custom values for the function's properties:
-
-      .. code:: python
-
-        capitol(a=1, b=2, c="gold")
-
 ===== ======
+
+The function named ``capitol`` has three **properties** that
+can be set, called: *a*, *b* and *c*. These, in turn, are used to
+help control or determine some of the properties of the three
+shapes that are drawn by this function.
+
+The values have defaults - ``0``, ``0`` and ``"red"``
+- respectively, which are used if no values are provided;
+this can be seen in the first example on the upper left.
+
+If values are provided to *a* and *b*,
+these will change where the shapes are drawn; if a value
+is provided to *c* it will change the shape's color.
+
+These changes to the function's properties can be seen in
+the other uses made of it above; the shapes are drawn in
+different colors and different locations.
+
+The function is activated by simply including its name as
+part of the script, along with its brackets, such as in the line:
+
+.. code:: python
+
+  capitol()
+
+or, if setting custom values for the function's properties:
+
+.. code:: python
+
+  capitol(a=1, b=2, c="gold")
+
 
 Function Example 2. Modifying Data
 ----------------------------------

@@ -23,7 +23,7 @@ Text(common=txt, text="Circle START...")
 PageBreak()
 
 # ---- circle hatches
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: hatches")
 htc = Common(radius=0.7, hatches_count=5, hatches_stroke="red", hatches_stroke_width=0.5)
 Circle(common=htc, cx=2, cy=5.2, label='5')  # all directions
@@ -36,7 +36,7 @@ Circle(common=htc, cx=3, cy=0.7, hatches='nw', label='nw')
 PageBreak()
 
 # ---- circle hatches - variable
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: hatches; variable")
 Circle(
     radius=1,
@@ -46,14 +46,14 @@ Circle(
 PageBreak()
 
 # ---- circle dot_cross
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: Dot & Cross")
 Circle(cx=1, cy=3, radius=1, dot=0.1, dot_stroke="green")
 Circle(cx=3, cy=3, radius=1, cross=0.25, cross_stroke="green", cross_stroke_width=1)
 PageBreak()
 
 # ---- circle radii
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: radii (single & overlapped)")
 Circle(x=0, y=0,
        radius=2,
@@ -82,7 +82,7 @@ Circle(cx=3, cy=5,
 PageBreak()
 
 # ---- circle petals_triangle
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: petals; triangle style")
 Circle(cx=2, cy=1.5, radius=1,
         petals=11,
@@ -104,7 +104,7 @@ Circle(cx=2, cy=4.5, radius=1,
 PageBreak()
 
 # ---- circle petals_petal
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: petals; petal style")
 Circle(cx=2, cy=1.5, radius=1,
        petals=11,
@@ -127,7 +127,7 @@ Circle(cx=2, cy=4.5, radius=1,
 PageBreak()
 
 # ---- circle petals_sun
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: petals; sun style")
 Circle(cx=2, cy=1.5, radius=1,
        petals=11,
@@ -150,7 +150,7 @@ Circle(cx=2, cy=4.5, radius=1,
 PageBreak()
 
 # ---- circle radi_labels
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Radii: Labels")
 Circle(cx=1, cy=5, radius=1,
        radii=[30, 150, 270],
@@ -172,7 +172,7 @@ Circle(cx=1, cy=1, radius=1,
 PageBreak()
 
 # ---- circle slices
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Circle: Slices")
 Circle(cx=1, cy=1, radius=1,
        slices=["red", "gold", "aqua"],

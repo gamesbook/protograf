@@ -23,54 +23,54 @@ Text(common=txt, text="Tracks START...")
 PageBreak()
 
 # ---- default track
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: default")
 Track()
 PageBreak()
 
 # ---- default track + shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: default + shape")
 Track(rectangle(), shapes=[circle(radius=0.25, fill=None)])
 PageBreak()
 
 # ---- default track + circle
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: default + sequence")
 shp = circle(cx=1, cy=1, radius=0.25, label='{{sequence}}')
 Track(rectangle(), shapes=[shp])
 PageBreak()
 
 # ---- square track + star
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: square; star")
 shp = star(cx=1, cy=1, vertices=5, radius=0.5, label='{{sequence - 1}}')
 Track(square(side=1.5), shapes=[shp])
 PageBreak()
 
 # ---- polygon track + hex
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; 8-sided")
 shp = hexagon(cx=1, cy=1, height=0.5, label='{{sequence}}')
 Track(polygon(cx=2, cy=3, radius=1.5, sides=8), shapes=[shp])
 PageBreak()
 
 # ---- polygon track + hex
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon with start/stop")
 shp = hexagon(cx=1, cy=1, height=0.5, label='{{sequence}}')
 Track(polygon(cx=2, cy=3, radius=1.5, sides=8), shapes=[shp], start=3, stop=6)
 PageBreak()
 
 # ---- polyline track + shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polyline")
 shp = circle(cx=1, cy=1, radius=0.25, label='{{sequence}}')
 Track(Polyline(points=[(1, 1), (2, 2), (3, 1), (4, 4), (1, 5)]), shapes=[shp])
 PageBreak()
 
 # # ---- circle track + shape
-Blueprint()
+Blueprint(frame=1)
 
 Text(common=txt, text="Track: circle")
 #shp = rhombus(cx=1, cy=1, width=0.25, height=0.5, label='{{sequence}}')
@@ -84,7 +84,7 @@ Track(
 PageBreak()
 
 # ---- polygon track
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; 6-sided")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -94,7 +94,7 @@ Track(
 PageBreak()
 
 # ---- polygon track + clockwise
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; anti-clockwise")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -105,7 +105,7 @@ Track(
 PageBreak()
 
 # ---- polygon track + rotation shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; rotate 'i'")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -116,7 +116,7 @@ Track(
 PageBreak()
 
 # ---- polygon track + rotation shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; rotate 'o'")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -127,7 +127,7 @@ Track(
 PageBreak()
 
 # ---- circle track + rotation shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: circle; rotate 'i'")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5,
                 label='{{sequence}}', peaks=[("n", 0.25)])
@@ -140,7 +140,7 @@ Track(
 PageBreak()
 
 # ---- rectangle track + rotation shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: rectangle; rotate 'i'")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -151,7 +151,7 @@ Track(
 PageBreak()
 
 # ---- rectangle track + rotation shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: rectangle; rotate 'o'")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -162,7 +162,7 @@ Track(
 PageBreak()
 
 # ---- polygon track + sequences
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon; sequences")
 shp = rectangle(cx=1, cy=1, width=0.5, height=0.5, label='{{sequence}}', peaks=[("n", 0.25)])
 Track(
@@ -174,7 +174,7 @@ Track(
 PageBreak()
 
 # ---- multi-type track starts
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: multiple types; starting")
 shp = circle(cx=0, cy=0, radius=0.25, label='{{sequence}}')
 # square
@@ -206,7 +206,7 @@ Track(
 PageBreak()
 
 # ---- clock shape
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: circles; 'clock'")
 Circle(cx=2, cy=3, radius=1.8, stroke_width=2, dot=0.1)
 times = circle(
@@ -221,7 +221,7 @@ Track(
 PageBreak()
 
 # ---- scoring track
-Blueprint()
+Blueprint(frame=1)
 Text(common=txt, text="Track: polygon [30]; 'scoring'")
 trk = polygon(cx=2, cy=3, sides=30, radius=1.75)
 score = Common(

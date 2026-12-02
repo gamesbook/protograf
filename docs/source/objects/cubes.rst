@@ -64,29 +64,29 @@ Cube Styling
              radii_stroke="dimgray",
              radii_stroke_width=0.2)
 
-      All of the Cube shapes are constructed in the same way |dash| setting an
-      *x* and *y* value as well as *height*.  The height is the distance
-      between opposing flat sides.
-
-      The top example shows a Cube with only a *fill* color set.  In this case,
-      the three *radii* are automatically drawn in the default *stroke* color
-      in order to create the cube "effect".
-
-      The second example shows a Cube with a single color set for *shades*.
-      In this case, the program will automatically create the darker and
-      lighter shades of that color and use them to style the Cube.  Note
-      that radii are now **not** drawn.
-
-      The third example shows a Cube with a single color set for *shades*.
-      In this case, the program will automatically create the darker and
-      lighter shades of that color and use them to style the Cube. The
-      *radii_stroke* color has been set and this will cause the three
-      *radii* to be automatically drawn.
-
-      The final example at the bottom shows a Cube with a three colors
-      set for the *shades*. These will be used "as is" |dash| no darker
-      or lighter ones created |dash| for the three "sides" of the cube.
-      The *radii_stroke* color has been set and this will cause the
-      three  *radii* to be automatically drawn.
-
 ===== ======
+
+All of the Cube shapes are constructed in the same way |dash| setting an
+*x* and *y* value as well as *height*.  The height is the distance
+between opposing flat sides.
+
+The top example shows a Cube with only a *fill* color set.  In this case,
+the three *radii* are automatically drawn in the default *stroke* color
+in order to create the cube "effect".
+
+The second example shows a Cube with a single color set for *shades*.
+In this case, the program will automatically create the darker and
+lighter shades of that color and use them to style the Cube.  Note
+that radii are now **not** drawn.
+
+The third example shows a Cube with a single color set for *shades*.
+In this case, the program will automatically create the darker and
+lighter shades of that color and use them to style the Cube. The
+*radii_stroke* color has been set and this will cause the three
+*radii* to be automatically drawn.
+
+The final example at the bottom shows a Cube with a three colors
+set for the *shades*. These will be used "as is" |dash| no darker
+or lighter ones created |dash| for the three "sides" of the cube.
+The *radii_stroke* color has been set and this will cause the
+three  *radii* to be automatically drawn.

@@ -88,12 +88,10 @@ xgf = XX18Game(
         ('B8', 'spike', 'w sw', 'medium',),
         ('G7', 'track', 'w,ne', ),
         ('C3 D4', plot),
+        ('B8', 'offboard_label', (0, 0.2), "TOGO",)
     ]
 )
 XX18State(board=xgf)
-
-# "on map"
-Text("Togo", xy=xgf.B8.c, stroke="white", font_size=18)
 
 # "off map"
 Text("Map: https://simplemaps.com/svg/country/gh#all", x=xgf.F8.s.x, y=24.75, font_size=8)
@@ -104,7 +102,7 @@ Text(
    width=6, height=3,
    box_stroke="black",
    box_stroke_width=4,
-   box_fill="white",
+   box_fill="peachorange",
    valign="middle",
    align="centre",
    font_name="Georgia",
@@ -125,6 +123,38 @@ start = [
     ["Starting Capital", "$600", "$400", "$300", "$250"],
     ["Certificate Limit", "30", "20", "15", "12"]]
 Text(data=start, grid=tt, align="centre", valign="centre")
+
+Rectangle(
+    x=xgf.B2.s.x - 5,
+    y=xgf.B2.sw.y + 0.5 ,
+    height=3.5, width=3.5,
+    fill="xgray",
+    rounded=True)
+sx = xgf.B2.s.x - 4
+sy = xgf.B2.sw.y + 1.5
+or1 = Circle(
+    radius=0.6,
+    cx=sx,
+    cy=sy,
+    fill="yellow",
+    label="OR1")
+or2 = Circle(
+    radius=0.6,
+    cx=sx + 1.5,
+    cy=sy,
+    fill="sienna",
+    label="OR2")
+sm = Circle(
+    radius=0.6,
+    cx=sx + 0.75,
+    cy=sy + 1.5,
+    fill="white",
+    label="SM")
+Line(
+    links=[or1, or2, sm, or1],
+    stroke_width=1,
+    curve=0.5,
+    arrow=True)
 
 Save(
     output='png',

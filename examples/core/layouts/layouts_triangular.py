@@ -23,7 +23,7 @@ a_circle = circle(
 
 # ---- all defaults
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="TriangularLocations: default/debug")
 tri = TriangularLocations()
 Layout(tri, shapes=[d_circle,], debug='cr')
@@ -31,13 +31,13 @@ PageBreak()
 
 # ---- east facing; multirows
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: East/2 rows + debug")
 tri = TriangularLocations(facing='east', x=4, y=3, side=.66, rows=2)
 Layout(tri, shapes=[d_circle,], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: East/6 rows + debug")
 tri = TriangularLocations(facing='east', x=4, y=3, side=.66, rows=6)
 Layout(tri, shapes=[d_circle,], debug='cr')
@@ -45,13 +45,13 @@ PageBreak()
 
 # ---- north facing; multicols
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: North/2 cols + debug")
 tri = TriangularLocations(facing='north', y=1, x=2, side=.66, cols=2)
 Layout(tri, shapes=[d_circle,], debug='cr')
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: North/6 cols + debug")
 tri = TriangularLocations(facing='north', y=1, x=2, side=.66, cols=6)
 Layout(tri, shapes=[d_circle,], debug='cr')
@@ -62,13 +62,13 @@ PageBreak()
 circles = Common(x=0, y=0, diameter=1.0, label="{{sequence}}//{{col}}-{{row}}", label_size=6)
 a_circle = circle(common=circles)
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: West; 3 rows; side=dia")
 tri = TriangularLocations(side=1.0, rows=3, x=1, y=3, facing="west")
 Layout(tri, shapes=[a_circle,])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: South; 3 cols; side=dia")
 tri = TriangularLocations(side=1.0, cols=3, x=2, y=4, facing="south")
 Layout(tri, shapes=[a_circle,])
@@ -77,7 +77,7 @@ PageBreak()
 
 small_circle = Common(x=0, y=0, radius=0.4, label_size=6)
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations:all directions")
 
 tri = TriangularLocations(facing='south', y=5, x=1, side=0.8, cols=3)
@@ -96,7 +96,7 @@ PageBreak()
 # ---- layout with grid line & fill
 small_circle = circle(radius=0.15, fill="tomato")
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E")
 tri = TriangularLocations(facing='north', y=1, x=2, side=.66, cols=6)
 Layout(
@@ -107,7 +107,7 @@ Layout(
    shapes=[small_circle])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E; fill")
 tri = TriangularLocations(facing='north', y=1, x=2, side=.66, cols=6)
 Layout(
@@ -121,7 +121,7 @@ PageBreak()
 
 # ---- layout with grid line & fill - facing
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E; north")
 tri = TriangularLocations(facing='north', y=1, x=2, side=.66, cols=6)
 Layout(
@@ -132,7 +132,7 @@ Layout(
    shapes=[small_circle])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E; south")
 tri = TriangularLocations(facing='south', y=4, x=2, side=.66, cols=6)
 Layout(
@@ -143,7 +143,7 @@ Layout(
    shapes=[small_circle])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E; east")
 tri = TriangularLocations(facing='east', y=3, x=4, side=.66, rows=6)
 Layout(
@@ -154,7 +154,7 @@ Layout(
    shapes=[small_circle])
 PageBreak()
 
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=header, text="Tri.Locations: gridlines NE & E; west")
 tri = TriangularLocations(facing='west', y=3, x=0, side=.66, rows=6)
 Layout(

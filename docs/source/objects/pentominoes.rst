@@ -68,10 +68,11 @@ Pentomino: Uppercase Letter
              label="F",
              common=basics)
 
-      Each of the twelve shapes is constructed in the same way |dash| setting
-      the *letter* property to one of: F, I, L, N, P, T, U, V, W, X, Y and Z.
-
 ===== ======
+
+Each of the twelve shapes is constructed in the same way |dash| setting
+the *letter* property to one of: F, I, L, N, P, T, U, V, W, X, Y and Z.
+
 
 Pentomino: Lowercase Letter
 ---------------------------
@@ -95,10 +96,10 @@ Pentomino: Lowercase Letter
              label="f",
              common=tbasics)
 
-      Each of the twelve shapes is constructed in the same way |dash| setting
-      the *letter* property to one of: F, I, L, N, P, T, U, V, W, X, Y and Z.
-
 ===== ======
+
+Each of the twelve shapes is constructed in the same way |dash| setting
+the *letter* property to one of: F, I, L, N, P, T, U, V, W, X, Y and Z.
 
 
 Pentomino: Arrangement

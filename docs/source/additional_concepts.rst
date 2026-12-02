@@ -488,7 +488,7 @@ for example:
 .. code:: python
 
    bred = "#A0522D"
-   Rectangle(height=1.5, stroke="green", fill=bred)
+   Rectangle(height=1.5, stroke=bred, fill=bred)
 
 Another example:
 

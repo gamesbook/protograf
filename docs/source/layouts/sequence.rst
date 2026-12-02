@@ -92,17 +92,17 @@ Example 1. Sequence Numbers
 ---------------------------
 `↑ <table-of-contents-props_>`_
 
+This example shows how the ``Text()`` shape is used to display the
+values in the sequence.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sv1| image:: ../images/layouts/sequence_values1.png
    :width: 330
 
 ===== ======
-|sv1| This example shows how the ``Text()`` shape is used to display the
-      values in the sequence.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **normal integer numbers** is created by:
+|sv1| This sequence example with **normal integer numbers** is created by:
 
       .. code:: python
 
@@ -112,35 +112,36 @@ Example 1. Sequence Numbers
               interval_x=0.5,
           )
 
-      Here the progression is one of numbers.
-
-      The range starts at ``10`` and the sequence will use every second number
-      because the interval is ``-2``.
-
-      The first shape is drawn at ``1.5`` cm and the ``interval_x`` property
-      means that each shape will be ``0.5`` cm to the right (positive ``x``
-      direction) of the previous one.
-
-      The shapes drawn will be in a level line, because the default
-      ``interval_y`` value is zero.
-
 ===== ======
+
+Here the progression is one of numbers.
+
+The range starts at ``10`` and the sequence will use every second number
+because the interval is ``-2``.
+
+The first shape is drawn at ``1.5`` cm and the ``interval_x`` property
+means that each shape will be ``0.5`` cm to the right (positive ``x``
+direction) of the previous one.
+
+The shapes drawn will be in a level line, because the default
+``interval_y`` value is zero.
+
 
 Example 2. Sequence Lowercase
 -----------------------------
 `↑ <table-of-contents-props_>`_
 
+This example shows how the ``Text()`` shape is used to display the
+values in the sequence.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sv2| image:: ../images/layouts/sequence_values2.png
    :width: 330
 
 ===== ======
-|sv2| This example shows how the ``Text()`` shape is used to display the
-      values in the sequence.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **lowercase letters** is created by:
+|sv2| This sequence example with **lowercase letters** is created by:
 
       .. code:: python
 
@@ -151,37 +152,38 @@ Example 2. Sequence Lowercase
               interval_x=0.5,
           )
 
-      Here the progression is one of letters.
-
-      The letters will be lowercase because the start letter |dash| ``h``
-      |dash| is lowercase.
-
-      The sequence ends with a ``b``.
-
-      The sequence will use every second letter because the interval value
-      is set to ``-2``.
-
-      After the first shape is drawn, each following shape will
-      be ``0.5`` cm to the right (``interval_x``) and ``0.5`` cm
-      above (``interval_y``) the previous one.
-
 ===== ======
+
+Here the progression is one of letters.
+
+The letters will be lowercase because the start letter |dash| ``h``
+|dash| is lowercase.
+
+The sequence ends with a ``b``.
+
+The sequence will use every second letter because the interval value
+is set to ``-2``.
+
+After the first shape is drawn, each following shape will
+be ``0.5`` cm to the right (``interval_x``) and ``0.5`` cm
+above (``interval_y``) the previous one.
+
 
 Example 3. Sequence Uppercase
 -----------------------------
 `↑ <table-of-contents-props_>`_
 
+This example shows how the ``Text()`` shape is used to display the
+values in the sequence.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sv3| image:: ../images/layouts/sequence_values3.png
    :width: 330
 
 ===== ======
-|sv3| This example shows how the ``Text()`` shape is used to display the
-      values in the sequence.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **uppercase letters** is created by:
+|sv3| This sequence example with **uppercase letters** is created by:
 
       .. code:: python
 
@@ -192,30 +194,31 @@ Example 3. Sequence Uppercase
               interval_x=0.5,
           )
 
-      Here the progression is one of uppercase letters because the start letter
-      is ``B``.
-
-      After the first shape is drawn, each following shape will be
-      ``0.5`` cm to the right and above |dash| because ``interval_y`` is
-      negative |dash| the previous one.
-
 ===== ======
+
+Here the progression is one of uppercase letters because the start letter
+is ``B``.
+
+After the first shape is drawn, each following shape will be ``0.5`` cm to
+the right and above |dash| because ``interval_y`` is negative |dash| the
+previous one.
+
 
 Example 4. Sequence Roman
 -------------------------
 `↑ <table-of-contents-props_>`_
 
+This example shows how the ``Text()`` shape is used to display the
+values in the sequence.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sv4| image:: ../images/layouts/sequence_values4.png
    :width: 330
 
 ===== ======
-|sv4| This example shows how the ``Text()`` shape is used to display the
-      values in the sequence.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **Roman numerals** is created by:
+|sv4| This sequence example with **Roman numerals** is created by:
 
       .. code:: python
 
@@ -225,28 +228,29 @@ Example 4. Sequence Roman
               interval_x=0.5,
           )
 
-      Here the progression is one of Roman numbers.
-
-      The range starts at ``5``, which is a ``V`` in Roman, and ends at
-      ``11`` which is a ``XI`` in Roman.
-
 ===== ======
+
+Here the progression is one of Roman numbers.
+
+The range starts at ``5``, which is a ``V`` in Roman, and ends at
+``11`` which is a ``XI`` in Roman.
+
 
 Example 5. Sequence Excel
 -------------------------
 `↑ <table-of-contents-props_>`_
 
+This example shows how the ``Text()`` shape is used to display the
+values in the sequence.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sv5| image:: ../images/layouts/sequence_values5.png
    :width: 330
 
 ===== ======
-|sv5| This example shows how the ``Text()`` shape is used to display the
-      values in the sequence.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **Excel columns** is created by:
+|sv5| This sequence example with **Excel columns** is created by:
 
       .. code:: python
 
@@ -256,35 +260,36 @@ Example 5. Sequence Excel
               interval_x=0.5,
           )
 
-      Here the progression is one of Excel column headers.
-
-      The value ranges from:
-
-      -  ``AA`` for the first value, which corresponds to column number 27
-
-      to:
-
-      - ``BE`` for the last value, which corresponds to column number 52
-
-      The values make use of letter pairs from every ``5`` th column.
-
 ===== ======
+
+Here the progression is one of Excel column headers.
+
+The value ranges from:
+
+-  ``AA`` for the first value, which corresponds to column number 27
+
+to:
+
+- ``BE`` for the last value, which corresponds to column number 52
+
+The values make use of letter pairs from every ``5`` th column.
+
 
 Example 6. Sequence Shapes - Label
 ----------------------------------
 `↑ <table-of-contents-props_>`_
 
+In this example, values in the sequence are being assigned
+to a text-based property.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sq1| image:: ../images/layouts/sequence_shape2.png
    :width: 330
 
 ===== ======
-|sq1| In this example, values in the sequence are being assigned
-      to a text-based property.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **rectangles** is created by:
+|sq1| This sequence example with **rectangles** is created by:
 
       .. code:: python
 
@@ -297,30 +302,30 @@ Example 6. Sequence Shapes - Label
               interval_x=1.2,
           )
 
-      Here the progression is one of numbers.
-
-      Each number in the sequence is assigned to the ``{{sequence}}`` keyword
-      and substituted into the text as part of the ``Rectangle`` 's label;
-      the ``$`` is just a normal character.
-
 ===== ======
+
+Here the progression is one of numbers.
+
+Each number in the sequence is assigned to the ``{{sequence}}`` keyword
+and substituted into the text as part of the ``Rectangle`` 's label;
+the ``$`` is just a normal character.
+
 
 Example 7. Sequence Shapes - Multiple
 -------------------------------------
 `↑ <table-of-contents-props_>`_
 
+In this example, values in the sequence are being assigned
+to a text-based property.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sq2| image:: ../images/layouts/sequence_shape3.png
    :width: 330
 
 ===== ======
-|sq2| In this example, values in the sequence are being assigned
-      to a text-based property.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **hexagons** and **circles** is
-      created by:
+|sq2| This sequence example with **hexagons** and **circles** is created by:
 
       .. code:: python
 
@@ -337,40 +342,41 @@ Example 7. Sequence Shapes - Multiple
               interval_x=0.5,
           )
 
-      Here the progression is one of uppercase letters (start letter is ``A``).
-
-      Note that the *letter* value is missing from the setting; this is because
-      the type of value can be inferred from the start and end values.
-
-      Each letter in the sequence is assigned to the ``{{sequence}}`` keyword and
-      so that sequence value becomes part of the ``Hexagon`` 's title text.
-
-      This example also shows how multiple shapes can be drawn at the same time
-      with a single ``Sequence`` command.
-
-      Instead of supplying a single shape, provide two or more in a list
-      (enclosed with square brackets ``[...]``).
-
-      As always the shapes are drawn in order |dash| the hexagon first and then
-      the grey circle |dash| downwards and to the right (positive intervals).
-
 ===== ======
+
+Here the progression is one of uppercase letters (start letter is ``A``).
+
+Note that the *letter* value is missing from the setting; this is because
+the type of value can be inferred from the start and end values.
+
+Each letter in the sequence is assigned to the ``{{sequence}}`` keyword and
+so that sequence value becomes part of the ``Hexagon`` 's title text.
+
+This example also shows how multiple shapes can be drawn at the same time
+with a single ``Sequence`` command.
+
+Instead of supplying a single shape, provide two or more in a list
+(enclosed with square brackets ``[...]``).
+
+As always, the shapes are drawn in order |dash| the hexagon first and then
+the grey circle |dash| downwards and to the right (positive intervals).
+
 
 Example 8. Sequence Shapes - Setting #1
 ---------------------------------------
 `↑ <table-of-contents-props_>`_
 
+In this example, values in the sequence are being assigned
+to a text-based property.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sq3| image:: ../images/layouts/sequence_shape1.png
    :width: 330
 
 ===== ======
-|sq3| In this example, values in the sequence are being assigned
-      to a text-based property.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **circles** is created by:
+|sq3| This sequence example with **circles** is created by:
 
       .. code:: python
 
@@ -382,38 +388,39 @@ Example 8. Sequence Shapes - Setting #1
               interval_y=-0.7,
           )
 
-      Here the **setting** is a *specific list of values*.
-
-      The settings items are separated by commas between the square brackets
-      from ``[`` to ``]``.
-
-      In this case, the list is a mixture of letters and numbers; which are
-      assigned as part of the ``Cirle``'s label via the ``{{sequence}}``
-      keyword.
-
-      .. NOTE::
-
-          The ``''`` (empty quotes) for the third item in the
-          ``setting`` mean that nothing is assigned to the ``{{sequence}}``
-          but that the ``Cirle`` itself is still drawn!
-
 ===== ======
+
+Here the **setting** is a *specific list of values*.
+
+The settings items are separated by commas between the square brackets
+from ``[`` to ``]``.
+
+In this case, the list is a mixture of letters and numbers; which are
+assigned as part of the ``Cirle``'s label via the ``{{sequence}}``
+keyword.
+
+.. NOTE::
+
+    The ``''`` (empty quotes) for the third item in the
+    ``setting`` mean that nothing is assigned to the ``{{sequence}}``
+    but that the ``Cirle`` itself is still drawn!
+
 
 Example 9. Sequence Shapes - Setting #2
 ---------------------------------------
 `↑ <table-of-contents-props_>`_
 
+In this example, values in the sequence are being assigned
+to a text-based property.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sq4| image:: ../images/layouts/sequence_shape4.png
    :width: 330
 
 ===== ======
-|sq4| In this example, values in the sequence are being assigned
-      to a text-based property.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **squares** is created by:
+|sq4| This sequence example with **squares** is created by:
 
       .. code:: python
 
@@ -428,28 +435,29 @@ Example 9. Sequence Shapes - Setting #2
             interval_x=0.0,
         )
 
-      Here the **setting** values are generated by a Python function called
-      ``list()`` which splits the word into a list of single letters; these
-      5 letters are assigned in turn to the ``{{sequence}}`` to use for the
-      Squares' labels.
-
 ===== ======
+
+Here the **setting** values are generated by a Python function called
+``list()`` which splits the word into a list of single letters; these
+5 letters are assigned in turn to the ``{{sequence}}`` to use for the
+Squares' labels.
+
 
 Example 10. Sequence Shapes - Intervals
 ---------------------------------------
 `↑ <table-of-contents-props_>`_
 
+In this example, values in the sequence are being assigned
+to a text-based property.
+
+The ``{{sequence}}`` keyword is replaced by the **actual** value of
+the sequence number calculated for the item when the script is run.
+
 .. |sq5| image:: ../images/layouts/sequence_shape5.png
    :width: 330
 
 ===== ======
-|sq5| In this example, values in the sequence are being assigned
-      to a text-based property.
-
-      The ``{{sequence}}`` keyword is replaced by the **actual** value of
-      the sequence number calculated for the item when the script is run.
-
-      This example with **polygons** is created by:
+|sq5| This sequence example with **polygons** is created by:
 
       .. code:: python
 
@@ -466,12 +474,12 @@ Example 10. Sequence Shapes - Intervals
             interval_x=[-0.5, 0.0, 0.4, 1.0, 2.0],
         )
 
-      Here the **setting** is a list of words; these are assigned to the
-      ``{{sequence}}`` to use for the Polygon's label.
-
-      The *interval_y* and *interval_x* properties are set as a list of
-      incremental values; these are used to position the shape at defined
-      x- and y-positions on a page. The result is to allow more flexibility
-      over where items in the sequence will be placed.
-
 ===== ======
+
+Here the **setting** is a list of words; these are assigned to the
+``{{sequence}}`` to use for the Polygon's label.
+
+The *interval_y* and *interval_x* properties are set as a list of
+incremental values; these are used to position the shape at defined
+x- and y-positions on a page. The result is to allow more flexibility
+over where items in the sequence will be placed.
