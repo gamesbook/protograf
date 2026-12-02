@@ -836,15 +836,15 @@ Supporting Commands for Cards
 The following commands are helpful in terms of increased flexibilty and
 reduced repetition when designing a deck of cards.
 
-- `group function`_
+- `The group function`_
 - `T(emplate) command`_
 - `S(election) command`_
 - `L(ookup) command`_
 
 .. _group-function:
 
-group function
---------------
+The group function
+------------------
 `↑ <table-of-contents-crddk_>`_
 
 The ``group()`` function provides a "shortcut" way to reference a set of
@@ -928,8 +928,8 @@ The full code for this example is available as
 
         FEEDBACK:: Unable to process data with this template ('Ag' is undefined)
 
-Template String Changes
-+++++++++++++++++++++++
+How templates can change strings
+++++++++++++++++++++++++++++++++
 :ref:`^ <the-template-command>`
 
 While, in general, **protograf** operates under the assumption that the data
@@ -951,19 +951,18 @@ There are a number of built-in functions available that can help with this:
 - *rstrip()* - Removes any trailing characters; a space is the default leading
   character to remove, but the *lrstrip()* can use any characters provided
 
-Template String Change Example
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Example of using a template
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 :ref:`^ <the-template-command>`
+
+This example shows the definition of a deck for some small cards, and
+illustrates using built-in functions to alter the orovided text for a card.
 
 .. |tsc| image:: images/decks/cards_text_functions.png
    :width: 330
 
 ===== ======
-|tsc| This example shows the definition of a deck for some small cards,
-      and illustrates using built-in functions to alter the orovided
-      text for a card.
-
-      .. code:: python
+|tsc| .. code:: python
 
         Create(filename='cards_lotr.pdf',
                paper="A6",
@@ -1081,10 +1080,11 @@ Here is a more complex example involving deeper knowledge of
 :doc:`Python Commands <python_commands>`; please skip it if the terminology
 or grammar makes no sense!
 
-If you had a data value containing a list of image names (say they are
-separated by commas) that need to be drawn in a line on the card, then
-you will need a function that will *split* those
-names and create a list of Image() shapes laid out in a line.
+If you had a data value containing a list of image names |dash| they might,
+for example, be separated by commas|dash| that need to be drawn in a line on
+the card, then you can create a :ref:`Python function <python-function>` that
+will *split* up those names, and use then create a list of ``Image()`` shapes
+laid out in a line.
 
 The approach could be:
 
@@ -1097,7 +1097,7 @@ The approach could be:
         for icon in all_icons:  # step through icon list
             icon_image = image(icon, x=0.5 + start, y=2)  # create Image
             icon_list.append(icon_image)  # add image to the list
-            start = start + 0.5  # increase distance for next icon
+            start = start + 0.5  # increase distance from start for next icon
         return icon_list
 
     icons = T('{{Icons}}', function=make_images)

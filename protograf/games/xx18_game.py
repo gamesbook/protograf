@@ -2985,13 +2985,17 @@ class XX18GameObject(CoreGameObject):
             case "mountains":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountains.svg")
             case "mountain-silhouette":
-                _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountain-silhouette.svg")
-                if not kwargs.get('width'):
-                    kwargs['width'] = 5
+                _file = files("protograf").joinpath(
+                    f"{XX18_RESOURCES}/mountain-silhouette.svg"
+                )
+                if not kwargs.get("width"):
+                    kwargs["width"] = 5
             case "mountain-silhouette-grey" | "mountain-silhouette-gray":
-                _file = files("protograf").joinpath(f"{XX18_RESOURCES}/mountain-silhouette-grey.svg")
-                if not kwargs.get('width'):
-                    kwargs['width'] = 5
+                _file = files("protograf").joinpath(
+                    f"{XX18_RESOURCES}/mountain-silhouette-grey.svg"
+                )
+                if not kwargs.get("width"):
+                    kwargs["width"] = 5
             case "oil":
                 _file = files("protograf").joinpath(f"{XX18_RESOURCES}/oil.svg")
             case "port":
