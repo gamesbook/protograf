@@ -1092,6 +1092,64 @@ def circle_intersections(
     return [Point(x3, y3), Point(x4, y4)]
 
 
+def circle_line_intersections(
+    centre: Point,
+    radius: float,
+    radial_angle: float,
+    offset: float,
+) -> list[tuple[float, float]]:
+    """Calculate intersection points on a circle from line parallel to radius
+
+    Args:
+        centre (Point): circle centre coordinates (x, y)
+        radius (float): circle radius
+        radial_angle (float): radial angle in degrees
+        offset (float): perpendicular distance of parallel line
+
+    Returns:
+        list: intersection Points (0, 1, or 2 points)
+
+    Notes:
+        Coordinates assume a top-left origin (x->right, y->down)
+
+    Doc Test:
+
+    >>> points = circle_line_intersections(Point(200,150), 100, 45, 60)
+    >>> print("Intersection point 0:", points[0])
+    Intersection point 0: Point(x=214.14213562373095, y=248.99494936611666)
+    >>> print("Intersection point 1:", points[1])
+    Intersection point 1: Point(x=101.00505063388334, y=135.85786437626905)
+    >>> points = circle_line_intersections(Point(200,150), 100, 45, 600)
+    >>> print("Intersection points:", points)  # no intersects
+    Intersection points: []
+    """
+    # does line miss circle completely?
+    if abs(offset) > radius:
+        return []
+    # setup calculation inputs
+    cx, cy = centre.x, centre.y
+    theta = math.radians(radial_angle)
+    # unit vector along radial direction
+    dx = math.cos(theta)
+    dy = math.sin(theta)
+    # unit vector perpendicular to radial direction (ninety degrees clockwise)
+    nx = -dy
+    ny = dx
+    # closest point on parallel line to circle centre
+    px = cx + offset * nx
+    py = cy + offset * ny
+    # tangent case (1 intersection point)
+    if math.isclose(abs(offset), radius, rel_tol=1e-9):
+        return [Point(px, py)]
+    # distance from closest point to circle's edge along parallel line
+    half_chord = math.sqrt(radius**2 - offset**2)
+    # determine points
+    p1 = Point(px + half_chord * dx, py + half_chord * dy)
+    p2 = Point(px - half_chord * dx, py - half_chord * dy)
+
+    return [p1, p2]
+
+
 def circle_chord_endpoints(
     centre: Point, radius: float, start: Point, chord: float
 ) -> tuple:
@@ -1711,7 +1769,7 @@ def rectangle_vertices(
 
     >>> bl, br = rectangle_vertices(Point(10, 20), Point(60, 20), 30, 0, "top")
     >>> print(f"Bottom-Left: {bl}, Bottom-Right: {br}")
-    Bottom-Left: (10.0, 50.0), Bottom-Right: (60.0, 50.0)
+    Bottom-Left: Point(x=10.0, y=50.0), Bottom-Right: Point(x=60.0, y=50.0)
     >>> bl, br = rectangle_vertices((50, 100), (50, 50), 30, 90, "top")
     >>> print(f"Bottom-Left: ({bl[0]:.1f}, {bl[1]:.1f}), Bottom-Right: ({br[0]:.1f}, {br[1]:.1f})")
     Bottom-Left: (80.0, 100.0), Bottom-Right: (80.0, 50.0)

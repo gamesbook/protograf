@@ -588,7 +588,9 @@ class BaseCanvas:
         self.radii_wave_height = self.defaults.get("radii_wave_height", 0.0)
         # ---- stripes (circle, hex, rect)
         self.stripes = self.defaults.get("stripes", 0)
-        self.stripes_directions = self.defaults.get("stripes_directions", "n")
+        self.stripes_directions = self.defaults.get(
+            "stripes_directions", "n"
+        )  # compass for hex; angle for circle
         self.stripes_fill = self.defaults.get("stripes_fill", self.fill)
         self.stripes_flush = self.defaults.get("stripes_flush", False)
         self.stripes_stroke = self.defaults.get("stripes_stroke", self.stroke)
@@ -605,6 +607,22 @@ class BaseCanvas:
         self.stripes_buffer = self.defaults.get("stripes_buffer", None)
         self.stripes_dotted = self.defaults.get("stripes_dotted", self.dotted)
         self.stripes_dashed = self.defaults.get("stripes_dashed", self.dashed)
+        # ---- strip (circle)
+        self.strip_fill = self.defaults.get("strip_fill", self.fill)
+        self.strip_stroke = self.defaults.get("strip_stroke", self.stroke)
+        self.strip_stroke_width = self.defaults.get(
+            "strip_stroke_width", self.stroke_width
+        )
+        self.strip_transparency = self.defaults.get(
+            "strip_transparency", 1
+        )  # NOT transparent
+        self.strip_stroke_transparency = self.defaults.get(
+            "strip_stroke_transparency", 1.0
+        )  # NOT transparent
+        self.strip_breadth = self.defaults.get("strip_breadth", None)
+        self.strip_angle = self.defaults.get("strip_angle", 0)
+        self.strip_dotted = self.defaults.get("strip_dotted", self.dotted)
+        self.strip_dashed = self.defaults.get("strip_dashed", self.dashed)
         # ---- petals - circle
         self.nested = self.defaults.get("nested", None)
         self.petals = self.defaults.get("petals", 0)
@@ -1417,7 +1435,7 @@ class BaseShape:
         self.stripes = self.kw_int(kwargs.get("stripes", base.stripes))
         self.stripes_directions = kwargs.get(
             "stripes_directions", base.stripes_directions
-        )
+        )  # compass for hex; angle for circle
         self.stripes_flush = kwargs.get("stripes_flush", base.stripes_flush)
         self.stripes_fill = kwargs.get("stripes_fill", base.fill)
         self.stripes_transparency = self.kw_float(
@@ -1436,6 +1454,24 @@ class BaseShape:
         self.stripes_buffer = kwargs.get("stripes_buffer", base.stripes_buffer)
         self.stripes_dotted = kwargs.get("stripes_dotted", base.dotted)
         self.stripes_dashed = kwargs.get("stripes_dashed", self.dashed)
+        # ---- strip (circle)
+        self.strip_fill = kwargs.get("strip_fill", base.fill)
+        self.strip_transparency = self.kw_float(
+            kwargs.get("strip_transparency"), base.strip_transparency
+        )
+        self.strip_stroke = kwargs.get(
+            "strip_stroke", kwargs.get("strip_fill", base.stroke)
+        )
+        self.strip_stroke_width = self.kw_float(
+            kwargs.get("strip_stroke_width", base.strip_stroke_width)
+        )
+        self.strip_stroke_transparency = self.kw_float(
+            kwargs.get("strip_stroke_transparency"), base.strip_stroke_transparency
+        )
+        self.strip_breadth = kwargs.get("strip_breadth", base.strip_breadth)
+        self.strip_angle = self.kw_float(kwargs.get("strip_buffer", base.strip_buffer))
+        self.strip_dotted = kwargs.get("strip_dotted", base.dotted)
+        self.strip_dashed = kwargs.get("strip_dashed", self.dashed)
         # ---- petals (circle)
         self.nested = kwargs.get("nested", base.nested)
         self.petals = self.kw_int(kwargs.get("petals", base.petals), "petals")
