@@ -620,7 +620,8 @@ class BaseCanvas:
             "strip_stroke_transparency", 1.0
         )  # NOT transparent
         self.strip_breadth = self.defaults.get("strip_breadth", None)
-        self.strip_angle = self.defaults.get("strip_angle", 0)
+        self.strip_angles = self.defaults.get("strip_angles", [])
+        self.strip_ends = self.defaults.get("strip_ends", None)
         self.strip_dotted = self.defaults.get("strip_dotted", self.dotted)
         self.strip_dashed = self.defaults.get("strip_dashed", self.dashed)
         # ---- petals - circle
@@ -1469,7 +1470,8 @@ class BaseShape:
             kwargs.get("strip_stroke_transparency"), base.strip_stroke_transparency
         )
         self.strip_breadth = kwargs.get("strip_breadth", base.strip_breadth)
-        self.strip_angle = self.kw_float(kwargs.get("strip_buffer", base.strip_buffer))
+        self.strip_angles = kwargs.get("strip_angles", base.strip_angles)
+        self.strip_ends = kwargs.get("strip_ends", base.strip_ends)
         self.strip_dotted = kwargs.get("strip_dotted", base.dotted)
         self.strip_dashed = kwargs.get("strip_dashed", self.dashed)
         # ---- petals (circle)

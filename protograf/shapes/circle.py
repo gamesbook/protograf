@@ -739,6 +739,76 @@ class CircleShape(BaseShape):
                 )
             angle += slice_angle
 
+    def draw_strip(
+        self,
+        cnv,
+        ID: int,
+        centre: Point,
+        radius: float,
+        angles: list,
+        breadth: float = 0.0,
+    ):
+        """Draw rectangular area(s) connecting two opposite sides of the Circle.
+
+        Args:
+            ID: unique ID
+            breadth: height of the rectangular area
+            angles: list of angles for rotation of the area
+        """
+        # ---- strip angles
+        if isinstance(angles, list):
+            for angle in angles:
+                if not isinstance(angle, (int, float)):
+                    feedback(
+                        "Each value in the Circle strip list must be an angle;",
+                        f' not "{angle}"',
+                        True,
+                    )
+                points_above = geoms.circle_line_intersections(
+                    centre, radius, angle, breadth
+                )
+                points_below = geoms.circle_line_intersections(
+                    centre, radius, angle, -breadth
+                )
+                if not points_above or not points_below:
+                    feedback(
+                        "The breadth value must be smaller than the Circle's radius!",
+                        True,
+                    )
+                # breakpoint()
+                # print(points_above)
+                # print(points_below)
+                # draw_line(cnv, start=points_above[0], end=points_below[0])
+                # draw_line(cnv, start=points_above[1], end=points_below[1])
+                curve_angle_right = geoms.circle_angle_between_points(
+                    end=points_above[0], start=points_below[0], centre=centre
+                )
+                curve_angle_left = geoms.circle_angle_between_points(
+                    start=points_above[1], end=points_below[1], centre=centre
+                )
+
+                draw_line(cnv, start=points_above[0], end=points_above[1])
+                cnv.draw_sector(
+                    centre, points_above[0], curve_angle_right, fullSector=False
+                )
+                draw_line(cnv, start=points_below[0], end=points_below[1])
+                cnv.draw_sector(
+                    centre, points_below[1], curve_angle_left, fullSector=False
+                )
+
+            # ---- draw strip
+            self.set_canvas_props(
+                index=ID,
+                fill=self.strip_fill,
+                stroke=self.strip_stroke,
+                stroke_width=self.strip_stroke_width,
+                stroke_transparency=self.strip_transparency,
+                # fill_transparency=self.strip_fill_transparency,
+                stroke_ends=self.strip_ends,
+                dashed=self.strip_dashed,
+                dotted=self.strip_dotted,
+            )
+
     def draw(self, cnv=None, off_x=0, off_y=0, ID=None, **kwargs):
         """Draw circle on a given canvas."""
         kwargs = self.kwargs | kwargs
@@ -808,6 +878,7 @@ class CircleShape(BaseShape):
             "base",
             "nested",
             "slices",
+            "strip",
             "hatches",
             "radii",
             "radii_shapes",
@@ -852,6 +923,17 @@ class CircleShape(BaseShape):
                         Point(self.x_c, self.y_c),
                         self._u.radius,
                         rotation=kwargs["rotation"],
+                    )
+            if item == "strip":
+                # ---- * draw strip
+                if self.strip_breadth:
+                    self.draw_strip(
+                        cnv,
+                        ID,
+                        Point(self.x_c, self.y_c),
+                        self._u.radius,
+                        self.strip_angles,
+                        self.strip_breadth * globals.units,
                     )
             if item == "hatches":
                 # ---- * draw hatches
