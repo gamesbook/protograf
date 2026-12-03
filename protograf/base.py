@@ -610,6 +610,9 @@ class BaseCanvas:
         # ---- strip (circle)
         self.strip_fill = self.defaults.get("strip_fill", self.fill)
         self.strip_stroke = self.defaults.get("strip_stroke", self.stroke)
+        self.strip_fill_stroke = self.defaults.get(
+            "strip_fill_stroke", self.fill_stroke
+        )
         self.strip_stroke_width = self.defaults.get(
             "strip_stroke_width", self.stroke_width
         )
@@ -620,7 +623,7 @@ class BaseCanvas:
             "strip_stroke_transparency", 1.0
         )  # NOT transparent
         self.strip_breadth = self.defaults.get("strip_breadth", None)
-        self.strip_angles = self.defaults.get("strip_angles", [])
+        self.strip_angles = self.defaults.get("strip_angles", [0])  # horizontal strip
         self.strip_ends = self.defaults.get("strip_ends", None)
         self.strip_dotted = self.defaults.get("strip_dotted", self.dotted)
         self.strip_dashed = self.defaults.get("strip_dashed", self.dashed)
@@ -1457,14 +1460,18 @@ class BaseShape:
         self.stripes_dashed = kwargs.get("stripes_dashed", self.dashed)
         # ---- strip (circle)
         self.strip_fill = kwargs.get("strip_fill", base.fill)
-        self.strip_transparency = self.kw_float(
-            kwargs.get("strip_transparency"), base.strip_transparency
-        )
+        self.strip_fill_stroke = kwargs.get("strip_fill_stroke", base.fill_stroke)
         self.strip_stroke = kwargs.get(
             "strip_stroke", kwargs.get("strip_fill", base.stroke)
         )
+        if self.strip_fill_stroke:
+            self.strip_stroke = self.strip_fill_stroke
+            self.strip_fill = self.strip_fill_stroke
         self.strip_stroke_width = self.kw_float(
             kwargs.get("strip_stroke_width", base.strip_stroke_width)
+        )
+        self.strip_transparency = self.kw_float(
+            kwargs.get("strip_transparency"), base.strip_transparency
         )
         self.strip_stroke_transparency = self.kw_float(
             kwargs.get("strip_stroke_transparency"), base.strip_stroke_transparency

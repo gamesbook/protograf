@@ -752,62 +752,62 @@ class CircleShape(BaseShape):
 
         Args:
             ID: unique ID
-            breadth: height of the rectangular area
+            breadth: height of the "rectangular" area
             angles: list of angles for rotation of the area
         """
+        _angles = tools.sequence_split(angles, to_float=True, to_int=False)
         # ---- strip angles
-        if isinstance(angles, list):
-            for angle in angles:
+        if isinstance(_angles, list):
+            for angle in _angles:
                 if not isinstance(angle, (int, float)):
                     feedback(
                         "Each value in the Circle strip list must be an angle;",
                         f' not "{angle}"',
                         True,
                     )
-                points_above = geoms.circle_line_intersections(
-                    centre, radius, angle, breadth
+                pts_above = geoms.circle_line_intersections(
+                    centre, radius, -angle, -breadth  # reverse angle?
                 )
-                points_below = geoms.circle_line_intersections(
-                    centre, radius, angle, -breadth
+                pts_below = geoms.circle_line_intersections(
+                    centre, radius, -angle, breadth  # reverse angle?
                 )
-                if not points_above or not points_below:
+                if len(pts_above) < 2 or len(pts_below) < 2:
                     feedback(
                         "The breadth value must be smaller than the Circle's radius!",
                         True,
                     )
-                # breakpoint()
-                # print(points_above)
-                # print(points_below)
-                # draw_line(cnv, start=points_above[0], end=points_below[0])
-                # draw_line(cnv, start=points_above[1], end=points_below[1])
-                curve_angle_right = geoms.circle_angle_between_points(
-                    end=points_above[0], start=points_below[0], centre=centre
+                points_above = pts_above
+                points_below = [pts_below[1], pts_below[0]]
+                curve_angle_left = 360 - geoms.circle_angle_between_points(
+                    start=points_above[1], end=points_below[0], centre=centre
                 )
-                curve_angle_left = geoms.circle_angle_between_points(
-                    start=points_above[1], end=points_below[1], centre=centre
+                curve_angle_right = 360 - geoms.circle_angle_between_points(
+                    start=points_below[1], end=points_above[0], centre=centre
                 )
-
+                # print('*** above==', points_above)
+                # print('*** below==', points_below)
+                # print('*** curve_angle_left==', curve_angle_left)
+                # print('*** curve_angle_right==', curve_angle_right)
                 draw_line(cnv, start=points_above[0], end=points_above[1])
                 cnv.draw_sector(
-                    centre, points_above[0], curve_angle_right, fullSector=False
+                    centre, points_above[1], curve_angle_left, fullSector=False
                 )
                 draw_line(cnv, start=points_below[0], end=points_below[1])
                 cnv.draw_sector(
-                    centre, points_below[1], curve_angle_left, fullSector=False
+                    centre, points_below[1], curve_angle_right, fullSector=False
                 )
-
-            # ---- draw strip
-            self.set_canvas_props(
-                index=ID,
-                fill=self.strip_fill,
-                stroke=self.strip_stroke,
-                stroke_width=self.strip_stroke_width,
-                stroke_transparency=self.strip_transparency,
-                # fill_transparency=self.strip_fill_transparency,
-                stroke_ends=self.strip_ends,
-                dashed=self.strip_dashed,
-                dotted=self.strip_dotted,
-            )
+                # ---- close and draw strip
+                self.set_canvas_props(
+                    index=ID,
+                    fill=self.strip_fill,
+                    stroke=self.strip_stroke,
+                    stroke_width=self.strip_stroke_width,
+                    stroke_transparency=self.strip_stroke_transparency,
+                    transparency=self.strip_transparency,
+                    stroke_ends=self.strip_ends,
+                    dashed=self.strip_dashed,
+                    dotted=self.strip_dotted,
+                )
 
     def draw(self, cnv=None, off_x=0, off_y=0, ID=None, **kwargs):
         """Draw circle on a given canvas."""

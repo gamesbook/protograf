@@ -4576,6 +4576,7 @@ ways that it can be customised.
 - `Petals: sun <circlePetalsSun_>`_
 - `Slices <circleSlices_>`_
 - `Nested <circleNested_>`_
+- `Strip <circleStrip_>`_
 - `Ordering of Properties <circleOrder_>`_
 
 .. _circleCross:
@@ -5162,6 +5163,66 @@ of ``0.75`` corresponds to a nested circle with a radius of ``6`` cm.
   control over such features, rather use the *centre_shape* property
   instead, as this will permit construction of a circle with
   any/all properties being set.
+
+
+.. _circleStrip:
+
+Strip
+-----
+`^ <circleIndex_>`_
+
+The *strip* property enables the drawing of one or more "bands" of a given
+size to be drawn across the centre of the Circle between its edges.
+
+.. |cp1| image:: images/custom/circle/circle_strip.png
+   :width: 330
+
+===== ======
+|cp1| This example shows Circles constructed using the commands:
+
+      .. code:: python
+
+        Circle(
+           cx=1, cy=1.2,
+           radius=1.1,
+           strip_breadth=0.25,
+           )
+        Circle(
+           cx=3, cy=3,
+           radius=1.1,
+           fill="navy",
+           strip_angles=[0, 90],
+           strip_breadth=0.25,
+           strip_fill="gold",
+           strip_stroke="black",
+           )
+        Circle(
+           cx=1, cy=5,
+           radius=1.1,
+           strip_angles='35, 85',
+           strip_breadth=0.25,
+           strip_fill_stroke="red",
+           strip_transparency=50,
+           )
+
+===== ======
+
+The *strip_breadth* is the key property that must be set to activate this;
+the value representing the size of the strip.
+
+The top circle shows a strip of breadth ``0.25`` cm, created with default fill
+of ``white`` and default stroke of ``black``.  The strip is drawn, by default,
+horzontally across the circle.
+
+The middle circle shows strips of breadth ``0.25`` cm, created with fill of
+``gold``.  The circle itself is filled wih a ``navy`` blue.  Setting values
+for the *strip_angles* property indicates the directions in which strips
+should be drawn |dash| angles being measure counter-clockwise from East.
+
+The lower circle shows strips of breadth ``0.25`` cm, created with fill of
+``red``.  Because the *strip_transparency* property is set to 50%, the one
+strip is visible below the other. In this example, the *strip_angles* property
+is given as a comma-delimted string containing angle values.
 
 
 .. _circleOrder:
