@@ -769,6 +769,64 @@ class XX18GameObject(CoreGameObject):
                 )
         return _locations
 
+    def city_rotation(self, city: str = None) -> tuple:
+        """Extract city size and rotation from a string.
+
+        Args:
+            city (str): a shortcut name starting with 'city'
+
+        Returns:
+            tuple (int, float): city size and rotation
+        """
+        if not city:
+            return 0, 0.0
+        if not isinstance(city, str) or not city.startswith("city"):
+            feedback(f'Cannot evaluate "{city}" as a city.', True, True)
+        if "x" in city:
+            _, spec = city.split("x")
+        else:
+            return 1, 0.0
+        try:
+            count = int(spec)
+            return count, 0.0
+        except ValueError:
+            pass
+        if "2" not in spec:
+            feedback(f'Cannot rotate a "{city}"', True, True)
+        # ---- rotation via compass for #2 city
+        rotation = 0.0
+        if self.orientation == HexOrientationName.POINTY.value:
+            if "ne" in spec:
+                rotation = 60.0
+            elif "se" in spec:
+                rotation = 270.0
+            elif "sw" in spec:
+                rotation = 240.0
+            elif "nw" in spec:
+                rotation = 120.0
+            elif "e" in spec:
+                rotation = 0.0
+            elif "w" in spec:
+                rotation = 180.0
+            else:
+                feedback(f'Invalid city rotation direction: "{city}".', True, True)
+        elif self.orientation == HexOrientationName.FLAT.value:
+            if "ne" in spec:
+                rotation = 60.0
+            elif "se" in spec:
+                rotation = 330.0
+            elif "sw" in spec:
+                rotation = 240.0
+            elif "nw" in spec:
+                rotation = 150.0
+            elif "n" in spec:
+                rotation = 90.0
+            elif "s" in spec:
+                rotation = 270.0
+            else:
+                feedback(f'Invalid city rotation direction: "{city}".', True, True)
+        return 2, rotation
+
     def feature_position(
         self, position: tuple | str = None, hexagon: str = None
     ) -> tuple:
@@ -915,16 +973,14 @@ class XX18GameObject(CoreGameObject):
                     color=flabel,
                     **kwargs,
                 )
-            case "city" | "cityx1" | "cityx2" | "cityx2v" | "cityx3" | "cityx4":
+            # case "city" | "cityx1" | "cityx2" | "cityx2v" | "cityx3" | "cityx4":
+            case str(feature_type) if feature_type.startswith("city"):
+                rotation = None
                 if "x" in ftype:
                     _, count = ftype.split("x")
                 else:
                     count = 1
-                if "x2v" in ftype:
-                    rotation = 90
-                    count = 2
-                else:
-                    rotation = None
+                count, rotation = self.city_rotation(ftype)
                 self.city(
                     location=fhexagon,
                     label=flabel,
@@ -2145,7 +2201,7 @@ class XX18GameObject(CoreGameObject):
                         cxy=ccentre,
                         **{**kwargs, **lwargs, **cwargs},
                     )
-                # ---- city 1
+                # ---- city 2
                 case 2:
                     ccentre = geo
                     cw = Point(ccentre.centre.x - _radius, ccentre.centre.y)
