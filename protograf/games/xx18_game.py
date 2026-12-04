@@ -799,7 +799,7 @@ class XX18GameObject(CoreGameObject):
             if "ne" in spec:
                 rotation = 60.0
             elif "se" in spec:
-                rotation = 270.0
+                rotation = 300.0
             elif "sw" in spec:
                 rotation = 240.0
             elif "nw" in spec:
@@ -808,6 +808,8 @@ class XX18GameObject(CoreGameObject):
                 rotation = 0.0
             elif "w" in spec:
                 rotation = 180.0
+            elif "v" in spec:
+                rotation = 90.0
             else:
                 feedback(f'Invalid city rotation direction: "{city}".', True, True)
         elif self.orientation == HexOrientationName.FLAT.value:
@@ -823,6 +825,8 @@ class XX18GameObject(CoreGameObject):
                 rotation = 90.0
             elif "s" in spec:
                 rotation = 270.0
+            elif "v" in spec:
+                rotation = 90.0
             else:
                 feedback(f'Invalid city rotation direction: "{city}".', True, True)
         return 2, rotation
@@ -891,7 +895,15 @@ class XX18GameObject(CoreGameObject):
               It is possible for start end hex to be the same
 
         """
+
         # ---- validate input
+        def is_city(name: str) -> bool:
+            if not isinstance(name, str):
+                return False
+            if len(name) >= 4 and name[:4] == "city":
+                return True
+            return False
+
         if not feature:
             return []
         if feature is not None and not isinstance(feature, (tuple, list)):
@@ -911,10 +923,15 @@ class XX18GameObject(CoreGameObject):
         # ---- feature property values
         kwargs = {}
         ftype = feature[1]
+        if ftype == "cityx2ne":
+            breakpoint()
+            is_city(ftype)
+
         if (
             ftype not in XX18_FEATURE_SET
             and not isinstance(ftype, BaseShape)
             and not callable(ftype)
+            and not is_city(ftype)
         ):
             feedback(
                 f"The feature '{ftype}' is not available for an XX18Game; "
@@ -2203,23 +2220,18 @@ class XX18GameObject(CoreGameObject):
                     )
                 # ---- city 2
                 case 2:
-                    ccentre = geo
-                    cw = Point(ccentre.centre.x - _radius, ccentre.centre.y)
-                    ce = Point(ccentre.centre.x + _radius, ccentre.centre.y)
+                    cw = Point(ccentre.x - _radius, ccentre.y)
+                    ce = Point(ccentre.x + _radius, ccentre.y)
                     if rotation:
                         _rotation = tools.as_float(rotation, "town rotation")
-                        cw = geoms.rotate_point_around_point(
-                            cw, ccentre.centre, _rotation
-                        )
-                        ce = geoms.rotate_point_around_point(
-                            ce, ccentre.centre, _rotation
-                        )
+                        cw = geoms.rotate_point_around_point(cw, ccentre, _rotation)
+                        ce = geoms.rotate_point_around_point(ce, ccentre, _rotation)
                     else:
                         _rotation = 0.0
                     Rectangle(
                         height=city_diameter,
                         width=city_diameter,
-                        cxy=ccentre.centre,
+                        cxy=ccentre,
                         fill=self.xxs["XX18_CITY_BACKGROUND_FILL"],
                         stroke="black",
                         stroke_width=self.stroke_width_xx,

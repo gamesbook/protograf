@@ -639,32 +639,30 @@ Feature #1. City
       .. code:: python
 
         ('A1', 'city'),
-        ('A3', 'city', None, 'Arkwright', 'above'),
-        ('A5', 'city', (180, 0.4), 'Aylish', 'right'),
+        ('A3', 'city', None, 'Arkwright'),
+        ('A5', 'city', (180, .4), 'Aylish', 'right'),
+        ('A5', 'revenue', (240, .6), '20'),
 
         ('B2', 'cityx2', None, 'Baroque'),
         ('B4', 'cityx3', None, 'Blau'),
         ('B6', 'cityx4', None, 'Branth'),
 
-        ('C1', 'city', None, 'Cantile', 'b',
-            [image('images/Panama_Canal_Railway.svg')]),
-        ('C3', 'city', None, 'Colwa', 'below',
-            [circle(fill='aqua', label='6', radius=0.7)]),
-        ('C5', 'city', None, 'Cuwate', 'above',
-            [text('8', font_name='Times-Bold', font_size=24)]),
-
-        ('D2', 'cityx2v', None, 'Darpa'),
-
-        ('D4', 'cityx3', None, 'Delroux', 'b',
+        ('C1', 'cityx2v', None, 'Cantile'),
+        ('C3', 'cityx2se', (330, .4), 'Cuwate'),
+        ('C5', 'cityx3', None, 'Colwa', 'b',
             [
               image('images/Jinchu_Railway.svg'),
               image('images/Panama_Canal_Railway.svg'),
-              circle(fill='orange', label='6')
+              circle(fill="orange", label='6')
             ]
         ),
 
-        ('D6', 'city', None, 'Domrus'),
-        ('D6', 'revenue',  (240, 0.6), '20'),
+        ('D2', 'city', None, 'Darpa', 'b',
+            [image('images/Panama_Canal_Railway.svg')]),
+        ('D4', 'city', None, 'Delroux', 'below',
+            [circle(fill="aqua", label="6", radius=0.7)]),
+        ('D6', 'city', None, 'Domrus', 'above',
+            [text("8", font_name='Times-Bold', font_size=24)]),
 
 ===== ======
 
@@ -681,17 +679,22 @@ for ``A3`` and ``A5``.
 
 A city can also be comprised of multiple circles; the feature name for
 this includes an ``x`` followed by the number of circles; for example,
-the cities in ``B2``, ``B4`` and ``B6``.  An additional option for a
-size "2" city is to display it vertically, as can be seen in ``D2``,
-by adding a ``v`` at the end.
+the cities in ``B2``, ``B4`` and ``B6``.
+
+An additional option for a size "2" city is to display it vertically, as
+can be seen in ``C1``, by adding a ``v`` at the end.  This size city can
+also be rotated in one of the compass directions aligned to a hex edge;
+as can be seen in ``C3``.  The city can also be shifted in its position,
+by setting values for the ``(direction, distance)``.
 
 Adding shapes to be displayed inside the city's circle is also possible.
-This is shown for ``C1``, ``C3`` and ``C5``, each of which have a
+This is shown for ``D2``, ``D4`` and ``D6``, each of which have a
 different :ref:`kind of shape <shape-index>` embedded.
 
 Multiple shapes can be added to a city comprised of multiple circles;
 the features should be in a list i.e. enclosed in square brackets
 ``[ ... ]``, and will appear on the city circles in clockwise order.
+This can be seen in the ``C5`` city.
 
 
 Feature #2. Town and Mountain

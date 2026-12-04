@@ -89,21 +89,15 @@ xgfc = XX18Game(
         ('A1', 'city'),
         ('A3', 'city', None, 'Arkwright'),
         ('A5', 'city', (180, .4), 'Aylish', 'right'),
+        ('A5', 'revenue', (240, .6), '20'),
 
         ('B2', 'cityx2', None, 'Baroque'),
         ('B4', 'cityx3', None, 'Blau'),
         ('B6', 'cityx4', None, 'Branth'),
 
-        ('C1', 'city', None, 'Cantile', 'b',
-            [image('images/Panama_Canal_Railway.svg')]),
-        ('C3', 'city', None, 'Colwa', 'below',
-            [circle(fill="aqua", label="6", radius=0.7)]),
-        ('C5', 'city', None, 'Cuwate', 'above',
-            [text("8", font_name='Times-Bold', font_size=24)]),
-
-        ('D2', 'cityx2v', None, 'Darpa'),
-
-        ('D4', 'cityx3', None, 'Delroux', 'b',
+        ('C1', 'cityx2v', None, 'Cantile'),
+        ('C3', 'cityx2se', (330, .4), 'Cuwate'),
+        ('C5', 'cityx3', None, 'Colwa', 'b',
             [
               image('images/Jinchu_Railway.svg'),
               image('images/Panama_Canal_Railway.svg'),
@@ -111,8 +105,12 @@ xgfc = XX18Game(
             ]
         ),
 
-        ('D6', 'city', None, 'Domrus', 'above'),
-        ('D6', 'revenue',  (120, .6), '20'),
+        ('D2', 'city', None, 'Darpa', 'b',
+            [image('images/Panama_Canal_Railway.svg')]),
+        ('D4', 'city', None, 'Delroux', 'below',
+            [circle(fill="aqua", label="6", radius=0.7)]),
+        ('D6', 'city', None, 'Domrus', 'above',
+            [text("8", font_name='Times-Bold', font_size=24)]),
     ]
 )
 XX18State(board=xgfc)
