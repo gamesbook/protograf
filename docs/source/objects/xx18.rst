@@ -34,7 +34,7 @@ will also help with understanding how an 18xx game board is created and used.
 
 - `XX18Market Command`_
 
-    -  `18xx Stock Markets`_
+    - `18xx Stock Markets`_
     - `XX18Market Summary`_
     - `XX18Market Properties`_
     - `XX18Market Values`_

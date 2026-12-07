@@ -186,6 +186,7 @@ def is_point_on_line(
     """Check if point C is on the finite line defined by points A and B.
 
     Doc Test:
+
     >>> point_a = Point(1, 2)
     >>> point_b = Point(4, 8)
     >>> point_c = Point(2, 4)
@@ -380,23 +381,23 @@ def point_on_ellipse(
 ) -> Point:
     """Calculate Point on circumference of an ellipse at a specific angle in degrees
 
-        Args:
-            point_center: the (x, y) coordinates of the ellipse centre
-            angle: the rotation angle in degrees (anti-clockwise from x-axis baseline)
-            height: length of ellipse vertical axis
-            width: length of ellipse horizontal axis
-    R,
-        Doc Test:
+    Args:
+        point_center: the (x, y) coordinates of the ellipse centre
+        angle: the rotation angle in degrees (anti-clockwise from x-axis baseline)
+        height: length of ellipse vertical axis
+        width: length of ellipse horizontal axis
 
-        >>> P = Point(3, 4)
-        >>> T = 30.0
-        >>> H = 4.0
-        >>> W = 10.0
-        >>> R = point_on_ellipse(P, T, H, W)
-        >>> round(R.x, 4)
-        5.8475
-        >>> round(R.y, 4)
-        5.644
+    Doc Test:
+
+    >>> P = Point(3, 4)
+    >>> T = 30.0
+    >>> H = 4.0
+    >>> W = 10.0
+    >>> R = point_on_ellipse(P, T, H, W)
+    >>> round(R.x, 4)
+    5.8475
+    >>> round(R.y, 4)
+    5.644
     """
     try:
         h2 = float(height / 2.0)
@@ -452,6 +453,7 @@ def point_beyond_line(point_start: Point, point_end: Point, distance: float) -> 
          Point: coordinates of the extended point (x3, y3)
 
     Doc Test:
+
     >>> point1 = Point(0, 0)
     >>> point2 = Point(3, 4)
     >>> point_beyond_line(point1, point2, 10)
@@ -499,6 +501,7 @@ def point_in_direction(
         Point: coordinates of the third point (x3, y3).
 
     Doc Test:
+
     >>> point1 = Point(1, 2)
     >>> point2 = Point(4, 6)
     >>> point_in_direction(point1, point2)
@@ -530,6 +533,7 @@ def point_from_angle(start: Point, length: float, angle: float) -> Point:
         Operates in the Euclidian plane
 
     Doc Test:
+
     >>> # angle anti-clockwise around circle from 0 degrees at East
     >>> point_from_angle(Point(0, 0), 1, 0)
     Point(x=1.0, y=0.0)
@@ -557,6 +561,75 @@ def point_from_angle(start: Point, length: float, angle: float) -> Point:
     theta = math.radians(angle)
     x1, y1 = start.x + length * math.cos(theta), start.y + length * math.sin(theta)
     return Point(round_tiny_float(x1), round_tiny_float(y1))
+
+
+def point_at_arc_fraction(
+    centre: Point, start: Point, end: Point, arc_fraction: float, clockwise: bool = True
+) -> Point:
+    """Calculates a new Point on a circle given an arc length fraction.
+
+    Args:
+        centre: coordinates of the circle's centre
+        start: coordinates of the starting point on the circle
+        end: coordinates of the ending point on the circle
+        arc_fraction: fraction of arc between starting and ending points
+        clockwise: direction along the circle (True for CW, False for CCW)
+
+    Returns:
+        Point: new point's coordinates
+
+    Source:
+        Google AI!
+
+    Notes:
+        * Uses top-left origin coordinate system (+x right, +y down).
+
+    Doc Test:
+
+    >>> centre = Point(100, 100)
+    >>> start_pt = Point(150, 100)  # Rightmost point (radius = 50, angle = 0)
+    >>> end_pt = Point(50, 100)
+    >>> fraction = 0.5
+    >>> result = point_at_arc_fraction(centre, start_pt, end_pt, fraction, clockwise=True)
+    >>> assert result == Point(100.00, 150.00)
+    """
+    # ---- get point values
+    cx, cy = centre.x, centre.y
+    x0, y0 = start.x, start.y
+    x1, y1 = end.x, end.y
+
+    # 0. Calculate radius from centre to starting point
+    dx = x0 - cx
+    dy = y0 - cy
+    radius = math.hypot(dx, dy)
+
+    if radius == 0:
+        raise ValueError("Starting point cannot be the same as the circle centre.")
+
+    # 1. Calculate arc_length
+    chord = math.hypot(x1 - x0, y1 - y0)  # straight-line chord length
+    cos_theta = max(-1.0, min(1.0, 1.0 - (chord**2) / (2 * radius**2)))
+    theta = math.acos(cos_theta)  # central angle using the Law of Cosines
+    arc_length_minor = radius * theta
+    arc_length = arc_fraction * arc_length_minor
+
+    # 2. Find starting angle in radians (atan2 handles top-left origin naturally)
+    start_angle = math.atan2(dy, dx)
+
+    # 3. Convert arc length to angular displacement (theta = s / r)
+    delta_angle = arc_length / radius
+
+    # 4. Apply direction (+ is clockwise in a top-left y-down coordinate system)
+    if clockwise:
+        new_angle = start_angle + delta_angle
+    else:
+        new_angle = start_angle - delta_angle
+
+    # 5. Convert polar coordinates back to Cartesian (x, y)
+    xn = cx + radius * math.cos(new_angle)
+    yn = cy + radius * math.sin(new_angle)
+
+    return Point(xn, yn)
 
 
 def angles_from_points(first: Point, second: Point) -> tuple:
@@ -1227,8 +1300,8 @@ def circle_to_chord(radius: float, chord: float) -> float:
         float:
             distance between centre of a chord and the diameter
 
-
     Doc Test:
+
     >>> circle_to_chord(15.0, 24.0)
     6.0
     """
@@ -1499,6 +1572,7 @@ def hexgrid_alphanumeric(
         tuple[str, int]: diagonal letter and the 1-based position of the row
 
     Doc Test:
+
     >>> grid = {1: [[1, 5]], 2: [[2, 5], [1, 4], [1, 3]], 3: [[3, 5], [2, 4], [2, 3], [1, 2], [1, 1]], 4: [[4, 5], [3, 4], [3, 3], [2, 2], [2, 1]], 5: [[5, 5], [4, 4], [4, 3], [3, 2], [3, 1]], 6: [[5, 4], [5, 3], [4, 2], [4, 1]], 7: [[5, 2], [5, 1]]}
     >>> hexgrid_alphanumeric(diagonal_dict=grid, start_cell=Corner.BOTTOM_LEFT)
     {(1, 5): ('a', 1), (2, 5): ('b', 1), (1, 4): ('b', 2), (1, 3): ('b', 3), (3, 5): ('c', 1), (2, 4): ('c', 2), (2, 3): ('c', 3), (1, 2): ('c', 4), (1, 1): ('c', 5), (4, 5): ('d', 1), (3, 4): ('d', 2), (3, 3): ('d', 3), (2, 2): ('d', 4), (2, 1): ('d', 5), (5, 5): ('e', 1), (4, 4): ('e', 2), (4, 3): ('e', 3), (3, 2): ('e', 4), (3, 1): ('e', 5), (5, 4): ('f', 2), (5, 3): ('f', 3), (4, 2): ('f', 4), (4, 1): ('f', 5), (5, 2): ('g', 4), (5, 1): ('g', 5)}
@@ -1575,6 +1649,7 @@ def hexgrid_diagonal_coords(
         tuple[str, int]: diagonal letter and the 1-based position of the row
 
     Doc Test:
+
     >>> grid = {1: [[1, 5]], 2: [[2, 5], [1, 4], [1, 3]], 3: [[3, 5], [2, 4], [2, 3], [1, 2], [1, 1]], 4: [[4, 5], [3, 4], [3, 3], [2, 2], [2, 1]], 5: [[5, 5], [4, 4], [4, 3], [3, 2], [3, 1]], 6: [[5, 4], [5, 3], [4, 2], [4, 1]], 7: [[5, 2], [5, 1]]}
     >>> hexgrid_diagonal_coords(row=1, col=1, diagonal_dict=grid)
     ('d', 5)

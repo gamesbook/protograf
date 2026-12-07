@@ -37,6 +37,10 @@ intended purpose.
 - *"objects"* : things made from compound, or customised, shapes; typically
   representing "real world" items such as dice, dominoes etc.
 
+- *"games"* : in-depth support for creating features (boards, pieces, tiles,
+  cards, etc.) for sets of actual games - at present, Abstract boardgames and
+  18xx-series games
+
 - *"utils"* : support and helper functions used for calculations;
   for example, geometries
 
@@ -46,7 +50,7 @@ intended purpose.
 The "root" section contains the primary parent class for shape properties
 and functions shared across all shapes and many objects (``BaseShape``);
 as well as the ``global`` variables for the document, which are accessed
-and updated by various classes (especially the card-related ones).
+and updated by various classes (*especially* the card-related ones).
 
 
 Coding
@@ -66,7 +70,7 @@ Note, however, that this project "breaks" a few normal conventions:
 - Extensive use of ``**kwargs**`` for the various shapes. This means that a user
   can pass in a key+value setting that simply gets ignored, without raising an
   error. This could be improved by creating numerous subclasses with a more
-  extensive inheritance framework, but these soon start getting tricky to
+  extensive inheritance framework, but these soon start getting very tricky to
   juggle...
 - Use of ``from protograf import *`` for running scripts; you could force a
   user to import only what they need but that makes it really tedious for them,
@@ -185,7 +189,8 @@ run as normal |dash| then a new version can be released.
 
 Follow this process:
 
-- |check| Format primary code with black (``black --target-version py313 protograf``);
+- |check| Format the primary code base with black
+  ``black --target-version py313 protograf`` and
   update the Python version if needed
 - |check| Ensure all the examples can be run by using shell script(s); change
   to the ``examples`` directory and run ``all.sh`` and then ``_all.sh``

@@ -5,6 +5,8 @@ protograf Changes
 ------------------
 - Add strip property to Circle
 - Enable rotation for Size 2 City for XX18Game
+- Enable positioning of Town on track for XX18Game
+- Add XX18Tile object to create 18xx-series tile sheets
 - [PLANNED-1] Upgrade Abstract (hex lines grid)
 - [PLANNED-2] Expand geo coverage for minor shapes
 - [PLANNED-2] Docs: list all props for Hex, Circle, Rectangle, Line

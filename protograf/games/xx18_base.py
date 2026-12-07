@@ -568,10 +568,6 @@ class XX18BaseObject(CoreGameObject):
         # ---- feature property values
         kwargs = {}
         ftype = feature[1]
-        if ftype == "cityx2ne":
-            breakpoint()
-            is_city(ftype)
-
         if (
             ftype not in XX18_FEATURE_SET
             and not isinstance(ftype, BaseShape)
@@ -682,7 +678,7 @@ class XX18BaseObject(CoreGameObject):
                     location=fhexagon,
                     label=flabel,
                     position=fdirection,
-                    town="middle",  # ALL POSITIONS NOT OPERATIONAL
+                    town=0.5,  # TODO - set fraction in string?
                     **kwargs,
                 )
             case "track_curve" | "track-curve":
@@ -1086,14 +1082,43 @@ class XX18BaseObject(CoreGameObject):
         return kwargs
 
     def process_track_town_position(
-        self, hexagon: object, path_pair: list, offset: str = "middle"
+        self, hexagon: object, path_pair: list, fraction: float = 0.5
+    ) -> tuple:
+        """Determine where on a hexagon's path a rotated shape should be located.
+
+        Args:
+            hexagon (Hexagon): a pre-drawn Hexagon shape
+            path_pair (list): list of two strings (start and end compass directions)
+            fraction: where on the path to draw the shape
+
+        Returns:
+            tuple: location (Point), rotation (float)
+        """
+        location, rotation = Point(0, 0), 0
+        path_id = f"path_{path_pair[0]}_{path_pair[1]}"
+        arc_sector = getattr(hexagon, path_id, None)
+        if arc_sector:
+            if arc_sector.centre is not None:
+                location = geoms.point_at_arc_fraction(
+                    arc_sector.centre, arc_sector.start, arc_sector.end, fraction
+                )
+                rotation = geoms.angle_between_points(arc_sector.centre, location)
+            else:  # straight path
+                location = geoms.fraction_along_line(
+                    arc_sector.start, arc_sector.end, fraction
+                )
+                rotation = 0.0
+        return location, rotation
+
+    def OLD_process_track_town_position(
+        self, hexagon: object, path_pair: list, fraction: float = 0.5
     ) -> tuple:
         """Determine where on a hexagon path a shape should be located.
 
         Args:
             hexagon (Hexagon): a pre-drawn Hexagon shape
             path_pair (list): list of two strings (start and end compass directions)
-            offset: where on the path to draw the shape [TO BE DONE]
+            fraction: where on the path to draw the shape [TO BE DONE]
 
         Returns:
             tuple: direction (float), distance (float), rotation (float)
@@ -1280,7 +1305,7 @@ class XX18BaseObject(CoreGameObject):
         location: str = None,
         label: str = None,
         position: str = None,
-        town: str = None,
+        town: float = None,
         color: str = None,
         style: str = None,
         **kwargs,
@@ -1291,7 +1316,7 @@ class XX18BaseObject(CoreGameObject):
             location (str): grid reference or references for one or more hexagons
             position (str): hex edge compass reference or references
             label (str): the text to be drawn above/below the line
-            town (str): position of a town "block" on the track; middle, start or end
+            town (float): fractional position of a town "block" on the track
             color (str): the name of color to use for the track
             style (str): the name of the style for the track (thin; dashed; solid)
         """
@@ -1357,10 +1382,13 @@ class XX18BaseObject(CoreGameObject):
                     )
                     # ---- town-on-track
                     if town:
-                        direction, distance, rotation = (
-                            self.process_track_town_position(hxw, [start, end])
+                        # direction, distance, rotation = (
+                        #     self.process_track_town_position(hxw, [start, end], town)
+                        # )
+                        # ccentre = self.feature_location(geo, direction, distance)
+                        ccentre, rotation = self.process_track_town_position(
+                            hxw, [start, end], town
                         )
-                        ccentre = self.feature_location(geo, direction, distance)
                         label_size = kwargs.get("label_size", "medium")
                         _label_loc = kwargs.get("label_location", "above")
                         relative_location = self.relative_location(_label_loc)

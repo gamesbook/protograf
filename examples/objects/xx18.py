@@ -468,14 +468,14 @@ xgtsf.track(
 xgtsf.track_edge(
     'B2', 'n', 30, .3, 0, style="narrow")
 xgtsf.track(
-    'C1', position='sw,ne', town="middle", color=None, style="n")
+    'C1', position='sw,ne', town=0.33, color=None, style="n")
 
 xgtsf.track(
     'A3', position='nw,se', style="solid")
 xgtsf.track_edge(
     'B4', 'n', 30, .3, 0, style="s")
 xgtsf.track(
-    'C5', position='sw,ne', town="middle", color=None, style="dual")
+    'C5', position='sw,ne', town=0.25, color=None, style="dual")
 
 xgtsf.track(
     'A5 B6', position='nw,se', style="thin")
@@ -484,7 +484,7 @@ xgtsf.track(
 xgtsf.track_edge(
     'A7', 'nw', 30, .3, 0, color="red", style="thin")
 xgtsf.track(
-    'B8', position='sw,ne', town="middle", color=None, style="thin")
+    'B8', position='sw,ne', town=0.5, color=None, style="thin")
 
 Text("XX18Game: Track Style Functions", common=footer)
 
