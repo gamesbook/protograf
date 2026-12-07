@@ -508,8 +508,10 @@ Save(
     dpi=300,
     directory="../docs/source/images/objects",
     names=[
-        'xx18_grid_pointy', 'xx18_grid_flat',
-        'xx18_grid_pointy_offset', 'xx18_grid_flat_offset',
+        'xx18_grid_pointy',
+        'xx18_grid_flat',
+        'xx18_grid_pointy_offset',
+        'xx18_grid_flat_offset',
         'xx18_grid_labels_debug',
         'xx18_styled',
         'xx18_hexagons_pattern',
