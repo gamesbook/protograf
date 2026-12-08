@@ -1081,7 +1081,7 @@ class XX18BaseObject(CoreGameObject):
         kwargs["label_stroke"] = self.xxs["XX18_TEXT_STROKE"]
         return kwargs
 
-    def process_track_town_position(
+    def process_track_town(
         self, hexagon: object, path_pair: list, fraction: float = 0.5
     ) -> tuple:
         """Determine where on a hexagon's path a rotated shape should be located.
@@ -1093,27 +1093,70 @@ class XX18BaseObject(CoreGameObject):
 
         Returns:
             tuple: location (Point), rotation (float)
+
+        Notes:
+            * units must be user units
         """
+        from protograf.protos import Dot
+
         location, rotation = Point(0, 0), 0
         path_id = f"path_{path_pair[0]}_{path_pair[1]}"
         arc_sector = getattr(hexagon, path_id, None)
+        if True:
+            print(f"&!& {path_id=} {arc_sector=}")
+            ccx = arc_sector.centre.x / globals.units - globals.margins.left
+            ccy = arc_sector.centre.y / globals.units - globals.margins.top
+            Dot(cx=ccx, cy=ccy, fill="yellow")
+            ccx = arc_sector.start.x / globals.units - globals.margins.left
+            ccy = arc_sector.start.y / globals.units - globals.margins.top
+            Dot(cx=ccx, cy=ccy, fill="red")
+            ccx = arc_sector.end.x / globals.units - globals.margins.left
+            ccy = arc_sector.end.y / globals.units - globals.margins.top
+            Dot(cx=ccx, cy=ccy, fill="blue")
         if arc_sector:
             if arc_sector.centre is not None:
                 location = geoms.point_at_arc_fraction(
                     arc_sector.centre, arc_sector.start, arc_sector.end, fraction
                 )
-                rotation = geoms.angle_between_points(arc_sector.centre, location)
+                rotation = (
+                    geoms.angle_between_points(arc_sector.centre, location) - 90.0
+                )
             else:  # straight path
                 location = geoms.fraction_along_line(
                     arc_sector.start, arc_sector.end, fraction
                 )
-                rotation = 0.0
-        return location, rotation
+                if hexagon.ORIENTATION == HexOrientation.FLAT:
+                    match path_pair:
+                        case ["nw", "se"] | ["se", "nw"]:
+                            rotation = 330
+                        case ["ne", "sw"] | ["sw", "ne"]:
+                            rotation = 30
+                        case ["n", "s"] | ["s", "n"]:
+                            rotation = 90
+                        case _:
+                            pass
+                elif hexagon.ORIENTATION == HexOrientation.POINTY:
+                    match path_pair:
+                        case ["ne", "sw"] | ["sw", "ne"]:
+                            rotation = 60
+                        case ["e", "w"] | ["w", "e"]:
+                            rotation = 0
+                        case ["nw", "se"] | ["se", "nw"]:
+                            rotation = 300
+                        case _:
+                            pass
+        # alter units
+        _location = Point(
+            location.x / globals.units - globals.margins.left,
+            location.y / globals.units - globals.margins.top,
+        )
+
+        return _location, rotation
 
     def OLD_process_track_town_position(
         self, hexagon: object, path_pair: list, fraction: float = 0.5
     ) -> tuple:
-        """Determine where on a hexagon path a shape should be located.
+        """Determine where on a hexagon path a shape should be located and rotated.
 
         Args:
             hexagon (Hexagon): a pre-drawn Hexagon shape
@@ -1383,12 +1426,12 @@ class XX18BaseObject(CoreGameObject):
                     # ---- town-on-track
                     if town:
                         # direction, distance, rotation = (
-                        #     self.process_track_town_position(hxw, [start, end], town)
+                        #     self.OLD_process_track_town_position(hxw, [start, end], town)
                         # )
                         # ccentre = self.feature_location(geo, direction, distance)
-                        ccentre, rotation = self.process_track_town_position(
-                            hxw, [start, end], town
-                        )
+                        # print(f'\n&o& {start=} {end=} {town=} => { ccentre=} {rotation=}')
+                        cntr, rotate = self.process_track_town(hxw, [start, end], town)
+                        print(f"&n& {start=} {end=} {town=} => { cntr=} {rotate=}")
                         label_size = kwargs.get("label_size", "medium")
                         _label_loc = kwargs.get("label_location", "above")
                         relative_location = self.relative_location(_label_loc)
@@ -1399,12 +1442,12 @@ class XX18BaseObject(CoreGameObject):
                             label_size,
                         )
                         Rectangle(
-                            cxy=ccentre,
+                            cxy=cntr,
                             height=self.xxs["XX18_TOWN_HEIGHT_OUTER"],
                             width=self.xxs["XX18_TOWN_WIDTH_OUTER"],
                             fill_stroke=track_outer_fill,
                             stroke_width=self.stroke_width_xx,
-                            rotation=rotation,
+                            rotation=rotate,
                             **{**kwargs, **lwargs},
                         )
                     Hexagon(  # overlying black
@@ -1465,12 +1508,12 @@ class XX18BaseObject(CoreGameObject):
                         )
                     if town:
                         Rectangle(
-                            cxy=ccentre,  # as set for white above
+                            cxy=cntr,  # as set for white above
                             height=self.xxs["XX18_TOWN_HEIGHT"],
                             width=self.xxs["XX18_TOWN_WIDTH"],
                             fill_stroke=track_inner_fill,
                             stroke_width=self.stroke_width_xx,
-                            rotation=rotation,  # as set for white above
+                            rotation=rotate,  # as set for white above
                             **kwargs,
                         )
                 else:

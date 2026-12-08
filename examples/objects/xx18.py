@@ -172,14 +172,20 @@ xgfkt = XX18Game(
     label=True,
     label_size=18,
     features=[
-        ('A1', 'track_town', 'e,w'),
+        # ('A1', 'track_town', 'e,w'),
+        # ('A3', 'track_town', 'ne,sw'),
+        # ('A5', 'track_town', 'se,nw'),
         ('B2', 'track_town', 'nw,sw'),
-        ('C1', 'track_town', 'nw,w'),
-        ('D2', 'track_curve', (0, 0.6), 1.2),
-        ('D2', 'city'),
-        ('D4', 'track_curve', (0, 0.6), -1.2),
-        ('D4', 'track', 'e,w'),
-        ('D4', 'city'),
+        # ('B4', 'track_town', 'nw,e'),
+        # ('B6', 'track_town', 'sw,e'),
+        # ('C1', 'track_town', 'nw,w'),
+        # ('C3', 'track_town', 'ne,e'),
+        # ('C5', 'track_town', 'sw,se'),
+        # ('D2', 'track_curve', (0, 0.6), 1.2),
+        # ('D2', 'city'),
+        # ('D4', 'track_curve', (0, 0.6), -1.2),
+        # ('D4', 'track', 'e,w'),
+        # ('D4', 'city'),
     ]
 )
 XX18State(board=xgfkt)
@@ -460,7 +466,7 @@ xgtsf = XX18Game(
     orientation='flat',
 )
 XX18State(board=xgtsf)
-
+'''
 xgtsf.track(
     'A1', position='nw,se', style="dashed")
 xgtsf.track(
@@ -484,8 +490,8 @@ xgtsf.track(
 xgtsf.track_edge(
     'A7', 'nw', 30, .3, 0, color="red", style="thin")
 xgtsf.track(
-    'B8', position='sw,ne', town=0.5, color=None, style="thin")
-
+    'B8', position='sw,ne', town=0.66, color=None, style="thin")
+'''
 Text("XX18Game: Track Style Functions", common=footer)
 
 
@@ -504,31 +510,31 @@ Text("XX18Game: zzz", common=footer)
 
 # ---- *Save* images
 Save(
-    output='png',
-    dpi=300,
-    directory="../docs/source/images/objects",
-    names=[
-        'xx18_grid_pointy',
-        'xx18_grid_flat',
-        'xx18_grid_pointy_offset',
-        'xx18_grid_flat_offset',
-        'xx18_grid_labels_debug',
-        'xx18_styled',
-        'xx18_hexagons_pattern',
-        'xx18_features_city',
-        'xx18_features_town',
-        'xx18_features_track',
-        'xx18_features_track_town',
-        'xx18_fills',
-        'xx18_symbols',
-        'xx18_offboard',
-        'xx18_offboard_flat',
-        'xx18_private',
-        'xx18_tracktoedge',
-        'xx18_miscellaneous',
-        'xx18_json',
-        'xx18_functions',
-        'xx18_functions_track_style',
-        'xx18_zz',
-    ]
+    # output='png',
+    # dpi=300,
+    # directory="../docs/source/images/objects",
+    # names=[
+    #     'xx18_grid_pointy',
+    #     'xx18_grid_flat',
+    #     'xx18_grid_pointy_offset',
+    #     'xx18_grid_flat_offset',
+    #     'xx18_grid_labels_debug',
+    #     'xx18_styled',
+    #     'xx18_hexagons_pattern',
+    #     'xx18_features_city',
+    #     'xx18_features_town',
+    #     'xx18_features_track',
+    #     'xx18_features_track_town',
+    #     'xx18_fills',
+    #     'xx18_symbols',
+    #     'xx18_offboard',
+    #     'xx18_offboard_flat',
+    #     'xx18_private',
+    #     'xx18_tracktoedge',
+    #     'xx18_miscellaneous',
+    #     'xx18_json',
+    #     'xx18_functions',
+    #     'xx18_functions_track_style',
+    #     'xx18_zz',
+    # ]
 )

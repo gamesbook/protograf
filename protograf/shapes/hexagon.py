@@ -1030,10 +1030,10 @@ class HexShape(BaseShape):
             lkwargs = {}
             lkwargs["wave_style"] = self.kwargs.get("paths_wave_style", None)
             lkwargs["wave_height"] = self.kwargs.get("paths_wave_height", 0)
-            # ---- draw line/arc
+            # ---- draw FLAT line/arc
             if self.ORIENTATION == HexOrientation.FLAT:
                 match dir_pair:
-                    # 120 degrees / short arc
+                    # ---- * 120 degrees / short arc
                     case ["n", "ne"] | ["ne", "n"]:
                         endpt = arc(vertices[4], perbii_dict["n"].point, 120.0)  # p5
                         record_arc(dir_pair, vertices[4], perbii_dict["n"].point, endpt)
@@ -1066,7 +1066,7 @@ class HexShape(BaseShape):
                             dir_pair, vertices[5], perbii_dict["nw"].point, endpt
                         )
                         self.path_curve = HexPathCurve.TIGHT
-                    # 60 degrees / long arc
+                    # ---- * 60 degrees / long arc
                     case ["n", "se"] | ["se", "n"]:
                         endpt = arc(pt_b, perbii_dict["n"].point, 60.0)  # p5
                         record_arc(dir_pair, pt_b, perbii_dict["n"].point, endpt)
@@ -1091,7 +1091,7 @@ class HexShape(BaseShape):
                         endpt = arc(pt_a, perbii_dict["nw"].point, 60.0)  # p0
                         record_arc(dir_pair, pt_a, perbii_dict["nw"].point, endpt)
                         self.path_curve = HexPathCurve.GENTLE
-                    # 90 degrees
+                    # ---- * 90 degrees
                     case ["nw", "se"] | ["se", "nw"]:
                         start, end = perbii_dict["nw"].point, perbii_dict["se"].point
                         if dir_pair == ["se", "nw"]:
@@ -1113,9 +1113,10 @@ class HexShape(BaseShape):
                         klargs = draw_line(cnv, start, end, shape=self, **lkwargs)
                         record_arc(dir_pair, None, start, end)
                         self.path_curve = HexPathCurve.FLAT
+            # ---- draw POINTY line/arc
             elif self.ORIENTATION == HexOrientation.POINTY:
                 match dir_pair:
-                    # 120 degrees / short arc
+                    # ---- * 120 degrees / short arc
                     case ["e", "ne"] | ["ne", "e"]:
                         endpt = arc(vertices[4], perbii_dict["ne"].point, 120.0)  # p5
                         record_arc(
@@ -1148,7 +1149,7 @@ class HexShape(BaseShape):
                             dir_pair, vertices[5], perbii_dict["nw"].point, endpt
                         )
                         self.path_curve = HexPathCurve.TIGHT
-                    # 60 degrees / long arc
+                    # ---- * 60 degrees / long arc
                     case ["ne", "se"] | ["se", "ne"]:
                         endpt = arc(pt_b, perbii_dict["ne"].point, 60.0)  # p5
                         record_arc(dir_pair, pt_b, perbii_dict["ne"].point, endpt)
@@ -1162,8 +1163,14 @@ class HexShape(BaseShape):
                         record_arc(dir_pair, pt_d, perbii_dict["se"].point, endpt)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["nw", "sw"] | ["sw", "nw"]:
-                        endpt = arc(pt_e, perbii_dict["sw"].point, 60.0)  # p2
-                        record_arc(dir_pair, pt_e, perbii_dict["sw"].point, endpt)
+                        startpt = perbii_dict["sw"].point
+                        endpt = arc(pt_e, startpt, 60.0)  # p2
+                        start, end = (
+                            (startpt, endpt)
+                            if dir_pair == ["sw", "nw"]
+                            else (endpt, startpt)
+                        )
+                        record_arc(dir_pair, pt_e, start, end)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["ne", "w"] | ["w", "ne"]:
                         endpt = arc(pt_f, perbii_dict["w"].point, 60.0)  # p1
@@ -1173,7 +1180,7 @@ class HexShape(BaseShape):
                         endpt = arc(pt_a, perbii_dict["nw"].point, 60.0)  # p0
                         record_arc(dir_pair, pt_a, perbii_dict["nw"].point, endpt)
                         self.path_curve = HexPathCurve.GENTLE
-                    # 90 degrees
+                    # ---- * 90 degrees
                     case ["ne", "sw"] | ["sw", "ne"]:
                         start, end = perbii_dict["ne"].point, perbii_dict["sw"].point
                         if dir_pair == ["sw", "ne"]:
