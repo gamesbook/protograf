@@ -136,11 +136,7 @@ class TriangleType(Enum):
 # store key Points of an arc
 ArcSector = namedtuple(
     "ArcSector",
-    [
-        "centre",
-        "start",
-        "end",
-    ],
+    ["centre", "start", "end", "clockwise"],
 )
 
 # ---- * Bounds

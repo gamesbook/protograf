@@ -965,10 +965,16 @@ class HexShape(BaseShape):
             end_point = cnv.draw_sector(centre, start, angle, fullSector=False)
             return Point(end_point[0], end_point[1])
 
-        def record_arc(directions: list, centre: Point, start: Point, end: Point):
-            """Store key points of a Sector."""
+        def record_arc(
+            directions: list,
+            centre: Point,
+            start: Point,
+            end: Point,
+            clockwise: bool = True,
+        ):
+            """Store key points of a Sector / Arc."""
             attr_name = f"path_{directions[0]}_{directions[1]}"
-            sectr = ArcSector(centre=centre, start=start, end=end)
+            sectr = ArcSector(centre=centre, start=start, end=end, clockwise=clockwise)
             setattr(self, attr_name, sectr)
 
         # validation
@@ -1035,61 +1041,125 @@ class HexShape(BaseShape):
                 match dir_pair:
                     # ---- * 120 degrees / short arc
                     case ["n", "ne"] | ["ne", "n"]:
-                        endpt = arc(vertices[4], perbii_dict["n"].point, 120.0)  # p5
-                        record_arc(dir_pair, vertices[4], perbii_dict["n"].point, endpt)
+                        startpt = perbii_dict["n"].point
+                        endpt = arc(vertices[4], startpt, 120.0)  # p5
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["n", "ne"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, vertices[4], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["se", "ne"] | ["ne", "se"]:
-                        endpt = arc(vertices[3], perbii_dict["ne"].point, 120.0)  # p4
-                        record_arc(
-                            dir_pair, vertices[3], perbii_dict["ne"].point, endpt
+                        startpt = perbii_dict["ne"].point
+                        endpt = arc(vertices[3], startpt, 120.0)  # p4
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["ne", "se"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[3], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["se", "s"] | ["s", "se"]:
-                        endpt = arc(vertices[2], perbii_dict["se"].point, 120.0)  # p3
-                        record_arc(
-                            dir_pair, vertices[2], perbii_dict["se"].point, endpt
+                        startpt = perbii_dict["se"].point
+                        endpt = arc(vertices[2], startpt, 120.0)  # p3
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["se", "s"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[2], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["sw", "s"] | ["s", "sw"]:
-                        endpt = arc(vertices[1], perbii_dict["s"].point, 120.0)  # p2
-                        record_arc(dir_pair, vertices[1], perbii_dict["s"].point, endpt)
+                        startpt = perbii_dict["s"].point
+                        endpt = arc(vertices[1], startpt, 120.0)  # p2
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["s", "sw"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, vertices[1], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["sw", "nw"] | ["nw", "sw"]:
-                        endpt = arc(vertices[0], perbii_dict["sw"].point, 120.0)  # p1
-                        record_arc(
-                            dir_pair, vertices[0], perbii_dict["sw"].point, endpt
+                        startpt = perbii_dict["sw"].point
+                        endpt = arc(vertices[0], startpt, 120.0)  # p1
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["sw", "nw"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[0], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["n", "nw"] | ["nw", "n"]:
-                        endpt = arc(vertices[5], perbii_dict["nw"].point, 120.0)  # p0
-                        record_arc(
-                            dir_pair, vertices[5], perbii_dict["nw"].point, endpt
+                        startpt = perbii_dict["nw"].point
+                        endpt = arc(vertices[5], startpt, 120.0)  # p0
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["nw", "n"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[5], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     # ---- * 60 degrees / long arc
                     case ["n", "se"] | ["se", "n"]:
-                        endpt = arc(pt_b, perbii_dict["n"].point, 60.0)  # p5
-                        record_arc(dir_pair, pt_b, perbii_dict["n"].point, endpt)
+                        startpt = perbii_dict["n"].point
+                        endpt = arc(pt_b, startpt, 60.0)  # p5
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["n", "se"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_b, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["ne", "s"] | ["s", "ne"]:
-                        endpt = arc(pt_c, perbii_dict["ne"].point, 60.0)  # p4
-                        record_arc(dir_pair, pt_c, perbii_dict["ne"].point, endpt)
+                        startpt = perbii_dict["ne"].point
+                        endpt = arc(pt_c, startpt, 60.0)  # p4
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["ne", "s"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_c, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["se", "sw"] | ["sw", "se"]:
-                        endpt = arc(pt_d, perbii_dict["se"].point, 60.0)  # p3
-                        record_arc(dir_pair, pt_d, perbii_dict["se"].point, endpt)
+                        startpt = perbii_dict["se"].point
+                        endpt = arc(pt_d, startpt, 60.0)  # p3
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["se", "sw"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_d, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["s", "nw"] | ["nw", "s"]:
-                        endpt = arc(pt_e, perbii_dict["s"].point, 60.0)  # p2
-                        record_arc(dir_pair, pt_e, perbii_dict["s"].point, endpt)
+                        startpt = perbii_dict["s"].point
+                        endpt = arc(pt_e, startpt, 60.0)  # p2
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["s", "nw"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_e, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["sw", "n"] | ["n", "sw"]:
-                        endpt = arc(pt_f, perbii_dict["sw"].point, 60.0)  # p1
-                        record_arc(dir_pair, pt_f, perbii_dict["sw"].point, endpt)
+                        startpt = perbii_dict["sw"].point
+                        endpt = arc(pt_f, startpt, 60.0)  # p1
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["sw", "n"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_f, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["nw", "ne"] | ["ne", "nw"]:
-                        endpt = arc(pt_a, perbii_dict["nw"].point, 60.0)  # p0
-                        record_arc(dir_pair, pt_a, perbii_dict["nw"].point, endpt)
+                        startpt = perbii_dict["nw"].point
+                        endpt = arc(pt_a, startpt, 60.0)  # p0
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["nw", "ne"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_a, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     # ---- * 90 degrees
                     case ["nw", "se"] | ["se", "nw"]:
@@ -1118,67 +1188,125 @@ class HexShape(BaseShape):
                 match dir_pair:
                     # ---- * 120 degrees / short arc
                     case ["e", "ne"] | ["ne", "e"]:
-                        endpt = arc(vertices[4], perbii_dict["ne"].point, 120.0)  # p5
-                        record_arc(
-                            dir_pair, vertices[4], perbii_dict["ne"].point, endpt
+                        startpt = perbii_dict["ne"].point
+                        endpt = arc(vertices[4], startpt, 120.0)  # p5
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["ne", "e"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[4], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["e", "se"] | ["se", "e"]:
-                        endpt = arc(vertices[3], perbii_dict["e"].point, 120.0)  # p4
-                        record_arc(dir_pair, vertices[3], perbii_dict["e"].point, endpt)
+                        startpt = perbii_dict["e"].point
+                        endpt = arc(vertices[3], startpt, 120.0)  # p4
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["e", "se"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, vertices[3], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["sw", "se"] | ["se", "sw"]:
-                        endpt = arc(vertices[2], perbii_dict["se"].point, 120.0)  # p3
-                        record_arc(
-                            dir_pair, vertices[2], perbii_dict["se"].point, endpt
+                        startpt = perbii_dict["se"].point
+                        endpt = arc(vertices[2], startpt, 120.0)  # p3
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["se", "sw"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[2], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["w", "sw"] | ["sw", "w"]:
-                        endpt = arc(vertices[1], perbii_dict["sw"].point, 120.0)  # p2
-                        record_arc(
-                            dir_pair, vertices[1], perbii_dict["sw"].point, endpt
+                        startpt = perbii_dict["sw"].point
+                        endpt = arc(vertices[1], startpt, 120.0)  # p2
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["sw", "w"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[1], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["w", "nw"] | ["nw", "w"]:
-                        endpt = arc(vertices[0], perbii_dict["w"].point, 120.0)  # p1
-                        record_arc(dir_pair, vertices[0], perbii_dict["w"].point, endpt)
+                        startpt = perbii_dict["w"].point
+                        endpt = arc(vertices[0], startpt, 120.0)  # p1
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["w", "nw"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, vertices[0], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     case ["nw", "ne"] | ["ne", "nw"]:
-                        endpt = arc(vertices[5], perbii_dict["nw"].point, 120.0)  # p0
-                        record_arc(
-                            dir_pair, vertices[5], perbii_dict["nw"].point, endpt
+                        startpt = perbii_dict["nw"].point
+                        endpt = arc(vertices[5], startpt, 120.0)  # p0
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["nw", "ne"]
+                            else (endpt, startpt, True)
                         )
+                        record_arc(dir_pair, vertices[5], start, end, clock)
                         self.path_curve = HexPathCurve.TIGHT
                     # ---- * 60 degrees / long arc
                     case ["ne", "se"] | ["se", "ne"]:
-                        endpt = arc(pt_b, perbii_dict["ne"].point, 60.0)  # p5
-                        record_arc(dir_pair, pt_b, perbii_dict["ne"].point, endpt)
+                        startpt = perbii_dict["ne"].point
+                        endpt = arc(pt_b, startpt, 60.0)  # p5
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["ne", "se"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_e, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["e", "sw"] | ["sw", "e"]:
-                        endpt = arc(pt_c, perbii_dict["e"].point, 60.0)  # p4
-                        record_arc(dir_pair, pt_c, perbii_dict["e"].point, endpt)
+                        startpt = perbii_dict["e"].point
+                        endpt = arc(pt_c, startpt, 60.0)  # p4
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["e", "sw"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_c, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["w", "se"] | ["se", "w"]:
-                        endpt = arc(pt_d, perbii_dict["se"].point, 60.0)  # p3
-                        record_arc(dir_pair, pt_d, perbii_dict["se"].point, endpt)
+                        startpt = perbii_dict["se"].point
+                        endpt = arc(pt_d, startpt, 60.0)  # p3
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["se", "w"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_d, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["nw", "sw"] | ["sw", "nw"]:
                         startpt = perbii_dict["sw"].point
                         endpt = arc(pt_e, startpt, 60.0)  # p2
-                        start, end = (
-                            (startpt, endpt)
+                        start, end, clock = (
+                            (startpt, endpt, False)
                             if dir_pair == ["sw", "nw"]
-                            else (endpt, startpt)
+                            else (endpt, startpt, True)
                         )
-                        record_arc(dir_pair, pt_e, start, end)
+                        record_arc(dir_pair, pt_e, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["ne", "w"] | ["w", "ne"]:
-                        endpt = arc(pt_f, perbii_dict["w"].point, 60.0)  # p1
-                        record_arc(dir_pair, pt_f, perbii_dict["w"].point, endpt)
+                        startpt = perbii_dict["w"].point
+                        endpt = arc(pt_f, startpt, 60.0)  # p1
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["w", "ne"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_f, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     case ["e", "nw"] | ["nw", "e"]:
-                        endpt = arc(pt_a, perbii_dict["nw"].point, 60.0)  # p0
-                        record_arc(dir_pair, pt_a, perbii_dict["nw"].point, endpt)
+                        startpt = perbii_dict["nw"].point
+                        endpt = arc(pt_a, startpt, 60.0)  # p0
+                        start, end, clock = (
+                            (startpt, endpt, False)
+                            if dir_pair == ["nw", "e"]
+                            else (endpt, startpt, True)
+                        )
+                        record_arc(dir_pair, pt_a, start, end, clock)
                         self.path_curve = HexPathCurve.GENTLE
                     # ---- * 90 degrees
                     case ["ne", "sw"] | ["sw", "ne"]:

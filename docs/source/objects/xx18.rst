@@ -1477,14 +1477,14 @@ Example 2: Track Styling Functions
         xgtsf.track_edge(
             'B2', 'n', 30, .3, 0, style="narrow")
         xgtsf.track(
-            'C1', position='sw,ne', town="middle", color=None, style="n")
+            'C1', position='sw,ne', town=0.33, color=None, style="n")
 
         xgtsf.track(
             'A3', position='nw,se', style="solid")
         xgtsf.track_edge(
             'B4', 'n', 30, .3, 0, style="s")
         xgtsf.track(
-            'C5', position='sw,ne', town="middle", color=None, style="dual")
+            'C5', position='n,sw', town=0.25, color=None, style="dual")
 
         xgtsf.track(
             'A5 B6', position='nw,se', style="thin")
@@ -1493,7 +1493,7 @@ Example 2: Track Styling Functions
         xgtsf.track_edge(
             'A7', 'nw', 30, .3, 0, color="red", style="thin")
         xgtsf.track(
-            'B8', position='sw,ne', town="middle", color=None, style="thin")
+            'B8', position='sw,se', town=0.75, color=None, style="thin")
 
 ===== ======
 
@@ -1521,6 +1521,12 @@ shows how setting the *color* will also override a thin track's default.
 
 It can be seen that size of the town rectangle drawn on the track does not
 change when its *style* is set to ``thin``.
+
+Town rectangle positions along the track are set by providing a *town*
+property value. This represents the fraction of the track at which the
+town will be drawn, in the direction set by the *position*. So, for example,
+``position='sw,se', town=0.75`` means the town is drawn three-quarters of the
+way along the curved track going from the south-west to the south-east edge.
 
 
 .. _xx18GameAdHocDrawing:

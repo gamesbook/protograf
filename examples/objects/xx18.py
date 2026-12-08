@@ -172,20 +172,20 @@ xgfkt = XX18Game(
     label=True,
     label_size=18,
     features=[
-        # ('A1', 'track_town', 'e,w'),
-        # ('A3', 'track_town', 'ne,sw'),
-        # ('A5', 'track_town', 'se,nw'),
+        ('A1', 'track_town', 'e,w'),
+        ('A3', 'track_town', 'ne,sw'),
+        ('A5', 'track_town', 'se,nw', None, None, 0.75),
         ('B2', 'track_town', 'nw,sw'),
-        # ('B4', 'track_town', 'nw,e'),
-        # ('B6', 'track_town', 'sw,e'),
-        # ('C1', 'track_town', 'nw,w'),
-        # ('C3', 'track_town', 'ne,e'),
-        # ('C5', 'track_town', 'sw,se'),
-        # ('D2', 'track_curve', (0, 0.6), 1.2),
-        # ('D2', 'city'),
-        # ('D4', 'track_curve', (0, 0.6), -1.2),
-        # ('D4', 'track', 'e,w'),
-        # ('D4', 'city'),
+        ('B4', 'track_town', 'nw,e'),
+        ('B6', 'track_town', 'sw,e', None, None, 0.33),
+        ('C1', 'track_town', 'nw,w'),
+        ('C3', 'track_town', 'ne,e', None, None, 0.66),
+        ('C5', 'track_town', 'sw,se'),
+        ('D2', 'track_curve', (0, 0.6), 1.2),
+        ('D2', 'city'),
+        ('D4', 'track_curve', (0, 0.6), -1.2),
+        ('D4', 'track', 'e,w'),
+        ('D4', 'city'),
     ]
 )
 XX18State(board=xgfkt)
@@ -466,7 +466,7 @@ xgtsf = XX18Game(
     orientation='flat',
 )
 XX18State(board=xgtsf)
-'''
+
 xgtsf.track(
     'A1', position='nw,se', style="dashed")
 xgtsf.track(
@@ -481,7 +481,7 @@ xgtsf.track(
 xgtsf.track_edge(
     'B4', 'n', 30, .3, 0, style="s")
 xgtsf.track(
-    'C5', position='sw,ne', town=0.25, color=None, style="dual")
+    'C5', position='n,sw', town=0.25, color=None, style="dual")
 
 xgtsf.track(
     'A5 B6', position='nw,se', style="thin")
@@ -490,8 +490,8 @@ xgtsf.track(
 xgtsf.track_edge(
     'A7', 'nw', 30, .3, 0, color="red", style="thin")
 xgtsf.track(
-    'B8', position='sw,ne', town=0.66, color=None, style="thin")
-'''
+    'B8', position='sw,se', town=0.75, color=None, style="thin")
+
 Text("XX18Game: Track Style Functions", common=footer)
 
 

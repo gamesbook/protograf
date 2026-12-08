@@ -568,6 +568,7 @@ class XX18BaseObject(CoreGameObject):
         # ---- feature property values
         kwargs = {}
         ftype = feature[1]
+        tfraction = None  # track_town
         if (
             ftype not in XX18_FEATURE_SET
             and not isinstance(ftype, BaseShape)
@@ -593,9 +594,10 @@ class XX18BaseObject(CoreGameObject):
         if len(feature) >= 5 and ftype in ["phase_revenue", "phase-revenue"]:
             # see below; phase_revenue overloads
             kwargs["colors"] = feature[4]
-        if len(feature) >= 5 and ftype != "private":  # see below; private overloads
+        if len(feature) >= 5 and ftype not in "private":  # see below; private overloads
             kwargs["label_location"] = feature[4]
-        if len(feature) >= 6 and ftype != "private":  # see below; private overloads
+        if len(feature) >= 6 and ftype not in ["private", "track_town", "track-town"]:
+            # see below; private & track_town overloads
             fshapes = feature[5]
             if not isinstance(fshapes, (tuple, list)):
                 feedback(
@@ -611,6 +613,11 @@ class XX18BaseObject(CoreGameObject):
                         True,
                         True,
                     )
+        if ftype in ["track_town", "track-town"]:
+            tfraction = 0.5
+            if len(feature) >= 6:
+                if not isinstance(feature[5], (tuple, list)):
+                    tfraction = feature[5]
 
         # ---- feature to function
         feature_type = ftype
@@ -678,7 +685,7 @@ class XX18BaseObject(CoreGameObject):
                     location=fhexagon,
                     label=flabel,
                     position=fdirection,
-                    town=0.5,  # TODO - set fraction in string?
+                    town=tfraction,
                     **kwargs,
                 )
             case "track_curve" | "track-curve":
@@ -1097,31 +1104,24 @@ class XX18BaseObject(CoreGameObject):
         Notes:
             * units must be user units
         """
-        from protograf.protos import Dot
-
         location, rotation = Point(0, 0), 0
         path_id = f"path_{path_pair[0]}_{path_pair[1]}"
         arc_sector = getattr(hexagon, path_id, None)
-        if True:
-            print(f"&!& {path_id=} {arc_sector=}")
-            ccx = arc_sector.centre.x / globals.units - globals.margins.left
-            ccy = arc_sector.centre.y / globals.units - globals.margins.top
-            Dot(cx=ccx, cy=ccy, fill="yellow")
-            ccx = arc_sector.start.x / globals.units - globals.margins.left
-            ccy = arc_sector.start.y / globals.units - globals.margins.top
-            Dot(cx=ccx, cy=ccy, fill="red")
-            ccx = arc_sector.end.x / globals.units - globals.margins.left
-            ccy = arc_sector.end.y / globals.units - globals.margins.top
-            Dot(cx=ccx, cy=ccy, fill="blue")
         if arc_sector:
+            # ---- curved path
             if arc_sector.centre is not None:
                 location = geoms.point_at_arc_fraction(
-                    arc_sector.centre, arc_sector.start, arc_sector.end, fraction
+                    arc_sector.centre,
+                    arc_sector.start,
+                    arc_sector.end,
+                    fraction,
+                    clockwise=arc_sector.clockwise,
                 )
                 rotation = (
                     geoms.angle_between_points(arc_sector.centre, location) - 90.0
                 )
-            else:  # straight path
+            # ---- straight path
+            else:
                 location = geoms.fraction_along_line(
                     arc_sector.start, arc_sector.end, fraction
                 )
@@ -1145,159 +1145,12 @@ class XX18BaseObject(CoreGameObject):
                             rotation = 300
                         case _:
                             pass
-        # alter units
+        # ---- alter units
         _location = Point(
             location.x / globals.units - globals.margins.left,
             location.y / globals.units - globals.margins.top,
         )
-
         return _location, rotation
-
-    def OLD_process_track_town_position(
-        self, hexagon: object, path_pair: list, fraction: float = 0.5
-    ) -> tuple:
-        """Determine where on a hexagon path a shape should be located and rotated.
-
-        Args:
-            hexagon (Hexagon): a pre-drawn Hexagon shape
-            path_pair (list): list of two strings (start and end compass directions)
-            fraction: where on the path to draw the shape [TO BE DONE]
-
-        Returns:
-            tuple: direction (float), distance (float), rotation (float)
-        """
-        direction, distance, rotation = 0, 0, 0
-        if hexagon.ORIENTATION == HexOrientation.FLAT:
-            match path_pair:
-                # 120 degrees / short arc
-                case ["n", "ne"] | ["ne", "n"]:
-                    direction = 300
-                    distance = 0.5
-                    rotation = 150
-                case ["se", "ne"] | ["ne", "se"]:
-                    direction = 0
-                    distance = 0.5
-                    rotation = 90
-                case ["se", "s"] | ["s", "se"]:
-                    direction = 60
-                    distance = 0.5
-                    rotation = 30
-                case ["sw", "s"] | ["s", "sw"]:
-                    direction = 120
-                    distance = 0.5
-                    rotation = 330
-                case ["sw", "nw"] | ["nw", "sw"]:
-                    direction = 180
-                    distance = 0.5
-                    rotation = 270
-                case ["n", "nw"] | ["nw", "n"]:
-                    direction = 240
-                    distance = 0.5
-                    rotation = 210
-                # 60 degrees / long arc
-                case ["n", "se"] | ["se", "n"]:
-                    direction = 330
-                    distance = 0.24
-                    rotation = 300
-                case ["ne", "s"] | ["s", "ne"]:
-                    direction = 30
-                    distance = 0.24
-                    rotation = 60
-                case ["se", "sw"] | ["sw", "se"]:
-                    direction = 90
-                    distance = 0.24
-                    rotation = 0
-                case ["s", "nw"] | ["nw", "s"]:
-                    direction = 150
-                    distance = 0.24
-                    rotation = 300
-                case ["sw", "n"] | ["n", "sw"]:
-                    direction = 210
-                    distance = 0.24
-                    rotation = 60
-                case ["nw", "ne"] | ["ne", "nw"]:
-                    direction = 270
-                    distance = 0.24
-                    rotation = 0
-                # 90 degrees
-                case ["nw", "se"] | ["se", "nw"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 330
-                case ["ne", "sw"] | ["sw", "ne"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 30
-                case ["n", "s"] | ["s", "n"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 90
-        elif hexagon.ORIENTATION == HexOrientation.POINTY:
-            match path_pair:
-                # 120 degrees / short arc
-                case ["e", "ne"] | ["ne", "e"]:
-                    direction = 330
-                    distance = 0.5
-                    rotation = 120
-                case ["e", "se"] | ["se", "e"]:
-                    direction = 30
-                    distance = 0.5
-                    rotation = 60
-                case ["sw", "se"] | ["se", "sw"]:
-                    direction = 90
-                    distance = 0.5
-                    rotation = 0
-                case ["w", "sw"] | ["sw", "w"]:
-                    direction = 150
-                    distance = 0.5
-                    rotation = 300
-                case ["w", "nw"] | ["nw", "w"]:
-                    direction = 210
-                    distance = 0.5
-                    rotation = 240
-                case ["nw", "ne"] | ["ne", "nw"]:
-                    direction = 270
-                    distance = 0.5
-                    rotation = 180
-                # 60 degrees / long arc
-                case ["ne", "se"] | ["se", "ne"]:
-                    direction = 0
-                    distance = 0.23
-                    rotation = 90
-                case ["e", "sw"] | ["sw", "e"]:
-                    direction = 60
-                    distance = 0.23
-                    rotation = 30
-                case ["w", "se"] | ["se", "w"]:
-                    direction = 120
-                    distance = 0.23
-                    rotation = -30
-                case ["nw", "sw"] | ["sw", "nw"]:
-                    direction = 180
-                    distance = 0.23
-                    rotation = 270
-                case ["ne", "w"] | ["w", "ne"]:
-                    direction = 240
-                    distance = 0.23
-                    rotation = 210
-                case ["e", "nw"] | ["nw", "e"]:
-                    direction = 300
-                    distance = 0.23
-                    rotation = 150
-                # 90 degrees
-                case ["ne", "sw"] | ["sw", "ne"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 60
-                case ["e", "w"] | ["w", "e"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 0
-                case ["nw", "se"] | ["se", "nw"]:
-                    direction = 0
-                    distance = 0
-                    rotation = 300
-        return direction, distance, rotation
 
     def process_track_style(self, style: str = None) -> tuple:
         """Determine what size / width a track should be.
@@ -1425,13 +1278,8 @@ class XX18BaseObject(CoreGameObject):
                     )
                     # ---- town-on-track
                     if town:
-                        # direction, distance, rotation = (
-                        #     self.OLD_process_track_town_position(hxw, [start, end], town)
-                        # )
-                        # ccentre = self.feature_location(geo, direction, distance)
-                        # print(f'\n&o& {start=} {end=} {town=} => { ccentre=} {rotation=}')
                         cntr, rotate = self.process_track_town(hxw, [start, end], town)
-                        print(f"&n& {start=} {end=} {town=} => { cntr=} {rotate=}")
+                        # print(f"&n& {start=} {end=} {town=} => { cntr=} {rotate=}")
                         label_size = kwargs.get("label_size", "medium")
                         _label_loc = kwargs.get("label_location", "above")
                         relative_location = self.relative_location(_label_loc)
