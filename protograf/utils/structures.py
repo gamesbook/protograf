@@ -91,6 +91,21 @@ class FontStyleType(Enum):
     BOLDITALIC = 4
 
 
+class Place(Enum):
+    """Constants for positions of a label (relative to its target)"""
+
+    ABOVE = "a"
+    ABOVE_LEFT = "al"
+    ABOVE_CENTRE = "ac"
+    ABOVE_RIGHT = "ar"
+    BELOW = "b"
+    BELOW_LEFT = "bl"
+    BELOW_CENTRE = "bc"
+    BELOW_RIGHT = "br"
+    LEFT = "l"
+    RIGHT = "r"
+
+
 class RelativeLocation(Enum):
     """Constants for each side of a object"""
 
@@ -289,7 +304,7 @@ class PageMargins(PageMarginsBase):
         return self.units * self.bottom
 
 
-Place = namedtuple("Place", ["shape", "rotation"])
+ShapePlace = namedtuple("ShapePlace", ["shape", "rotation"])
 
 Point = namedtuple("Point", ["x", "y"])
 

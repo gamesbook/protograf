@@ -107,11 +107,11 @@ from protograf.utils import tools, colrs, geoms
 # from protograf.utils.constants import GRID_SHAPES_WITH_CENTRE
 from protograf.utils.messaging import feedback
 from protograf.utils.structures import (  # named tuples; enums
-    AbstractBoardType,
     RelativeLocation,
     HexOrientation,
     HexOrientationName,
     Point,
+    Place,
     ShapeGeometry,
 )
 from protograf.utils.tools import _lower
@@ -1211,7 +1211,7 @@ class XX18BaseObject(CoreGameObject):
             color (str): the name of color to use for the track
             style (str): the name of the style for the track (thin; dashed; solid)
         """
-        from protograf.protos import Hexagon, Rectangle
+        from protograf.protos import Hexagon, Rectangle, Text
 
         def set_edges(edges: str):
             if not edges or not isinstance(edges, str):
@@ -1311,6 +1311,13 @@ class XX18BaseObject(CoreGameObject):
                             self.xxs["XX18_TOWN_DIAMETER"] / 2.0,
                             label_size,
                         )
+                        if relative_location in [
+                            RelativeLocation.ABOVE.value,
+                            RelativeLocation.ABOVE.value,
+                        ]:
+                            lblwargs = lwargs  # only Rect. label if above/below
+                        else:
+                            lblwargs = {}
                         Rectangle(
                             cxy=cntr,
                             height=self.xxs["XX18_TOWN_HEIGHT_OUTER"],
@@ -1318,8 +1325,31 @@ class XX18BaseObject(CoreGameObject):
                             fill_stroke=track_outer_fill,
                             stroke_width=self.stroke_width_xx,
                             rotation=rotate,
-                            **{**kwargs, **lwargs},
+                            **{**kwargs, **lblwargs},
                         )
+                        if relative_location in [
+                            RelativeLocation.LEFT.value,
+                            RelativeLocation.RIGHT.value,
+                        ]:
+                            font_shift = (lwargs["label_size"] / 4.0) / globals.units
+                            if relative_location == RelativeLocation.LEFT.value:
+                                x = (
+                                    cntr.x
+                                    - font_shift
+                                    - self.xxs["XX18_TOWN_HEIGHT_OUTER"] / 2.0
+                                )
+                                lwargs["align"] = "right"
+                            if relative_location == RelativeLocation.RIGHT.value:
+                                x = (
+                                    cntr.x
+                                    + font_shift
+                                    + self.xxs["XX18_TOWN_HEIGHT_OUTER"] / 2.0
+                                )
+                                lwargs["align"] = "left"
+                            lwargs["font_name"] = self.xxs["XX18_TEXT_FONT"]
+                            lwargs["stroke"] = self.xxs["XX18_TEXT_STROKE"]
+                            Text(label, x=x, y=cntr.y, **lwargs)
+
                     Hexagon(  # overlying black
                         cxy=geo.centre,
                         height=self.hex_height,

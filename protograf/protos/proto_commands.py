@@ -131,7 +131,7 @@ from protograf.utils.structures import (
     Locale,
     PageMargins,
     Point,
-    Place,
+    ShapePlace,
     Ray,
     ShapeGeometry,
     TemplatingType,
@@ -1828,7 +1828,7 @@ def Layout(grid, **kwargs):
                     )
                 if len(shapes[shape_id]) > 1:
                     rotation = tools.as_float(shapes[shape_id][1], "rotation")
-            elif isinstance(shapes[shape_id], Place):
+            elif isinstance(shapes[shape_id], ShapePlace):
                 _shape = shapes[shape_id].shape
                 if not isinstance(_shape, BaseShape):
                     feedback(
@@ -1839,7 +1839,8 @@ def Layout(grid, **kwargs):
                     rotation = tools.as_float(shapes[shape_id].rotation, "rotation")
             else:
                 feedback(
-                    f'Use a shape, or set, or Place - not "{shapes[shape_id]}"!', True
+                    f'Use a shape, or set, or ShapePlace - not "{shapes[shape_id]}"!',
+                    True,
                 )
             # ---- * overwrite shape to use for corner
             if corners_dict:
