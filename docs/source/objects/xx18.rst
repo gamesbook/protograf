@@ -544,7 +544,7 @@ and asssigned to the *features* property.
 - `Feature #1. City`_
 - `Feature #2. Town and Mountain`_
 - `Feature #3. Train Track`_
-- `Feature #4. Train Track & Town & Curve`_
+- `Feature #4. Train Track: Town & Curve`_
 - `Feature #5. Train track-to-edge`_
 - `Feature #6. Symbols`_
 - `Feature #7. Colored Hexagons`_
@@ -556,6 +556,7 @@ and asssigned to the *features* property.
 - `XX18Game Functions`_
 - `XX18Game AdHoc Drawing with a Map`_
 
+.. _xx18GameFeatureSpecification:
 
 General Feature Specification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -806,8 +807,8 @@ and ``s``.  Using other values will trigger an error such as:
   FEEDBACK:: Could not continue with script.
 
 
-Feature #4. Train Track & Town & Curve
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Feature #4. Train Track: Town & Curve
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 `^ <xx18GameFeatures_>`_
 
 .. |gfn| image:: ../images/objects/xx18_features_track_town.png
@@ -818,31 +819,57 @@ Feature #4. Train Track & Town & Curve
 
       .. code:: python
 
-        ('A1', 'track_town', 'e,w'),
-        ('B2', 'track_town', 'nw,sw'),
-        ('C1', 'track_town', 'nw,w'),
-
+        ('A1', 'track', 'e,w,t'),
+        ('A3', 'track', 'ne,sw,t'),
+        ('A5', 'track', 'se,nw,t,0.75'),
+        ('B2', 'track', 'nw,sw,t'),
+        ('B4', 'track', 'nw,e,t'),
+        ('B6', 'track', 'sw,e,t,0.33'),
+        ('C1', 'track', 'nw,w,t'),
+        ('C3', 'track', 'ne,e,t,0.66'),
+        ('C5', 'track', 'sw,se,t'),
         ('D2', 'track_curve', (0, 0.6), 1.2),
         ('D2', 'city'),
-        ('D4', 'track_curve', (0, 0.6), -1.2),
+        ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'track', 'e,w'),
         ('D4', 'city'),
+        ('D6', 'track', 'sw,t,1'),
 
 ===== ======
 
 This example shows how to add track, with a town on it, to the board,
 as well a curve inside a hexagon.
 
-The name of the first feature is ``track_town``, and it should be followed
-by the track settings for a single piece of track that connects two hexagon
-edges (see `Feature #3. Train Track`_).
+As in  `Feature #3. Train Track`_, the name of the feature to use is ``track``.
+This is followed by the track settings which, in addition to the directions of
+the hexagon edges that it connects, adds a ``t`` and, optionally, a fractional
+value, all separated by commas with **no spaces** between them.
 
-The town is drawn as a rectangular shape at the centre of the track segment.
+The ``t`` after the directions indicated that a rectangular shape, representing
+the town should be drawn on the track, at right angles to it. By default,
+the town is drawn at the centre of the track segment.
 
-The name of the second feature is ``track_curve``, and it should be followed
-by the location of the curve's start.  The opposite end is automatically
-calculated.  The height of the curve can be set as the fourth option; if
-negative it will be drawn "downwards".
+If there is a fractional value provided after the ``t``, the town shape is
+drawn at this distance along the segment, in the direction going from the
+first edge to the second. For example:
+
+* the town in ``A5`` is drawn three-quarters of the way along the track going
+  from the south-east edge to the north-west edge,
+* the town in ``D6`` is drawn at the end of the track going from the south-west
+  edge to the centre.
+
+The name of the other feature is ``track_curve``, and it should be followed
+by the location of the curve's start, set by an
+:ref:`offset value <xx18GameFeatureSpecification>`.
+
+The exact curve end point can also be set, as an offset as the fifth option
+(``D4`` in this example). If not supplied, then the end is automatically
+calculated as lying on the other side of the hexagon's centre (``D2`` in
+this example)
+
+The height of the curve can be set as the fourth option; if negative (``D4``
+in this example) it will be drawn "downwards".
+
 
 Feature #5. Train track-to-edge
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

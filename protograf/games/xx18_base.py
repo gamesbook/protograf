@@ -20,8 +20,11 @@ The 18xx "blueprint" feature covers depiction of:
 * cities (different sizes) as white circles; may include
   the railroad logo or a custom shape or text inset into it
 * revenue as an open (default) circle with an amount
-* track, curved or straight (with optional styles)
-* track extending from a point to an edge
+* track:-
+  * curved or straight (with optional styles)
+  * with a rectangle town somewhere along it
+  * extending from a point to an edge
+  * extending from the centre to an edge
 * terminal spikes running off-board (short, medium and long)
 * a highlighted hex as a yellow band inside of all hex edges
 * private railways; either in-hex or across hexes
@@ -265,8 +268,6 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "block",
     "spike",
     "track",
-    "track_town",
-    "track-town",
     "track_edge",
     "track-edge",
     "track_curve",
@@ -568,7 +569,6 @@ class XX18BaseObject(CoreGameObject):
         # ---- feature property values
         kwargs = {}
         ftype = feature[1]
-        tfraction = None  # track_town
         if (
             ftype not in XX18_FEATURE_SET
             and not isinstance(ftype, BaseShape)
@@ -594,10 +594,11 @@ class XX18BaseObject(CoreGameObject):
         if len(feature) >= 5 and ftype in ["phase_revenue", "phase-revenue"]:
             # see below; phase_revenue overloads
             kwargs["colors"] = feature[4]
-        if len(feature) >= 5 and ftype not in "private":  # see below; private overloads
+        if len(feature) >= 5 and ftype not in ["private", "track_curve", "track-curve"]:
+            # see below; private & track_curve overloads
             kwargs["label_location"] = feature[4]
-        if len(feature) >= 6 and ftype not in ["private", "track_town", "track-town"]:
-            # see below; private & track_town overloads
+        if len(feature) >= 6 and ftype not in ["private", "track_curve", "track-curve"]:
+            # see below; private overloads
             fshapes = feature[5]
             if not isinstance(fshapes, (tuple, list)):
                 feedback(
@@ -613,12 +614,6 @@ class XX18BaseObject(CoreGameObject):
                         True,
                         True,
                     )
-        if ftype in ["track_town", "track-town"]:
-            tfraction = 0.5
-            if len(feature) >= 6:
-                if not isinstance(feature[5], (tuple, list)):
-                    tfraction = feature[5]
-
         # ---- feature to function
         feature_type = ftype
         if ftype in XX18_SYMBOL_SET:
@@ -680,24 +675,24 @@ class XX18BaseObject(CoreGameObject):
                     position=fdirection,
                     **kwargs,
                 )
-            case "track_town" | "track-town":
-                self.track(
-                    location=fhexagon,
-                    label=flabel,
-                    position=fdirection,
-                    town=tfraction,
-                    **kwargs,
-                )
             case "track_curve" | "track-curve":
                 height = None
                 if len(feature) >= 4:
                     if feature[3] is not None:
                         height = tools.as_float(feature[3], "height", default=0.0)
+                if len(feature) >= 5:
+                    fdirection1, fdistance1 = self.feature_position(
+                        feature[4], hexagon=fhexagon
+                    )
+                else:
+                    fdirection1, fdistance1 = None, None
                 self.track_curve(
                     location=fhexagon,
                     direction=fdirection,
                     distance=fdistance,
                     height=height,
+                    direction1=fdirection1,
+                    distance1=fdistance1,
                     **kwargs,
                 )
             case "track_edge" | "track-edge":
@@ -1127,21 +1122,21 @@ class XX18BaseObject(CoreGameObject):
                 )
                 if hexagon.ORIENTATION == HexOrientation.FLAT:
                     match path_pair:
-                        case ["nw", "se"] | ["se", "nw"]:
+                        case ["nw", "se"] | ["se", "nw"] | ["nw", "c"] | ["se", "c"]:
                             rotation = 330
-                        case ["ne", "sw"] | ["sw", "ne"]:
+                        case ["ne", "sw"] | ["sw", "ne"] | ["sw", "c"] | ["ne", "c"]:
                             rotation = 30
-                        case ["n", "s"] | ["s", "n"]:
+                        case ["n", "s"] | ["s", "n"] | ["n", "c"] | ["s", "c"]:
                             rotation = 90
                         case _:
                             pass
                 elif hexagon.ORIENTATION == HexOrientation.POINTY:
                     match path_pair:
-                        case ["ne", "sw"] | ["sw", "ne"]:
+                        case ["ne", "sw"] | ["sw", "ne"] | ["sw", "c"] | ["ne", "c"]:
                             rotation = 60
-                        case ["e", "w"] | ["w", "e"]:
+                        case ["e", "w"] | ["w", "e"] | ["w", "c"] | ["e", "c"]:
                             rotation = 0
-                        case ["nw", "se"] | ["se", "nw"]:
+                        case ["nw", "se"] | ["se", "nw"] | ["nw", "c"] | ["se", "c"]:
                             rotation = 300
                         case _:
                             pass
@@ -1218,6 +1213,36 @@ class XX18BaseObject(CoreGameObject):
         """
         from protograf.protos import Hexagon, Rectangle
 
+        def set_edges(edges: str):
+            if not edges or not isinstance(edges, str):
+                return "", "", None
+            town_fraction = None
+            result = tools.split(edges, separator=",", clean=True)
+            if len(result) == 1:
+                start, end, town = result[0], "", None
+            if len(result) == 2:
+                if result[1] == "t":
+                    start, end, town = result[0], "", 0.5
+                else:
+                    start, end, town = result[0], result[1], None
+            if len(result) == 3:
+                if result[1] == "t":
+                    town_fraction = tools.as_float(result[2], "town fraction")
+                    start, end, town = result[0], "", town_fraction
+                else:
+                    start, end, town = result[0], result[1], 0.5
+            if len(result) >= 4:
+                town_fraction = tools.as_float(result[3], "town fraction")
+                start, end, town = result[0], result[1], town_fraction
+            if town_fraction is not None and town_fraction <= 0:
+                feedback(
+                    "Town fraction must be greater than zero"
+                    f" - i.e. not {town_fraction}.",
+                    True,
+                    True,
+                )
+            return start, end, town
+
         _locations = self.process_locations(location, "track")
         if position is None:
             position = []
@@ -1233,11 +1258,7 @@ class XX18BaseObject(CoreGameObject):
         for _loc in _locations:
             geo = self.cells.get(_loc)
             for edges in _positions:
-                start, end = None, None
-                if "," in edges:
-                    start, end = tools.split(edges, separator=",", clean=True)
-                else:
-                    start, end = edges, ""
+                start, end, town = set_edges(edges)
                 # ---- validate allowed track directions
                 if self.orientation == HexOrientationName.POINTY.value:
                     if start not in ALLOWED_POINTY or end not in ALLOWED_POINTY:
@@ -1259,6 +1280,7 @@ class XX18BaseObject(CoreGameObject):
                     paths.append(f"{start} {end}")
                 elif start:
                     perbii = perbii + " " + start
+                    end = "c"
                 if paths or perbii:
                     hxw = Hexagon(  # underlying white
                         cxy=geo.centre,
@@ -1378,6 +1400,8 @@ class XX18BaseObject(CoreGameObject):
         direction: float = None,
         distance: float = None,
         height: float = None,
+        direction1: float = None,
+        distance1: float = None,
         color: str = None,
         style: str = None,
         **kwargs,
@@ -1386,11 +1410,19 @@ class XX18BaseObject(CoreGameObject):
 
         Args:
             location (str): grid reference or references for one or more hexagons
-            direction (float): degrees clockwise from East
-            distance (float): distance from hex centre
+            direction (float): degrees clockwise from East for curve start
+            distance (float): distance from hex centre for curve start
             height (float): height of the curve above the baseline joining end points
+            direction1 (float): degrees clockwise from East for curve end
+            distance1 (float): distance from hex centre for curve end
             color (str): the name of color to use for the track
             style (str): the name of the style for the track (thin; dashed; solid)
+
+        Notes:
+            * If direction1 and distance1 are not set, then second point is set
+              at an equal distance away from the centre, but at 180 degrees from
+              the first point i.e. start and end are equidistant from the centre
+              on a line passing through it.
         """
         from protograf.protos import Line
 
@@ -1412,8 +1444,11 @@ class XX18BaseObject(CoreGameObject):
         for _loc in _locations:
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
-            half_length = geoms.length_of_line(geo.centre, ccentre)
-            bcentre = geoms.point_beyond_line(ccentre, geo.centre, half_length)
+            if direction1 and distance1:
+                bcentre = self.feature_location(geo, direction1, distance1)
+            else:
+                half_length = geoms.length_of_line(geo.centre, ccentre)
+                bcentre = geoms.point_beyond_line(ccentre, geo.centre, half_length)
             # ---- draw curve track
             Line(  # underlying white
                 xy=bcentre,

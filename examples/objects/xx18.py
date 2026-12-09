@@ -78,6 +78,7 @@ xghp = XX18Game(
     """)
 XX18State(board=xghp)
 
+
 # ---- XX18Game: Features: City
 PageBreak()
 xgfc = XX18Game(
@@ -172,20 +173,21 @@ xgfkt = XX18Game(
     label=True,
     label_size=18,
     features=[
-        ('A1', 'track_town', 'e,w'),
-        ('A3', 'track_town', 'ne,sw'),
-        ('A5', 'track_town', 'se,nw', None, None, 0.75),
-        ('B2', 'track_town', 'nw,sw'),
-        ('B4', 'track_town', 'nw,e'),
-        ('B6', 'track_town', 'sw,e', None, None, 0.33),
-        ('C1', 'track_town', 'nw,w'),
-        ('C3', 'track_town', 'ne,e', None, None, 0.66),
-        ('C5', 'track_town', 'sw,se'),
+        ('A1', 'track', 'e,w,t'),
+        ('A3', 'track', 'ne,sw,t'),
+        ('A5', 'track', 'se,nw,t,0.75'),
+        ('B2', 'track', 'nw,sw,t'),
+        ('B4', 'track', 'nw,e,t'),
+        ('B6', 'track', 'sw,e,t,0.33'),
+        ('C1', 'track', 'nw,w,t'),
+        ('C3', 'track', 'ne,e,t,0.66'),
+        ('C5', 'track', 'sw,se,t'),
         ('D2', 'track_curve', (0, 0.6), 1.2),
         ('D2', 'city'),
-        ('D4', 'track_curve', (0, 0.6), -1.2),
         ('D4', 'track', 'e,w'),
+        ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'city'),
+        ('D6', 'track', 'sw,t,1'),
     ]
 )
 XX18State(board=xgfkt)
@@ -507,34 +509,67 @@ xgzz = XX18Game(
 XX18State(board=xgzz)
 Text("XX18Game: zzz", common=footer)
 
-
+'''
+# ---- XX18Game: Features: Track & Town & Curve
+PageBreak()
+xgfkt = XX18Game(
+    rows=4, cols=3,
+    fill='berylgreen',
+    label=True,
+    label_size=18,
+    features=[
+        # ('A1', 'track', 'e,w nw,t,0.5 se,t,0.5 '),
+        # ('A3', 'track', 'se,nw,t,0.75'),
+        # ('A5', 'track', 'w,sw sw,se se,w,t'),
+        # ('B2', 'track', 'nw,sw,t'),
+        # ('B4', 'track', 'nw,e,t'),
+        # ('B6', 'track', 'sw,e,t,0.33'),
+        # ('C1', 'track', 'nw,w,t'),
+        # ('C3', 'track', 'ne,sw ne,e,t,0.66'),
+        # ('C5', 'track', 'sw,se,t'),
+        # ('D2', 'track_curve', (0, 0.6), 1.2),
+        # ('D2', 'city'),
+        # ('D4', 'track', 'e,w'),
+        # ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
+        # ('D4', 'city'),
+        ('D2', 'track', 'nw,t,1'),
+        ('D4', 'track', 'w,t,1'),
+        ('D6', 'track', 'sw,t,1'),
+        ('B2', 'track', 'ne,t,1'),
+        ('B4', 'track', 'e,t,1'),
+        ('B6', 'track', 'se,t,1'),
+    ]
+)
+XX18State(board=xgfkt)
+Text("XX18Game: Track & Town & Curve", common=footer)
+'''
 # ---- *Save* images
 Save(
-    # output='png',
-    # dpi=300,
-    # directory="../docs/source/images/objects",
-    # names=[
-    #     'xx18_grid_pointy',
-    #     'xx18_grid_flat',
-    #     'xx18_grid_pointy_offset',
-    #     'xx18_grid_flat_offset',
-    #     'xx18_grid_labels_debug',
-    #     'xx18_styled',
-    #     'xx18_hexagons_pattern',
-    #     'xx18_features_city',
-    #     'xx18_features_town',
-    #     'xx18_features_track',
-    #     'xx18_features_track_town',
-    #     'xx18_fills',
-    #     'xx18_symbols',
-    #     'xx18_offboard',
-    #     'xx18_offboard_flat',
-    #     'xx18_private',
-    #     'xx18_tracktoedge',
-    #     'xx18_miscellaneous',
-    #     'xx18_json',
-    #     'xx18_functions',
-    #     'xx18_functions_track_style',
-    #     'xx18_zz',
-    # ]
+    output='png',
+    dpi=300,
+    directory="../docs/source/images/objects",
+    names=[
+        'xx18_grid_pointy',
+        'xx18_grid_flat',
+        'xx18_grid_pointy_offset',
+        'xx18_grid_flat_offset',
+        'xx18_grid_labels_debug',
+        'xx18_styled',
+        'xx18_hexagons_pattern',
+        'xx18_features_city',
+        'xx18_features_town',
+        'xx18_features_track',
+        'xx18_features_track_town',
+        'xx18_fills',
+        'xx18_symbols',
+        'xx18_offboard',
+        'xx18_offboard_flat',
+        'xx18_private',
+        'xx18_tracktoedge',
+        'xx18_miscellaneous',
+        'xx18_json',
+        'xx18_functions',
+        'xx18_functions_track_style',
+        'xx18_zz',
+    ]
 )

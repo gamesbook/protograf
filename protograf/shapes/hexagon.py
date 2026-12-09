@@ -1389,6 +1389,10 @@ class HexShape(BaseShape):
             _perbii_pts.append(pc)  # debug use
             compass, angle = geoms.angles_from_points(centre, pc)
             # print(f"*** HEX *** perbii {directions[key]=} {pc=} {compass=} {angle=}")
+            # ---- save key points as named  Arc
+            sectr = ArcSector(centre=None, start=pc, end=self.centre, clockwise=True)
+            setattr(self, f"path_{directions[key]}_c", sectr)
+            # ---- set Perbii data structure
             _perbii = Perbis(
                 point=pc,
                 direction=directions[key],
