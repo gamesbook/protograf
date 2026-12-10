@@ -91,8 +91,8 @@ class FontStyleType(Enum):
     BOLDITALIC = 4
 
 
-class Place(Enum):
-    """Constants for positions of a label (relative to its target)"""
+class Placement(Enum):
+    """Constants for positions of a label relative to its target"""
 
     ABOVE = "a"
     ABOVE_LEFT = "al"

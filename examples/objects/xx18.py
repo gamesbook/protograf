@@ -390,7 +390,7 @@ xgzz = XX18Game(
     features=[
         ('A1', 'mountain', None, '$20'),
         ('A3', 'track', 'e,w'),
-        ('A3', 'town', None, 'St. Agnes', 'below'),
+        ('A3', 'town', None, 'St. Agnes'),
         ('B2', 'city', None, 'Brodie'),
         ('B2', 'revenue',  (240, .6), '30'),
         ('C1', 'river_line', 'nw C1,n C1,ne C3,n C3,ne C5,n C5,ne'),

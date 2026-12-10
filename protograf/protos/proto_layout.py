@@ -22,7 +22,7 @@ from protograf.utils.structures import (
     DirectionGroup,
     Locale,
     Point,
-    Place,
+    ShapePlace,
 )
 from protograf.utils.tools import (  # used in scripts
     _lower,
@@ -51,8 +51,8 @@ class LayoutGrid:
 
         self.grid_classname = self.grid.__class__.__name__ if grid else ""
         kwargs = kwargs
-        shapes = kwargs.get("shapes", [])  # shapes or Places
-        corners = kwargs.get("corners", [])  # shapes or Places for corners only!
+        shapes = kwargs.get("shapes", [])  # shapes or ShapePlaces
+        corners = kwargs.get("corners", [])  # shapes or ShapePlaces for corners only!
         # set this property if location centres should be joined with lines
         self.lines = tools.as_bool(kwargs.get("draw_lines", False))
         rotations = kwargs.get("rotations", [])  # rotations for an edge
@@ -560,7 +560,7 @@ class LayoutGrid:
                         )
                     if len(shapes[shape_id]) > 1:
                         rotation = tools.as_float(shapes[shape_id][1], "rotation")
-                elif isinstance(shapes[shape_id], Place):
+                elif isinstance(shapes[shape_id], ShapePlace):
                     _shape = shapes[shape_id].shape
                     if not isinstance(_shape, BaseShape):
                         feedback(
@@ -571,7 +571,7 @@ class LayoutGrid:
                         rotation = tools.as_float(shapes[shape_id].rotation, "rotation")
                 else:
                     feedback(
-                        f'Use a shape, or set, or Place - not "{shapes[shape_id]}"!',
+                        f'Use a shape, or set, or ShapePlace - not "{shapes[shape_id]}"!',
                         True,
                     )
                 # ---- * overwrite shape to use for corner

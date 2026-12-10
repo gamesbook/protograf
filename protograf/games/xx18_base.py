@@ -111,7 +111,7 @@ from protograf.utils.structures import (  # named tuples; enums
     HexOrientation,
     HexOrientationName,
     Point,
-    Place,
+    Placement,
     ShapeGeometry,
 )
 from protograf.utils.tools import _lower
@@ -1032,6 +1032,63 @@ class XX18BaseObject(CoreGameObject):
                         True,
                     )
         return font_size
+
+    def get_track_town_label_placement(self, place: str) -> Placement:
+        """Determine label placement from string description."""
+        if not isinstance(place, str):
+            feedback(
+                "The label location must be a string;",
+                f" the option '{place}' is not allowed.",
+                True,
+                True,
+            )
+            return None
+        match _lower(place):
+            case "a" | "above":
+                return Placement.ABOVE
+            case "b" | "below":
+                return Placement.BELOW
+            case "l" | "left":
+                return Placement.LEFT
+            case "r" | "right":
+                return Placement.RIGHT
+            case "al" | "aboveleft" | "above_left" | "above_left":
+                return Placement.ABOVE_LEFT
+            case "ar" | "aboveright" | "above_right" | "above_right":
+                return Placement.ABOVE_RIGHT
+            case (
+                "ac"
+                | "abovecentre"
+                | "above_centre"
+                | "above_centre"
+                | "abovecenter"
+                | "above_center"
+                | "above_center"
+            ):
+                return Placement.ABOVE_CENTRE
+            case "bl" | "belowleft" | "below_left" | "below_left":
+                return Placement.BELOW_LEFT
+            case "br" | "belowright" | "below_right" | "below_right":
+                return Placement.BELOW_RIGHT
+            case (
+                "bc"
+                | "belowcentre"
+                | "below_centre"
+                | "below_centre"
+                | "belowcenter"
+                | "below_center"
+                | "below_center"
+            ):
+                return Placement.BELOW_CENTRE
+            case "":
+                return Placement.BELOW  # default
+            case _:
+                feedback(
+                    "The label location option '{place}' is not supported.",
+                    True,
+                    True,
+                )
+                return None
 
     def process_label(
         self,

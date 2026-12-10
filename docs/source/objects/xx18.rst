@@ -586,8 +586,8 @@ and **must** follow the sequence below.
 4. Feature **label**:  the name or text associated with a feature; for example,
    the name of a city, or the cost associated with a mountain.
 5. Feature **label location**: the place where the label is drawn relative
-   to the feature, by default it is drawn below it.  Possible label locations
-   are: ``above``, ``below``, ``left``, or ``right``.
+   to the feature; by default it is drawn ``below`` it.  The possible label
+   locations are: ``above``, ``below``, ``left``, or ``right``.
 
 
 This general pattern of feature specification is changed somewhat for the
@@ -1300,7 +1300,7 @@ The full list of settings is provided in `XX18Game Style Settings`_.
             features=[
                 ('A1', 'mountain', None, '$20'),
                 ('A3', 'track', 'e,w'),
-                ('A3', 'town', None, 'St. Agnes', 'below'),
+                ('A3', 'town', None, 'St. Agnes'),
                 ('B2', 'city', None, 'Brodie'),
                 ('B2', 'revenue',  (240, 0.6), '30'),
                 ('C1',
@@ -1915,7 +1915,7 @@ built-in functions.
 * *label* - a string used to annonate or name a feature; any combination of
   letters or numbers or symbols
 * *label_location* - where a label is drawn, relative to the feature; this can
-  be ``left``, ``right``, ``above``, ``below``
+  be ``left``, ``right``, ``above``, ``below`` (the default)
 * *label_size* - how large or small the label for a feature should be (if
   different from its default value)
 * *location* - the hexagon grid reference where a feature is to be drawn;
