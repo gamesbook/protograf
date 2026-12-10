@@ -955,7 +955,9 @@ class XX18BaseObject(CoreGameObject):
                     True,
                 )
 
-    def relative_location(self, location: str = None) -> int:
+    '''
+    DEPRECATED
+    def get_relative_location(self, location: str = None) -> int:
         """Convert a string into a RelativeLocation value."""
         if not location:
             return None
@@ -982,6 +984,7 @@ class XX18BaseObject(CoreGameObject):
                     True,
                     True,
                 )
+    '''
 
     def process_color(self, color: str = None, default: str = None) -> str:
         """Get a normal or XX18 color string."""
@@ -1033,8 +1036,8 @@ class XX18BaseObject(CoreGameObject):
                     )
         return font_size
 
-    def get_track_town_label_placement(self, place: str) -> Placement:
-        """Determine label placement from string description."""
+    def get_feature_label_placement(self, place: str) -> Placement:
+        """Determine relative label placement from string description."""
         if not isinstance(place, str):
             feedback(
                 "The label location must be a string;",
@@ -1080,45 +1083,39 @@ class XX18BaseObject(CoreGameObject):
                 | "below_center"
             ):
                 return Placement.BELOW_CENTRE
+            case "o" | "over" | "on" | "ontop":
+                return Placement.OVER
             case "":
                 return Placement.BELOW  # default
             case _:
                 feedback(
-                    "The label location option '{place}' is not supported.",
+                    f"The label location option '{place}' is not supported.",
                     True,
                     True,
                 )
                 return None
 
-    def process_label(
+    def process_label_settings(
         self,
         label: str,
-        location: RelativeLocation = RelativeLocation.BELOW.value,
+        location: Placement = Placement.BELOW,
         base_shift: float = 0.0,
         text_size: str = "medium",
     ) -> dict:
-        """Create label properties for a feature or symbol."""
+        """Create label and heading and title properties for a feature or symbol."""
         kwargs = {}
-        label_mx = 0.0
         heading, title, _label = "", "", ""
         label_align = "centre"
         font_size = self.process_text_size(text_size)
 
         if label:
-            shift = base_shift + font_size / self.units / 3.0
             match location:
-                case RelativeLocation.ABOVE.value:
+                case Placement.ABOVE:
                     heading = label
-                case RelativeLocation.BELOW.value:
+                case Placement.BELOW:
                     title = label
-                case RelativeLocation.LEFT.value:
-                    _label = label
-                    label_mx = -shift
-                    label_align = "right"
-                case RelativeLocation.RIGHT.value:
-                    _label = label
-                    label_mx = shift
-                    label_align = "left"
+                case _:
+                    _label = label  # handled via place_feature_label()
         else:
             label = ""
 
@@ -1133,12 +1130,110 @@ class XX18BaseObject(CoreGameObject):
         kwargs["title_stroke"] = self.xxs["XX18_TEXT_STROKE"]
 
         kwargs["label"] = _label
-        kwargs["label_mx"] = label_mx
         kwargs["label_align"] = label_align
         kwargs["label_size"] = font_size
         kwargs["label_font"] = self.xxs["XX18_TEXT_FONT"]
         kwargs["label_stroke"] = self.xxs["XX18_TEXT_STROKE"]
         return kwargs
+
+    def place_feature_label(
+        self,
+        label: str = None,
+        feature_centre: Point = None,
+        feature_size: float = None,
+        place: Placement = None,
+        direction: float = 0.0,
+        distance: float = 0.0,
+        **kwargs,
+    ):
+        """Create a Text label for a feature at a relative or absolute location.
+
+        Args:
+            label (str): the text to be drawn above/below the line
+            feature_centre (Point): centre point of the feature
+            feature_size (float): radius of a circle around the feature's extent
+            place (Placement): placement of label relative to feature's centre
+            direction (float): degrees clockwise from East
+            distance (float): distance from feature's centre
+            kwargs (dict): details of label_ styling e.g. size, font, stroke
+        """
+        from protograf.protos import Text
+
+        if not label or not isinstance(label, str):
+            feedback(
+                "The label is missing or is not a string that can be drawn.", True, True
+            )
+        if not place and feature_centre is None:
+            feedback(
+                "A label cannot be drawn without a place or the feature's centre.",
+                True,
+                True,
+            )
+        # ---- define styling
+        font_size = kwargs.get("label_size", self.text_size)
+        # stroke_width = kwargs.get("stroke_width", self.text_stroke_width)
+        stroke = kwargs.get("label_stroke", self.text_stroke)
+        font = kwargs.get("label_font", self.label_font)
+        # ---- calculate location
+        off_x, off_y = 0.0, 0.0
+        text_align = "centre"
+        if place:
+            the_centre = feature_centre
+            _off_x = feature_size + font_size / 2.0 / globals.units
+            _off_y = feature_size + font_size / 2.0 / globals.units
+            nudge_y = font_size / 4.0 / globals.units
+            match place:
+                case Placement.ABOVE_LEFT:
+                    off_x = -0.5 * _off_x
+                    off_y = -_off_y
+                    text_align = "right"
+                case Placement.ABOVE_CENTRE:
+                    off_y = -1.0 * _off_y
+                case Placement.ABOVE_RIGHT:
+                    off_x = 0.5 * _off_x
+                    off_y = -1.0 * _off_y
+                    text_align = "left"
+                case Placement.BELOW_LEFT:
+                    off_x = -_off_x
+                    off_y = _off_y + nudge_y
+                    text_align = "right"
+                case Placement.BELOW_CENTRE:
+                    off_y = _off_y + font_size / 2.0 / globals.units
+                case Placement.BELOW_RIGHT:
+                    off_x = _off_x
+                    off_y = _off_y + nudge_y
+                    text_align = "left"
+                case Placement.LEFT:
+                    off_x = -_off_x
+                    off_y = font_size / 4.0 / globals.units
+                    text_align = "right"
+                case Placement.RIGHT:
+                    off_x = _off_x
+                    off_y = font_size / 4.0 / globals.units
+                    text_align = "left"
+                case Placement.OVER:
+                    pass  # uses defaults
+                case Placement.ABOVE | Placement.BELOW:
+                    feedback(
+                        "Label placement cannot be used for 'above' or 'below'.",
+                        True,
+                        True,
+                    )
+                case _:
+                    raise ValueError(f"Cannot handle place value {place}.")
+        elif feature_centre:
+            length = distance * self.hex_side  # fraction of radius
+            the_centre = geoms.point_from_angle(feature_centre, length, direction)
+        # ---- draw label
+        Text(
+            label,
+            x=the_centre.x + off_x,
+            y=the_centre.y + off_y,
+            align=text_align,
+            font_size=font_size,
+            font_name=font,
+            stroke=stroke,
+        )
 
     def process_track_town(
         self, hexagon: object, path_pair: list, fraction: float = 0.5
@@ -1357,26 +1452,24 @@ class XX18BaseObject(CoreGameObject):
                     )
                     # ---- town-on-track
                     if town:
-                        cntr, rotate = self.process_track_town(hxw, [start, end], town)
-                        # print(f"&n& {start=} {end=} {town=} => { cntr=} {rotate=}")
+                        ccentre, rotate = self.process_track_town(
+                            hxw, [start, end], town
+                        )
+                        # print(f"&n& {start=} {end=} {town=} => {ccentre=} {rotate=}")
                         label_size = kwargs.get("label_size", "medium")
-                        _label_loc = kwargs.get("label_location", "above")
-                        relative_location = self.relative_location(_label_loc)
-                        lwargs = self.process_label(
+                        _label_loc = kwargs.get("label_location", "below")
+                        relative_location = self.get_feature_label_placement(_label_loc)
+                        lwargs = self.process_label_settings(
                             label,
                             relative_location,
                             self.xxs["XX18_TOWN_DIAMETER"] / 2.0,
                             label_size,
                         )
-                        if relative_location in [
-                            RelativeLocation.ABOVE.value,
-                            RelativeLocation.ABOVE.value,
-                        ]:
-                            lblwargs = lwargs  # only Rect. label if above/below
-                        else:
-                            lblwargs = {}
+                        lblwargs = {}
+                        if relative_location in [Placement.ABOVE, Placement.BELOW]:
+                            lblwargs = lwargs  # only use Rect. label if above/below
                         Rectangle(
-                            cxy=cntr,
+                            cxy=ccentre,
                             height=self.xxs["XX18_TOWN_HEIGHT_OUTER"],
                             width=self.xxs["XX18_TOWN_WIDTH_OUTER"],
                             fill_stroke=track_outer_fill,
@@ -1384,28 +1477,21 @@ class XX18BaseObject(CoreGameObject):
                             rotation=rotate,
                             **{**kwargs, **lblwargs},
                         )
-                        if relative_location in [
-                            RelativeLocation.LEFT.value,
-                            RelativeLocation.RIGHT.value,
-                        ]:
-                            font_shift = (lwargs["label_size"] / 4.0) / globals.units
-                            if relative_location == RelativeLocation.LEFT.value:
-                                x = (
-                                    cntr.x
-                                    - font_shift
-                                    - self.xxs["XX18_TOWN_HEIGHT_OUTER"] / 2.0
-                                )
-                                lwargs["align"] = "right"
-                            if relative_location == RelativeLocation.RIGHT.value:
-                                x = (
-                                    cntr.x
-                                    + font_shift
-                                    + self.xxs["XX18_TOWN_HEIGHT_OUTER"] / 2.0
-                                )
-                                lwargs["align"] = "left"
-                            lwargs["font_name"] = self.xxs["XX18_TEXT_FONT"]
-                            lwargs["stroke"] = self.xxs["XX18_TEXT_STROKE"]
-                            Text(label, x=x, y=cntr.y, **lwargs)
+                        # ---- place town-on-track label
+                        if relative_location not in [Placement.ABOVE, Placement.BELOW]:
+                            feature_size = min(
+                                self.xxs["XX18_TOWN_HEIGHT_OUTER"],
+                                self.xxs["XX18_TOWN_WIDTH_OUTER"],
+                            )
+                            self.place_feature_label(
+                                # label=label,  # set in lwargs
+                                feature_centre=ccentre,
+                                feature_size=feature_size,
+                                place=relative_location,
+                                direction=None,
+                                distance=None,
+                                **lwargs,
+                            )
 
                     Hexagon(  # overlying black
                         cxy=geo.centre,
@@ -1465,7 +1551,7 @@ class XX18BaseObject(CoreGameObject):
                         )
                     if town:
                         Rectangle(
-                            cxy=cntr,  # as set for white above
+                            cxy=ccentre,  # as set for white above
                             height=self.xxs["XX18_TOWN_HEIGHT"],
                             width=self.xxs["XX18_TOWN_WIDTH"],
                             fill_stroke=track_inner_fill,
@@ -1803,16 +1889,20 @@ class XX18BaseObject(CoreGameObject):
         for _loc in _locations:
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
-            label_location = kwargs.get("label_location", "below")
+            # ---- handle label
+            label_location = kwargs.get("label_location", "below")  # could be dir/dist
             label_size = kwargs.get("label_size", "medium")
-            relative_location = self.relative_location(label_location)
-            lwargs = self.process_label(
+            relative_location = self.get_feature_label_placement(label_location)
+            lwargs = self.process_label_settings(
                 label,
                 relative_location,
                 self.xxs["XX18_TOWN_DIAMETER"] / 2.0,
                 label_size,
             )
-            # ---- style
+            lblwargs = {}
+            if relative_location in [Placement.ABOVE, Placement.BELOW]:
+                lblwargs = lwargs  # only use Circle/Rect. label if above/below
+            # ---- town style
             if not isinstance(style, str):
                 feedback(
                     "The town style must be a string;",
@@ -1820,6 +1910,7 @@ class XX18BaseObject(CoreGameObject):
                     True,
                     True,
                 )
+            feature_size = 0.0
             match _lower(style):
                 case "c" | "circle" | "circular" | "round":
                     # ---- * circle
@@ -1829,9 +1920,10 @@ class XX18BaseObject(CoreGameObject):
                         fill=town_fill,
                         stroke=town_stroke,
                         stroke_width=self.stroke_width_xx,
-                        **{**kwargs, **lwargs},
+                        **{**kwargs, **lblwargs},
                     )
-                case "r" | "rectangle" | "rectangular" | "flat":
+                    feature_size = self.xxs["XX18_TOWN_DIAMETER"] / 2.0
+                case "r" | "rect" | "rectangle" | "rectangular" | "flat":
                     # ---- * rectangle
                     Rectangle(
                         cxy=ccentre,
@@ -1841,7 +1933,22 @@ class XX18BaseObject(CoreGameObject):
                         stroke=self.xxs["XX18_TRACK_OUTER_FILL"],
                         stroke_width=self.stroke_width_xx,
                         rotation=rotation,
+                        **{**kwargs, **lblwargs},
                     )
+                    feature_size = max(
+                        self.xxs["XX18_TOWN_HEIGHT"], self.xxs["XX18_TOWN_WIDTH"]
+                    )
+            # ---- place the label
+            if relative_location not in [Placement.ABOVE, Placement.BELOW]:
+                self.place_feature_label(
+                    # label=label,  # set in lwargs
+                    feature_centre=ccentre,
+                    feature_size=feature_size,
+                    place=relative_location,
+                    direction=None,
+                    distance=None,
+                    **lwargs,
+                )
 
     def city(
         self,
@@ -1885,8 +1992,10 @@ class XX18BaseObject(CoreGameObject):
             if city_count == 3:
                 label_location = "below"
             label_size = kwargs.get("label_size", "medium")
-            relative_location = self.relative_location(label_location)
-            lwargs = self.process_label(label, relative_location, _radius, label_size)
+            relative_location = self.get_feature_label_placement(label_location)
+            lwargs = self.process_label_settings(
+                label, relative_location, _radius, label_size
+            )
             cwargs = {}
             cwargs["radius"] = _radius
             cwargs["fill"] = "white"
@@ -1900,10 +2009,31 @@ class XX18BaseObject(CoreGameObject):
                         cwargs["centre_shape"] = shapes[0]
                     else:
                         cwargs["centre_shape"] = None
+                    relative_location = self.get_feature_label_placement(label_location)
+                    lwargs = self.process_label_settings(
+                        label,
+                        relative_location,
+                        _radius,
+                        label_size,
+                    )
+                    lblwargs = {}
+                    if relative_location in [Placement.ABOVE, Placement.BELOW]:
+                        lblwargs = lwargs  # only use Circle/Rect. label if above/below
                     Circle(
                         cxy=ccentre,
-                        **{**kwargs, **lwargs, **cwargs},
+                        **{**kwargs, **lblwargs, **cwargs},
                     )
+                    # ---- place City 1 label
+                    if relative_location not in [Placement.ABOVE, Placement.BELOW]:
+                        self.place_feature_label(
+                            # label=label,  # set in lwargs
+                            feature_centre=ccentre,
+                            feature_size=_radius,
+                            place=relative_location,
+                            direction=None,
+                            distance=None,
+                            **lwargs,
+                        )
                 # ---- city 2
                 case 2:
                     cw = Point(ccentre.x - _radius, ccentre.y)
@@ -2421,21 +2551,35 @@ class XX18BaseObject(CoreGameObject):
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
             label_location = kwargs.get("label_location", "below")
-            relative_location = self.relative_location(label_location)
-            lwargs = self.process_label(
+            relative_location = self.get_feature_label_placement(label_location)
+            lwargs = self.process_label_settings(
                 label,
                 relative_location,
                 self.xxs["XX18_MOUNTAIN_SIDE"] / 2.0,
                 label_size,
             )
+            lblwargs = {}
+            if relative_location in [Placement.ABOVE, Placement.BELOW]:
+                lblwargs = lwargs  # only use Rect. label if above/below
             Triangle(
                 cx=ccentre.x,
                 cy=ccentre.y,
                 side=self.xxs["XX18_MOUNTAIN_SIDE"],
                 stroke_width=self.stroke_width_xx,
                 fill=self.xxs["XX18_MOUNTAIN_FILL"],
-                **{**kwargs, **lwargs},
+                **{**kwargs, **lblwargs},
             )
+            # ---- place town-on-track label
+            if relative_location not in [Placement.ABOVE, Placement.BELOW]:
+                self.place_feature_label(
+                    # label=label,  # set in lwargs
+                    feature_centre=ccentre,
+                    feature_size=0.5 * self.xxs["XX18_MOUNTAIN_SIDE"],
+                    place=relative_location,
+                    direction=None,
+                    distance=None,
+                    **lwargs,
+                )
 
     def phase_revenue(
         self,
@@ -2635,9 +2779,11 @@ class XX18BaseObject(CoreGameObject):
                 lwargs["title_size"] = label_size
                 kwargs["title_stroke"] = self.xxs["XX18_TEXT_STROKE"]
 
-                relative_label_location = self.relative_location(label_location)
+                relative_label_location = self.get_feature_label_placement(
+                    label_location
+                )
                 match relative_label_location:
-                    case RelativeLocation.LEFT.value:
+                    case Placement.LEFT:
                         if c_s.x <= c_e.x:
                             if c_s.y < c_e.y:
                                 pcs_heading = label
@@ -2648,7 +2794,7 @@ class XX18BaseObject(CoreGameObject):
                                 pce_heading = label
                             else:
                                 pce_title = label
-                    case RelativeLocation.RIGHT.value:
+                    case Placement.RIGHT:
                         if c_s.x >= c_e.x:
                             if c_s.y < c_e.y:
                                 pcs_heading = label
@@ -2659,8 +2805,18 @@ class XX18BaseObject(CoreGameObject):
                                 pce_heading = label
                             else:
                                 pce_title = label
-                    case RelativeLocation.BELOW.value:
+                    case Placement.BELOW:
                         text_offset = -1 * text_offset
+                    case Placement.ABOVE:
+                        pass
+                    case _:
+                        feedback(
+                            f'The label_location "{label_location}" cannot be'
+                            " used for a private railroad. Choose from:"
+                            ' "above", "below", "left", or "right".',
+                            True,
+                            True,
+                        )
 
             # ---- private circles (with label?)
             pcs = Circle(
@@ -2685,7 +2841,7 @@ class XX18BaseObject(CoreGameObject):
             )
             # ---- private line (with label?)
             match relative_label_location:
-                case RelativeLocation.ABOVE.value | RelativeLocation.BELOW.value:
+                case Placement.ABOVE | Placement.BELOW:
                     if pcs.x < pce.x:
                         pleft, pright = pcs, pce
                     else:
@@ -2699,7 +2855,7 @@ class XX18BaseObject(CoreGameObject):
                         curve=curve or 0.0,
                         **lwargs,
                     )
-                case RelativeLocation.RIGHT.value | RelativeLocation.LEFT.value | None:
+                case Placement.RIGHT | Placement.LEFT | None:
                     Line(
                         links=[pcs, pce],
                         stroke_width=self.stroke_width_xx,
@@ -2793,13 +2949,29 @@ class XX18BaseObject(CoreGameObject):
             geo = self.cells.get(_loc)
             ccentre = self.feature_location(geo, direction, distance)
             label_size = kwargs.get("label_size", "small")
+            image_size = 1.0
             label_location = kwargs.get("label_location", "below")
-            relative_label_location = self.relative_location(label_location)
-            offset = 0.5
-            lwargs = self.process_label(
-                label, relative_label_location, offset, label_size
+            relative_location = self.get_feature_label_placement(label_location)
+            lwargs = self.process_label_settings(
+                label,
+                relative_location,
+                1,
+                label_size,
             )
-            Image(_file, cxy=ccentre, **{**kwargs, **lwargs})
+            lblwargs = {}
+            if relative_location in [Placement.ABOVE, Placement.BELOW]:
+                lblwargs = lwargs  # only use Image label if above/below
+            Image(_file, cxy=ccentre, **{**kwargs, **lblwargs})
+            if relative_location not in [Placement.ABOVE, Placement.BELOW]:
+                self.place_feature_label(
+                    # label=label,  # set in lwargs
+                    feature_centre=ccentre,
+                    feature_size=image_size / 2.0,
+                    place=relative_location,
+                    direction=None,
+                    distance=None,
+                    **lwargs,
+                )
 
     def figure(
         self,

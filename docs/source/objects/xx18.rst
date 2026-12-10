@@ -585,15 +585,20 @@ and **must** follow the sequence below.
    along the radius.
 4. Feature **label**:  the name or text associated with a feature; for example,
    the name of a city, or the cost associated with a mountain.
-5. Feature **label location**: the place where the label is drawn relative
+5. Feature **label_location**: the place where the label is drawn relative
    to the feature; by default it is drawn ``below`` it.  The possible label
-   locations are: ``above``, ``below``, ``left``, or ``right``.
-
+   locations are: ``above``, ``below``, ``left``, ``right``, ``above_left``,
+   ``above_right``, ``above_centre``, ``below_left``,  ``below_right``,
+   ``below_centre``, and ``over``.  These can be abbreviated as ``a``, ``b``,
+   ``l``, ``r``, ``al``, ``ar``, ``ac``, ``bl``,``br``, ``bc`` and ``o``.
+   Labels drawn ``above`` or ``below`` will generally be rotated with the
+   feature itself, whereas other label placements draw the text parallel to
+   the top of the board.
 
 This general pattern of feature specification is changed somewhat for the
 following features: *hex_fill*, *highlight*, *private* railroads, and
-*track_edge*.  See the specific feature examples and description below for
-details of the differences.
+*track_edge*.  See these specific feature examples and description below
+for the details of the differences.
 
 
 Construction of Examples
@@ -1075,6 +1080,10 @@ must appear, are as follows:
    or ``right`` draw the label next to the start or end circles; while
    ``above`` or ``below`` draw the label centred on the connecting line,
    at a distance based on the font size
+
+The other change, for private railroads is that their *label_location* can
+only be ``above``, ``below``, ``left``, or ``right`` (abbreviated as ``a``,
+``b``,  ``l``, or ``r``).
 
 
 Feature #9. Offboard Income: Pointy

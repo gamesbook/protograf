@@ -104,6 +104,7 @@ class Placement(Enum):
     BELOW_RIGHT = "br"
     LEFT = "l"
     RIGHT = "r"
+    OVER = "o"
 
 
 class RelativeLocation(Enum):
