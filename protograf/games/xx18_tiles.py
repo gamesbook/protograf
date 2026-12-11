@@ -86,8 +86,6 @@ class XX18TilesObject(XX18BaseObject):
         if not self.cols:
             self.cols = 8
         self._validate_choices()
-        # ---- setup
-        self.setup_tiles()
 
     def game_name_error(self):
         """Generate feedback if incorrect game name used."""
@@ -96,17 +94,38 @@ class XX18TilesObject(XX18BaseObject):
         """Check and reset user choices for valid selections."""
         return True
 
-    def setup_tiles(self):
-        """Create tile layout for the required grid"""
-        from protograf.protos import Hexagons
+    def draw_frames(self) -> list:
+        """Draw outlines for all Tiles on a page.
 
+        Returns:
+            list of ShapeGeometry tuples
+        """
+        from protograf.protos import Hexagon
+
+        geometries = []
         # ---- game-based defaults
-        # Point(top_x, top_x) is the top-left point of the VirtualLocations (grid points)
+        # Point(top_x, top_x) is the top-left point of the gris
         top_x = self.x if self.kwargs.get("x") else 0
         top_y = self.y if self.kwargs.get("y") else 0
         hex_color = self.fill if (self.fill or self.fill is None) else self.plain_hex
-        x_offset = 0
-        # x_offset = -0.5 * self.cell_size
+        # ---- calculate space
+        col_space = (
+            globals.page.width
+            - globals.margins.left
+            - globals.margins.right
+            - self.hex_side
+        )
+        row_space = globals.page.height - globals.margins.top - globals.margins.bottom
+        cols = int(col_space / self.hex_diameter)
+        rows = int(row_space / self.hex_height)
+        # breakpoint()
+        # ---- draw hexagons
+        for row in range(0, rows):
+            for col in range(0, cols):
+                h = Hexagon()
+                geometries.append(h.geo)
+
+        return geometries
 
     def process_tiles(self):
         """Create each tile's details for the required grid"""
@@ -115,3 +134,7 @@ class XX18TilesObject(XX18BaseObject):
             pass
             # validate Tile type? or use Tuples?
             # process features on Tile "process_locations", where name is feature type
+
+    def draw(self):
+        """Draw tiles, with frames, grid marks and bleed."""
+        self.draw_frames()

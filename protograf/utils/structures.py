@@ -599,6 +599,25 @@ class Vertex:
 
 
 @dataclass
+class XXTile:
+    """Defining properties for an 18xx-series game hexagonal tile
+
+    Properties:
+
+    - id (str): a unique identifier for the tile (usually a number)
+    - copies (int): how many should be created
+    - fill (str): the primary fill color for the hexagon
+    - features (list): list of strings, each containing the details for a
+      different feature
+    """
+
+    id: str | None = "1"
+    copies: int | None = 1
+    fill: str | None = "xyellow"
+    features: list | None = None
+
+
+@dataclass
 class VirtualHex:
     """VirtualHex is an identified Hex in a HexHexLocations array"""
 

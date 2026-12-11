@@ -136,43 +136,6 @@ class XX18GameObject(XX18BaseObject):
         """Check and reset user choices for valid selections."""
         return True
 
-    def load_settings(self, filepath: str = None) -> dict:
-        """Load settings to override dfaults from a JSON file."""
-        config = DEFAULT_SETTINGS.copy()  # copy of the defaults
-        if filepath:
-            path = Path(filepath)
-            if not path.exists():
-                # relative paths
-                if not os.path.isabs(filepath):
-                    script_path = tools.script_path()
-                    file_local = os.path.join(script_path, filepath)
-                # check image exists
-                if platform == "linux" or platform == "linux2":
-                    file_local = os.path.normpath(
-                        file_local.replace("\\", "/")
-                    ).replace(os.sep, "/")
-                path = Path(file_local)
-                if not path.exists():
-                    feedback(
-                        f'The settings file "{filepath}" cannot be found.',
-                        " Reverting to the default settings.",
-                        False,
-                        True,
-                    )
-                    return config
-            try:
-                with path.open("r", encoding="utf-8") as file:
-                    user_settings = json.load(file)
-                    config.update(user_settings)  # override defaults with file values
-            except json.JSONDecodeError as err:
-                feedback(
-                    f'Invalid JSON syntax in "{filepath}" ({err}).',
-                    " Reverting to the default settings.",
-                    False,
-                    True,
-                )
-        return config
-
     def draw_debug_labels(self):
         """Draw Hexagon labels overlays"""
         from protograf.protos import Text
