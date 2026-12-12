@@ -41,6 +41,12 @@ python objects/ominoes_basic.py --no-png -d /tmp/demo
 python objects/pentominoes.py --no-png -d /tmp/demo
 python objects/polyominoes.py --no-png -d /tmp/demo
 python objects/racetrack.py --no-png -d /tmp/demo
+# ---- examples: XX18
+python objects/18xx.py --no-png -d /tmp/demo
+python objects/18xx_map.py --no-png -d /tmp/demo
+python objects/18xx_market.py --no-png -d /tmp/demo
+python objects/18xx_tiles.py --no-png -d /tmp/demo
+python objects/18xx_tiles_manifest.py --no-png -d /tmp/demo
 # ---- boards: abstract
 echo -e "\nCreating abstract boards..."
 python boards/abstract/chessboard.py --no-png -d /tmp/demo

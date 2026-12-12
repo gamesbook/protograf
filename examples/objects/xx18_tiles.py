@@ -17,7 +17,6 @@ Create(
 
 # ---- blank tile
 xtb = XX18Tiles(
-    fill=None,
     tiles=[
         XXTile(),
     ]
@@ -81,31 +80,39 @@ xtc = XX18Tiles(
 XX18State(tiles=xtc)
 
 # ---- TEST tiles
-# PageBreak()
-# xtt = XX18Tiles(
-#     tiles=[
-#         XXTile(existing=1, copies=1),
-#         XXTile(existing=5, copies=1),
-#         XXTile(existing=6, copies=1),
-#         XXTile(existing=7, copies=1),
-#         XXTile(existing=14, copies=1),
-#         XXTile(existing=15, copies=1),
-#         XXTile(existing=16, copies=1),
-#         XXTile(existing=19, copies=1),
-#         XXTile(existing=53, copies=1),
-#         XXTile(existing=54, copies=1),
-#         XXTile(existing=59, copies=1),
-#         XXTile(existing=61, copies=1),
-#         XXTile(existing=20, copies=1),
-#         XXTile(existing=43, copies=1),
-#         XXTile(existing=70, copies=1),
-#         XXTile(existing=44, copies=1),
-#         XXTile(existing=45, copies=1),
-#         XXTile(existing=46, copies=1),
-#         XXTile(existing=47, copies=1),
-#     ],
-# )
-# XX18State(tiles=xtt)
+PageBreak()
+xtt = XX18Tiles(
+    tiles=[
+        # XXTile(existing=1, copies=1),
+        # XXTile(existing=5, copies=1),
+        # XXTile(existing=6, copies=1),
+        # XXTile(existing=7, copies=1),
+        # XXTile(existing=14, copies=1),
+        # XXTile(existing=15, copies=1),
+        # XXTile(existing=16, copies=1),
+        # XXTile(existing=19, copies=1),
+        # XXTile(existing=53, copies=1),
+        # XXTile(existing=54, copies=1),
+        # XXTile(existing=59, copies=1),
+        # XXTile(existing=61, copies=1),
+        # XXTile(existing=20, copies=1),
+        # XXTile(existing=43, copies=1),
+        # XXTile(existing=70, copies=1),
+        # XXTile(existing=44, copies=1),
+        XXTile(existing=45, copies=1),
+        XXTile(existing=46, copies=1),
+        XXTile(existing=47, copies=1),
+        XXTile(existing=64, copies=1),
+        XXTile(existing=65, copies=1),
+        XXTile(existing=66, copies=1),
+        XXTile(existing=59, copies=1),
+        XXTile(existing=63, copies=1),
+        XXTile(existing=62, copies=1),
+        XXTile(existing=67, copies=1),
+        XXTile(existing=68, copies=1),
+    ],
+)
+XX18State(tiles=xtt)
 
 
 # ---- unusual tiles
@@ -138,13 +145,13 @@ xt3 = XX18Tiles(
 XX18State(tiles=xt3)
 
 Save(
-    output='png',
-    dpi=300,
-    directory="../docs/source/images/objects",
-    names=[
-        'xx18_tiles_blank',
-        'xx18_tiles_1830_yellow',
-        'xx18_tiles_existing',
-        'xx18_tiles_unusual',
-    ]
+    # output='png',
+    # dpi=300,
+    # directory="../docs/source/images/objects",
+    # names=[
+    #     'xx18_tiles_blank',
+    #     'xx18_tiles_1830_yellow',
+    #     'xx18_tiles_existing',
+    #     'xx18_tiles_unusual',
+    # ]
 )

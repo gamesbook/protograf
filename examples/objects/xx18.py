@@ -363,7 +363,7 @@ xgmis = XX18Game(
     label=True,
     label_size=18,
     features=[
-        ('A1', 'tile-letter', (330, 0.6), "Y"),
+        ('A1', 'letter', (330, 0.6), "Y"),
         ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),

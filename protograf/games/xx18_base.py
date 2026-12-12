@@ -163,8 +163,7 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "offboard_label",
     "phase_revenue",
     "phase-revenue",
-    "tile_letter",
-    "tile-letter",
+    "letter",
     "hex_fill",
     "highlight",
     "block",
@@ -682,8 +681,8 @@ class XX18BaseObject(CoreGameObject):
                     distance=fdistance,
                     **kwargs,
                 )
-            case "tile_letter" | "tile-letter" | "tileletter":
-                self.tile_letter(
+            case "letter":
+                self.letter(
                     location=fhexagon,
                     label=flabel,
                     direction=fdirection,
@@ -1334,16 +1333,16 @@ class XX18BaseObject(CoreGameObject):
                 if self.orientation == HexOrientationName.POINTY.value:
                     if start not in ALLOWED_POINTY or end not in ALLOWED_POINTY:
                         feedback(
-                            f"The track start and end must be chosen from '{ALLOWED_POINTY}';",
-                            f" the option '{edges}' is not allowed for {_loc}.",
+                            f'The track start and end must be chosen from "{ALLOWED_POINTY}";'
+                            f' the option "{edges}" is not allowed for {_loc}.',
                             True,
                             True,
                         )
                 elif self.orientation == HexOrientationName.FLAT.value:
                     if start not in ALLOWED_FLAT or end not in ALLOWED_FLAT:
                         feedback(
-                            f"The track start and end must be chosen from '{ALLOWED_FLAT}';",
-                            f" the option '{edges}' is not allowed for {_loc}.",
+                            f'The track start and end must be chosen from "{ALLOWED_FLAT}";'
+                            f' the option "{edges}" is not allowed for {_loc}.',
                             True,
                             True,
                         )
@@ -2293,7 +2292,7 @@ class XX18BaseObject(CoreGameObject):
                         **kwargs,
                     )
 
-    def tile_letter(
+    def letter(
         self,
         location: str = None,
         label: str = None,
@@ -2302,7 +2301,7 @@ class XX18BaseObject(CoreGameObject):
         stroke: str = None,
         **kwargs,
     ):
-        """Draw Tile Letter at hex location(s).
+        """Draw a Letter (or two) at hex location(s).
 
         Args:
             location (str): grid reference or references for one or more hexagons
@@ -2313,7 +2312,7 @@ class XX18BaseObject(CoreGameObject):
         """
         from protograf.protos import Text
 
-        _locations = self.process_locations(location, "tile_letter")
+        _locations = self.process_locations(location, "letter")
         letter_stroke = self.process_color(stroke, self.xxs["XX18_TEXT_STROKE"])
         text_size = kwargs.get("label_size", self.xxs["XX18_TEXT_XXL"])
         label_size = self.process_text_size(text_size)
@@ -2327,8 +2326,8 @@ class XX18BaseObject(CoreGameObject):
                 xy=ccentre,
                 stroke=letter_stroke,
                 stroke_width=self.stroke_width_xx,
-                font_size=label_size,
-                font_name=self.xxs["XX18_TEXT_FONT_BOLD"],
+                font_size=self.xxs["XX18_TEXT_LETTER"],
+                font_name=self.xxs["XX18_TEXT_FONT_LETTER"],
             )
 
     def offboard_label(

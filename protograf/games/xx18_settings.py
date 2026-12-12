@@ -23,10 +23,10 @@ DEFAULT_SETTINGS = {
     "XX18_REVENUE_DIAMETER": 0.8,  # cm
     "XX18_REVENUE_STROKE": "black",
     "XX18_REVENUE_FILL": "white",
-    "XX18_TRACK_SOLID_WIDTH": 0.3,  # cm
-    "XX18_TRACK_DASHED_WIDTH": 0.3,  # cm
-    "XX18_TRACK_INNER_WIDTH": 0.4,  # cm
-    "XX18_TRACK_OUTER_WIDTH": 0.5,  # cm
+    "XX18_TRACK_SOLID_WIDTH": 0.25,  # cm
+    "XX18_TRACK_DASHED_WIDTH": 0.25,  # cm
+    "XX18_TRACK_INNER_WIDTH": 0.33,  # cm
+    "XX18_TRACK_OUTER_WIDTH": 0.45,  # cm
     "XX18_TRACK_INNER_THIN_WIDTH": 0.1,  # cm
     "XX18_TRACK_OUTER_THIN_WIDTH": 0.15,  # cm
     "XX18_TRACK_INNER_FILL": "black",
@@ -51,7 +51,7 @@ DEFAULT_SETTINGS = {
     "XX18_DEBUG_FONT_OFFSET_Y": 0.0,
     "XX18_DEBUG_FONT_NAME": "Helvetica",
     "XX18_STROKE": "black",
-    "XX18_STROKE_WIDTH": 1,  # points
+    "XX18_STROKE_WIDTH": 1.5,  # points
     "XX18_STROKE_WIDTH_BLOCK": 7,  # points
     "XX18_STROKE_WIDTH_HIGHLIGHT": 8,  # points
     "XX18_STROKE_TRANSPARENCY_HIGHLIGHT": 50,  # percent
@@ -72,6 +72,8 @@ DEFAULT_SETTINGS = {
     "XX18_TEXT_ID": 10,  # points
     "XX18_TEXT_FONT": "Times-Roman",
     "XX18_TEXT_FONT_BOLD": "Times-Bold",
+    "XX18_TEXT_LETTER": 20,  # points
+    "XX18_TEXT_FONT_LETTER": "Times-Bold",
     # ---- color constants
     "XX18_TILE_YELLOW": "#FDD800",
     "XX18_TILE_GREEN": "#91BE2E",

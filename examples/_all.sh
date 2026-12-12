@@ -41,6 +41,12 @@ python objects/ominoes_basic.py
 python objects/pentominoes.py
 python objects/polyominoes.py
 python objects/racetrack.py
+# ---- examples: XX18
+python objects/18xx.py
+python objects/18xx_map.py
+python objects/18xx_market.py
+python objects/18xx_tiles.py
+python objects/18xx_tiles_manifest.py
 # ---- boards: abstract
 echo -e "\nCreating abstract boards..."
 python boards/abstract/chessboard.py

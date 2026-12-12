@@ -613,7 +613,7 @@ class XXTile:
     """
 
     id: str | None = "1"
-    existing: str | None =  None
+    existing: str | None = None
     copies: int | None = 1
     fill: str | None = "xyellow"
     features: list | None = None

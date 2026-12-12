@@ -1219,7 +1219,7 @@ Feature #11. Miscellaneous
 
       .. code:: python
 
-        ('A1', 'tile-letter', (330, 0.6), "Y"),
+        ('A1', 'letter', (330, 0.6), "Y"),
         ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),
@@ -1236,8 +1236,8 @@ Feature #11. Miscellaneous
 This example shows how to add various kinds of special, or more unusual,
 features to the board. These are:
 
-* A **tile_letter** is a single large character drawn either at the centre
-  of the hexagon, or at an offset, by setting the values for
+* A **letter** is a single large character (or maybe two) drawn either at the
+  centre of the hexagon, or at an offset, by setting the values for
   ``(direction, distance)``. See the example in ``A1``.
 * A **town_border**, as shown in ``A3`` depicts a town with a white line
   drawn around it; other specifications for a town can be used as normal.
@@ -1898,7 +1898,9 @@ the ``XX18Game()`` command, that be changed in a JSON file; see
 * ``"XX18_TEXT_XXL"`` - default is ``24`` points; extra-extra large text
 * ``"XX18_TEXT_XXXL"`` - default is ``28`` points; super-size text
 * ``"XX18_TEXT_FONT"`` - default is ``Times-Roman``; font name used throughout
-* ``"XX18_TEXT_FONT_BOLD"`` - default is ``Times-Bold``; font name for tile_letter
+* ``"XX18_TEXT_FONT_BOLD"`` - default is ``Times-Bold``
+* ``"XX18_TEXT_LETTER"`` - default is ``20`` points; font size for letter feature
+* ``"XX18_TEXT_FONT_LETTER"`` - default is ``Times-Bold``; font name for letter feature
 * ``"XX18_OFFBOARD_TEXT_STROKE"`` - default is ``"black"``; offboard text
 * ``"XX18_OFFBOARD_TEXT_SIZE"`` - default is ``16`` points; offboard text
 * ``"XX18_OFFBOARD_TEXT_FONT"`` - default is ``"Times-Bold"``; offboard text
@@ -1996,7 +1998,7 @@ then switch that out with a substitute /fallback value.
 * ``river_line(location, position, stroke, breadth, color)``
 * ``spike(location, position, size, color)``
 * ``symbol(location, label, direction, distance, name, label_size)``
-* ``tile_letter(location, label, direction, distance, stroke, label_size)``
+* ``letter(location, label, direction, distance, stroke, label_size)``
 * ``offboard_label(location, label, direction, distance, stroke, label_size)``
 * ``town(location, label, direction, distance, style, rotation, color, stroke, label_size)``
 * ``track(location, label, position, town, color, style)``

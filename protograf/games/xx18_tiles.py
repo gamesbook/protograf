@@ -2,19 +2,12 @@
 """
 protograf 18XX game tiles
 
-Credits:
-    * Most symbols are sourced from the Noun Project (https://thenounproject.com)
-      and are licensed under CC BY 3.0; see resources/xx18/symbols/CREDITS.md
-    * Other icons are sourced as follows:
-        *  mountain-silhouette.svg and mountain-silhouette-grey.svg are from
-           https://www.freepatternsarea.com/designs/mountain-silhouette-vector-art-designs/
-
 Notes:
     * all arrays, such the hexagons of a board, are (col,row) with 1-based values
     * See "Summary of functions" in xx18_base.py
     * See "Standard, named 18xx colors"  in xx18_base.py
-    * Drawing on a tile will be done following the order in which features
-      are provided to it
+    * Drawing on a tile will be done according to the order in which features
+      are provided
 """
 
 # lib
@@ -43,7 +36,7 @@ from .xx18_base import (
     ALLOWED_POINTY,
     ALLOWED_FLAT,
 )
-from .xx18_tile_sets import XX18_EXISTING
+from .xx18_tile_sets import XX18_EXISTING, XX18_MANIFESTS
 
 
 class XX18TilesObject(XX18BaseObject):
@@ -70,6 +63,7 @@ class XX18TilesObject(XX18BaseObject):
         self.hex_height = self.hex_side * math.sqrt(3)  # cm
         self.hex_diameter = 2 * self.hex_side  # cm
         self.cell_size = self.hex_height
+        self.manifest = self._commons("manifest") or kwargs.get("manifest") or {}
         _bleed = self._commons("bleed") or kwargs.get("bleed") or None
         self.bleed = tools.as_float(_bleed, "bleed", minimum=0.0) if _bleed else None
         self.bleed_diameter = 0.0  # set in create_frames()
@@ -78,14 +72,43 @@ class XX18TilesObject(XX18BaseObject):
             self.rows = 1
         if not self.cols:
             self.cols = 1
-        self._validate_choices()
+        self.check_choices()
+        if self.manifest and not self.tiles:
+            self.set_tiles_from_manifest()
 
     def game_name_error(self):
         """Generate feedback if incorrect game name used."""
 
-    def _validate_choices(self) -> bool:
+    def check_choices(self) -> bool:
         """Check and reset user choices for valid selections."""
+        if self.tiles and self.manifest:
+            feedback(
+                'There cannot be both "tiles" and "manifest" set for XX18Tiles.',
+                True,
+                True,
+            )
+        if not self.tiles and not self.manifest:
+            feedback(
+                'There must be either "tiles" or "manifest" set for XX18Tiles.',
+                True,
+                True,
+            )
         return True
+
+    def set_tiles_from_manifest(self):
+        """Set all tile values from a pre-existing manifest"""
+        match self.manifest:
+            case "1830":
+                self.tiles = XX18_MANIFESTS.get("XX18_1830")
+            case "1889":
+                self.tiles = XX18_MANIFESTS.get("XX18_1889")
+            case _:
+                feedback(
+                    f'Sorry, the "{self.manifest}" manifest is not available for XX18Tiles.',
+                    True,
+                    True,
+                )
+                self.tiles = []
 
     def create_frames(self, offset: bool = True):
         """Create placeholder hexagons on a page for all Tiles on a page.
@@ -137,7 +160,7 @@ class XX18TilesObject(XX18BaseObject):
                     fill=None,
                     stroke_transparency=100,
                 )
-                key = f"c{col + 1}r{row + 1}"
+                key = f"C{col + 1}R{row + 1}"
                 self.cells[key] = h.geo
 
     def process_tiles(self):
@@ -177,8 +200,8 @@ class XX18TilesObject(XX18BaseObject):
                     )
                 else:
                     try:
-                        tile_fill = the_tile['fill']
-                        tile_features = the_tile['features']
+                        tile_fill = the_tile["fill"]
+                        tile_features = the_tile["features"]
                     except KeyError:
                         feedback(
                             f'The existing tile "ID:{tile_id}" has not been properly defined!',
@@ -191,7 +214,7 @@ class XX18TilesObject(XX18BaseObject):
             # ---- create a tile for each copy
             for copy in range(0, tile.copies):
                 # ---- * get placeholder hex
-                key = f"c{col}r{row}"  # grid "location"
+                key = f"C{col}R{row}"  # grid "location"
                 hxg = self.cells[key]
                 hgs = None
                 # ---- * draw filled hexagon in correct color
