@@ -51,9 +51,9 @@ from protograf.utils.structures import (  # named tuples; enums
 from protograf.utils.tools import _lower
 
 # local
+from .xx18_settings import DEFAULT_SETTINGS
 from .xx18_base import (
     XX18BaseObject,
-    DEFAULT_SETTINGS,
     XX18_RESOURCES,
     XX18_SYMBOL_SET,
     XX18_FEATURE_SET,

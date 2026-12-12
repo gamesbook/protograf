@@ -34,15 +34,16 @@ from protograf.utils.structures import (  # named tuples; enums
 from protograf.utils import tools
 
 # local
+from .xx18_settings import DEFAULT_SETTINGS
 from .xx18_base import (
     XX18BaseObject,
-    DEFAULT_SETTINGS,
     XX18_RESOURCES,
     XX18_SYMBOL_SET,
     XX18_FEATURE_SET,
     ALLOWED_POINTY,
     ALLOWED_FLAT,
 )
+from .xx18_tile_sets import XX18_EXISTING
 
 
 class XX18TilesObject(XX18BaseObject):
@@ -147,19 +148,53 @@ class XX18TilesObject(XX18BaseObject):
         row = 1
         col = 1
         for tile_num, tile in enumerate(self.tiles):
+            # ---- get Tile ID as str
+            tile_id = str(tile.existing) if tile.existing else str(tile.id)
             if not isinstance(tile.copies, int) or tile.copies < 1:
                 feedback(
-                    f'Tile "ID:{tile.id}" copies property must be a whole number'
+                    f'Tile "ID:{tile_id}" copies property must be a whole number'
                     f' greater than 0; not "{tile.copies}"',
                     True,
                     True,
                 )
+            # ---- track the Tile ID
+            if tile_id in tiles_ids:
+                feedback(
+                    f'Tile "ID:{tile_id}" ID property must be unique.',
+                    True,
+                    True,
+                )
+            else:
+                tiles_ids.append(tile_id)
+            # ---- process existing
+            if tile.existing:
+                the_tile = XX18_EXISTING.get(tile_id, None)
+                if not the_tile:
+                    feedback(
+                        f'There is no existing tile associated with "ID:{tile_id}"',
+                        True,
+                        True,
+                    )
+                else:
+                    try:
+                        tile_fill = the_tile['fill']
+                        tile_features = the_tile['features']
+                    except KeyError:
+                        feedback(
+                            f'The existing tile "ID:{tile_id}" has not been properly defined!',
+                            True,
+                            True,
+                        )
+            else:
+                tile_fill = tile.fill
+                tile_features = tile.features
+            # ---- create a tile for each copy
             for copy in range(0, tile.copies):
-                # ---- get placeholder hex
+                # ---- * get placeholder hex
                 key = f"c{col}r{row}"  # grid "location"
                 hxg = self.cells[key]
                 hgs = None
-                # ---- draw filled hexagon in correct color
+                # ---- * draw filled hexagon in correct color
                 if self.bleed:
                     # larger hex with color
                     Hexagon(
@@ -167,7 +202,7 @@ class XX18TilesObject(XX18BaseObject):
                         cy=hxg.c.y,
                         orientation="flat",
                         radius=self.bleed_diameter / 2.0,
-                        fill=tile.fill,
+                        fill=tile_fill,
                         stroke=None,
                     )
                     # smaller hex with pins
@@ -176,7 +211,7 @@ class XX18TilesObject(XX18BaseObject):
                         cy=hxg.c.y,
                         orientation="flat",
                         radius=self.hex_side,
-                        fill=tile.fill,
+                        fill=tile_fill,
                         stroke=None,
                         pins=True,
                         pins_stroke=self.kwargs.get("pins_stroke", "white"),
@@ -189,47 +224,38 @@ class XX18TilesObject(XX18BaseObject):
                         cy=hxg.c.y,
                         orientation="flat",
                         radius=self.hex_side,
-                        fill_stroke=tile.fill,
+                        fill_stroke=tile_fill,
                     )
-                # ---- draw all features
-                if tile.features:
-                    if not isinstance(tile.features, (list, tuple)):
+                # ---- * draw all features
+                if tile_features:
+                    if not isinstance(tile_features, (list, tuple)):
                         feedback(
-                            f'Tile "ID:{tile.id}" features property must be a list.',
+                            f'Tile "ID:{tile_id}" features property must be a list.',
                             True,
                             True,
                         )
-                    for feature in tile.features:
+                    for feature in tile_features:
                         if not isinstance(feature, tuple):
                             feedback(
-                                f'Tile "ID:{tile.id}" feature "{feature}" must be a set of strings.',
+                                f'Tile "ID:{tile_id}" feature "{feature}" must be a set of strings.',
                                 True,
                                 True,
                             )
                         keyed_feature = (key,) + feature
                         self.process_feature(keyed_feature)
-                # ---- track the tile ID
-                if tile.id in tiles_ids:
-                    feedback(
-                        f'Tile "ID:{tile.id}" ID property must be unique.',
-                        True,
-                        True,
-                    )
-                else:
-                    tiles_ids.append(str(tile.id))
-                # ---- draw the tile ID
+                # ---- * draw the tile ID
                 hhx = hgs.geo if hgs else hxg  # pick right size
                 id_x = hhx.s.x + (hhx.se.x - hhx.s.x) * 2.0 / 3.0
                 id_y = hhx.s.y - 0.33 * self.xxs["XX18_TEXT_ID"] / globals.units
                 Text(
-                    tile.id,
+                    tile_id,
                     x=id_x,
                     y=id_y,
                     font_size=self.xxs["XX18_TEXT_ID"],
                     font_name=self.xxs["XX18_TEXT_FONT"],
                     stroke=self.xxs["XX18_STROKE"],
                 )
-                # ---- on to the next tile
+                # ---- * on to the next tile/copy
                 col += 1
                 if col > self.cols:
                     col = 1
