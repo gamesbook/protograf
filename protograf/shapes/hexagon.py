@@ -1973,6 +1973,60 @@ class HexShape(BaseShape):
                     label=self.coord_text, x=self.x_d, y=self.y_d, shape=self
                 )
 
+        # ---- pin lines marks
+        if self.pins:  # and not kwargs.get("card_back", False):
+            pin_len = self.unit(self.pins_length)
+            pg_tl = Point(0, 0)
+            pg_tr = Point(globals.page.size[0], 0)
+            pg_bl = Point(0, globals.page.size[1])
+            pg_br = Point(globals.page.size[0], globals.page.size[1])
+            v0, v1, v2, v3, v4, v5 = (  # anti-clockwise from west-point
+                self.vertices[0],
+                self.vertices[1],
+                self.vertices[2],
+                self.vertices[3],
+                self.vertices[4],
+                self.vertices[5],
+            )
+            # pin - w edge (pointy) / sw edge (flat)
+            pn0b = geoms.point_beyond_line(v1, v0, pin_len)
+            cnv.draw_line(v0, pn0b)
+            pn1a = geoms.point_beyond_line(v0, v1, pin_len)
+            cnv.draw_line(v1, pn1a)
+            # pin - sw edge (pointy) / s edge (flat)
+            pn1b = geoms.point_beyond_line(v2, v1, pin_len)
+            cnv.draw_line(v1, pn1b)
+            pn2a = geoms.point_beyond_line(v1, v2, pin_len)
+            cnv.draw_line(v2, pn2a)
+            # pin - se edge (pointy) / se edge (flat)
+            pn2b = geoms.point_beyond_line(v3, v2, pin_len)
+            cnv.draw_line(v2, pn2b)
+            pn3a = geoms.point_beyond_line(v2, v3, pin_len)
+            cnv.draw_line(v3, pn3a)
+            # pin - e edge (pointy) / ne edge (flat)
+            pn3b = geoms.point_beyond_line(v4, v3, pin_len)
+            cnv.draw_line(v3, pn3b)
+            pn4a = geoms.point_beyond_line(v3, v4, pin_len)
+            cnv.draw_line(v4, pn4a)
+            # pin - ne edge (pointy) / n edge (flat)
+            pn4b = geoms.point_beyond_line(v5, v4, pin_len)
+            cnv.draw_line(v4, pn4b)
+            pn5a = geoms.point_beyond_line(v4, v5, pin_len)
+            cnv.draw_line(v5, pn5a)
+            # pin - w edge (pointy) / nw edge (flat)
+            pn5b = geoms.point_beyond_line(v0, v5, pin_len)
+            cnv.draw_line(v5, pn5b)
+            pn0a = geoms.point_beyond_line(v5, v0, pin_len)
+            cnv.draw_line(v0, pn0a)
+            # done
+            gargs = {}
+            gargs["stroke"] = self.pins_stroke
+            gargs["stroke_width"] = self.pins_stroke_width
+            gargs["stroke_transparency"] = self.pins_transparency
+            gargs["stroke_ends"] = self.pins_ends
+            gargs["dotted"] = self.pins_dotted
+            self.set_canvas_props(cnv=None, index=ID, **gargs)
+
         # ---- grid marks
         if self.grid_marks:  # and not kwargs.get("card_back", False):
             delta_grid = self.unit(self.grid_marks_length)

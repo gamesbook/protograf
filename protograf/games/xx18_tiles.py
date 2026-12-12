@@ -18,31 +18,20 @@ Notes:
 """
 
 # lib
-import json
-from importlib.resources import files
+# import json
 import math
-import os
-from pathlib import Path
-from sys import platform
 
 # third party
 
 # module
 from protograf import globals
-from protograf.base import BaseShape
-from protograf.utils import tools, colrs, geoms
 
 # from protograf.utils.constants import GRID_SHAPES_WITH_CENTRE
 from protograf.utils.messaging import feedback
 from protograf.utils.structures import (  # named tuples; enums
     AbstractBoardType,
-    RelativeLocation,
-    HexOrientation,
-    HexOrientationName,
-    Point,
-    ShapeGeometry,
 )
-from protograf.utils.tools import _lower
+from protograf.utils import tools
 
 # local
 from .xx18_base import (
@@ -60,10 +49,10 @@ class XX18TilesObject(XX18BaseObject):
     """Create a XX18TilesObject for a given canvas."""
 
     def __init__(self, _object=None, canvas=None, **kwargs):
+        kwargs["orientation"] = "flat"
         super().__init__(_object=_object, canvas=canvas, **kwargs)
-        # ---- 18xx game
+        # ---- 18xx tiles
         self.tiles = self._commons("tiles") or kwargs.get("tiles") or []
-        # print(f"&&& xx18 {self.features=}")
         self.game_class = "XX18Tiles"
         self.board_type = AbstractBoardType.HEXAGONAL
         self.board_pattern = "hexagonal"
@@ -80,11 +69,14 @@ class XX18TilesObject(XX18BaseObject):
         self.hex_height = self.hex_side * math.sqrt(3)  # cm
         self.hex_diameter = 2 * self.hex_side  # cm
         self.cell_size = self.hex_height
+        _bleed = self._commons("bleed") or kwargs.get("bleed") or None
+        self.bleed = tools.as_float(_bleed, "bleed", minimum=0.0) if _bleed else None
+        self.bleed_diameter = 0.0  # set in create_frames()
         # ---- add in defaults
         if not self.rows:
-            self.rows = 8
+            self.rows = 1
         if not self.cols:
-            self.cols = 8
+            self.cols = 1
         self._validate_choices()
 
     def game_name_error(self):
@@ -94,47 +86,161 @@ class XX18TilesObject(XX18BaseObject):
         """Check and reset user choices for valid selections."""
         return True
 
-    def draw_frames(self) -> list:
-        """Draw outlines for all Tiles on a page.
+    def create_frames(self, offset: bool = True):
+        """Create placeholder hexagons on a page for all Tiles on a page.
+
+        Args:
+            offset (bool): draw odd rows "indented" so edges align for cutting
 
         Returns:
-            list of ShapeGeometry tuples
+            list of ShapeGeometry namedtuples
+
+        Notes:
+            * Creates dict of hexagon ShapeGeometry tuples, keyed on col & row
         """
         from protograf.protos import Hexagon
 
-        geometries = []
+        self.cells = {}  # as for XX18 board, but with different keys
         # ---- game-based defaults
-        # Point(top_x, top_x) is the top-left point of the gris
         top_x = self.x if self.kwargs.get("x") else 0
         top_y = self.y if self.kwargs.get("y") else 0
-        hex_color = self.fill if (self.fill or self.fill is None) else self.plain_hex
-        # ---- calculate space
+        if self.bleed:
+            hex_height = self.hex_height + self.bleed
+            hex_diameter = 2 * hex_height / math.sqrt(3)
+            self.bleed_diameter = hex_diameter  # needed to fill hexes on the fly
+        else:
+            hex_diameter, hex_height = self.hex_diameter, self.hex_height
+        # ---- calculate space available
         col_space = (
             globals.page.width
             - globals.margins.left
             - globals.margins.right
-            - self.hex_side
+            - (hex_diameter / 2.0)
         )
         row_space = globals.page.height - globals.margins.top - globals.margins.bottom
-        cols = int(col_space / self.hex_diameter)
-        rows = int(row_space / self.hex_height)
-        # breakpoint()
-        # ---- draw hexagons
-        for row in range(0, rows):
-            for col in range(0, cols):
-                h = Hexagon()
-                geometries.append(h.geo)
-
-        return geometries
+        self.cols = int(col_space / hex_diameter)
+        self.rows = int(row_space / hex_height)
+        # print(f'{col_space=} {row_space=} {hex_diameter=} {hex_height=} ')
+        # print(f'{self.cols=} {self.rows=}')
+        # ---- create & draw hexagons
+        for row in range(0, self.rows):
+            offset_x = hex_diameter / 2.0 if (self.odd(row) and offset) else 0.0
+            for col in range(0, self.cols):
+                x = top_x + col * hex_diameter + offset_x
+                y = top_y + row * hex_height
+                h = Hexagon(
+                    x=x,
+                    y=y,
+                    orientation="flat",
+                    height=hex_height,
+                    fill=None,
+                    stroke_transparency=100,
+                )
+                key = f"c{col + 1}r{row + 1}"
+                self.cells[key] = h.geo
 
     def process_tiles(self):
-        """Create each tile's details for the required grid"""
+        """Create each tile's details on the grid"""
+        from protograf.protos import Hexagon, Text, PageBreak
 
+        tiles_ids = []  # track all IDs used
+        row = 1
+        col = 1
         for tile_num, tile in enumerate(self.tiles):
-            pass
-            # validate Tile type? or use Tuples?
-            # process features on Tile "process_locations", where name is feature type
+            if not isinstance(tile.copies, int) or tile.copies < 1:
+                feedback(
+                    f'Tile "ID:{tile.id}" copies property must be a whole number'
+                    f' greater than 0; not "{tile.copies}"',
+                    True,
+                    True,
+                )
+            for copy in range(0, tile.copies):
+                # ---- get placeholder hex
+                key = f"c{col}r{row}"  # grid "location"
+                hxg = self.cells[key]
+                hgs = None
+                # ---- draw filled hexagon in correct color
+                if self.bleed:
+                    # larger hex with color
+                    Hexagon(
+                        cx=hxg.c.x,
+                        cy=hxg.c.y,
+                        orientation="flat",
+                        radius=self.bleed_diameter / 2.0,
+                        fill=tile.fill,
+                        stroke=None,
+                    )
+                    # smaller hex with pins
+                    hgs = Hexagon(
+                        cx=hxg.c.x,
+                        cy=hxg.c.y,
+                        orientation="flat",
+                        radius=self.hex_side,
+                        fill=tile.fill,
+                        stroke=None,
+                        pins=True,
+                        pins_stroke=self.kwargs.get("pins_stroke", "white"),
+                        pins_stroke_width=self.kwargs.get("pins_stroke_width", 0.2),
+                        pins_length=self.kwargs.get("pins_length", 0.3),
+                    )
+                else:
+                    Hexagon(
+                        cx=hxg.c.x,
+                        cy=hxg.c.y,
+                        orientation="flat",
+                        radius=self.hex_side,
+                        fill_stroke=tile.fill,
+                    )
+                # ---- draw all features
+                if tile.features:
+                    if not isinstance(tile.features, (list, tuple)):
+                        feedback(
+                            f'Tile "ID:{tile.id}" features property must be a list.',
+                            True,
+                            True,
+                        )
+                    for feature in tile.features:
+                        if not isinstance(feature, tuple):
+                            feedback(
+                                f'Tile "ID:{tile.id}" feature "{feature}" must be a set of strings.',
+                                True,
+                                True,
+                            )
+                        keyed_feature = (key,) + feature
+                        self.process_feature(keyed_feature)
+                # ---- track the tile ID
+                if tile.id in tiles_ids:
+                    feedback(
+                        f'Tile "ID:{tile.id}" ID property must be unique.',
+                        True,
+                        True,
+                    )
+                else:
+                    tiles_ids.append(str(tile.id))
+                # ---- draw the tile ID
+                hhx = hgs.geo if hgs else hxg  # pick right size
+                id_x = hhx.s.x + (hhx.se.x - hhx.s.x) * 2.0 / 3.0
+                id_y = hhx.s.y - 0.33 * self.xxs["XX18_TEXT_ID"] / globals.units
+                Text(
+                    tile.id,
+                    x=id_x,
+                    y=id_y,
+                    font_size=self.xxs["XX18_TEXT_ID"],
+                    font_name=self.xxs["XX18_TEXT_FONT"],
+                    stroke=self.xxs["XX18_STROKE"],
+                )
+                # ---- on to the next tile
+                col += 1
+                if col > self.cols:
+                    col = 1
+                    row += 1
+                    if row > self.rows:
+                        PageBreak(**self.kwargs)
+                        self.cnv = globals.canvas  # new from page break
+                        row, col = 1, 1
+                        self.create_frames()  # new page
 
     def draw(self):
         """Draw tiles, with frames, grid marks and bleed."""
-        self.draw_frames()
+        self.create_frames()  # first page
+        self.process_tiles()

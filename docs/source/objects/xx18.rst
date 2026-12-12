@@ -148,7 +148,7 @@ can depict:
 * a highlighted hexagon as a yellow band inside all the hexagon edges
 * private railways; either in-hexagon or across hexagons
 * icons for common in-hexagon features; including mountains
-  (two sizes), hills, and rivers
+  (two sizes), bridges, hills, and rivers
 * symbols for special features such as: coal, desert, factory, fish,
   flag, forest, hills, lock, mine, noentry, oil, pennant, port,
   swamp, swamps, train, tree, tunnel
@@ -544,7 +544,7 @@ and asssigned to the *features* property.
 - `Feature #1. City`_
 - `Feature #2. Town and Mountain`_
 - `Feature #3. Train Track`_
-- `Feature #4. Train Track: Town & Curve`_
+- `Feature #4. Train Track: Town & Points`_
 - `Feature #5. Train track-to-edge`_
 - `Feature #6. Symbols`_
 - `Feature #7. Colored Hexagons`_
@@ -596,9 +596,9 @@ and **must** follow the sequence below.
    the top of the board.
 
 This general pattern of feature specification is changed somewhat for the
-following features: *hex_fill*, *highlight*, *private* railroads, and
-*track_edge*.  See these specific feature examples and description below
-for the details of the differences.
+following features: *hex_fill*, *highlight*, *private* railroads, *bridge*,
+and *track_edge*.  See these specific feature examples and descriptions
+below for the details of the differences.
 
 
 Construction of Examples
@@ -812,8 +812,8 @@ and ``s``.  Using other values will trigger an error such as:
   FEEDBACK:: Could not continue with script.
 
 
-Feature #4. Train Track: Town & Curve
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Feature #4. Train Track: Town & Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&
 `^ <xx18GameFeatures_>`_
 
 .. |gfn| image:: ../images/objects/xx18_features_track_town.png
@@ -833,9 +833,9 @@ Feature #4. Train Track: Town & Curve
         ('C1', 'track', 'nw,w,t'),
         ('C3', 'track', 'ne,e,t,0.66'),
         ('C5', 'track', 'sw,se,t'),
-        ('D2', 'track_curve', (0, 0.6), 1.2),
+        ('D2', 'track_points', (0, 0.6), 1.2),
         ('D2', 'city'),
-        ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
+        ('D4', 'track_points', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'track', 'e,w'),
         ('D4', 'city'),
         ('D6', 'track', 'sw,t,1'),
@@ -863,17 +863,18 @@ first edge to the second. For example:
 * the town in ``D6`` is drawn at the end of the track going from the south-west
   edge to the centre.
 
-The name of the other feature is ``track_curve``, and it should be followed
+The name of the other feature is ``track_points``, and it should be followed
 by the location of the curve's start, set by an
 :ref:`offset value <xx18GameFeatureSpecification>`.
 
-The exact curve end point can also be set, as an offset as the fifth option
+The exact end point can also be set, as an offset value for the fifth option
 (``D4`` in this example). If not supplied, then the end is automatically
 calculated as lying on the other side of the hexagon's centre (``D2`` in
 this example)
 
 The height of the curve can be set as the fourth option; if negative (``D4``
-in this example) it will be drawn "downwards".
+in this example) it will be drawn "downwards". If the curve is ``None``,
+then a straight track is drawn between the two end points.
 
 
 Feature #5. Train track-to-edge
@@ -1218,11 +1219,13 @@ Feature #11. Miscellaneous
 
       .. code:: python
 
-        ('A1', 'tile-letter', (330, 0.6), 'Y'),
+        ('A1', 'tile-letter', (330, 0.6), "Y"),
+        ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),
-        ('B4', 'block', 'w nw ne'),
-        ('B6', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
+        ('B4', 'block', "w nw ne"),
+        ('B6', 'hex_fill', None, "#B96F0E"),
+        ('B6', 'track', "sw,ne w,se"),
         ('C1', 'river_line', 'nw C1,se C3,se D6,e'),
         ('C5', 'block', "nw", 'xred'),
         ('D2 D4', polygon(sides=5, side=0.5, fill_stroke="olive"), (210, 0.7)),
@@ -1236,7 +1239,7 @@ features to the board. These are:
 * A **tile_letter** is a single large character drawn either at the centre
   of the hexagon, or at an offset, by setting the values for
   ``(direction, distance)``. See the example in ``A1``.
-* A **town_border**, as shown in ``A13`` depicts a town with a white line
+* A **town_border**, as shown in ``A3`` depicts a town with a white line
   drawn around it; other specifications for a town can be used as normal.
 * A **block** is a single thick line drawn at one or more hexagon edges;
   an edge can be identified by ``ne``, ``nw``, ``se``, ``sw``, ``e``,
@@ -1254,12 +1257,16 @@ features to the board. These are:
 
   * The olive-colored :ref:`polygon <polygon-command>` shown in ``D2``
     and ``D4`` is one example of adding a normal shape with an offset.
-  * The SVG :ref:`image <image-command>` shown in ``B6`` is another example
+  * The SVG :ref:`image <image-command>` shown in ``A1`` is another example
     of adding a normal shape; because it has no offset it is drawn, by default,
     at the hexagon centre.
   * The orange :ref:`circle <circle-command>` shapes shown in ``C5`` and
     ``D6`` are an example of adding a normal shape at the centre of a
     hexagon edge(s).
+* A *bridge* shape can be drawn at an offset location by setting the values
+  for ``(direction, distance)`` and also rotated |dash| in this case, the
+  usual label value is replaced by a rotation angle in degrees. Note that
+  this rotation is counter-clockwise.  See the example in ``B6``.
 * A **river_line** is a wavy line drawn between hexagon edges/vertices.
   The locations for the points along the river are given by pairs of
   ``Hexagon,Vertex`` location values; for example ``C1,se`` to indicate
@@ -1939,7 +1946,7 @@ built-in functions.
 * *stroke* - the color name for a line
 * *style* - this is an additional option |dash| used when drawing a town,
   it can be ``circle`` (default) or ``rectangle``; used when drawing track,
-  or track_curve, it can be ``thin``, ``solid`` or ``dashed`` (no default)
+  or track_points, it can be ``thin``, ``solid`` or ``dashed`` (no default)
 * *thing* - a **protograf** :doc:`shape <../core_shapes>`
 * *town* - where a town "block" should appear on a track; this can
   be ``middle``, ``start`` or ``end``
@@ -1980,6 +1987,7 @@ then switch that out with a substitute /fallback value.
 * ``figure(location, direction, distance, position, thing)``
 * ``hex_fill(location, color)``
 * ``highlight(location, color, width)``
+* ``bridge(location, rotation, direction, distance)``
 * ``mountain(location, label, direction, distance, label_size)``
 * ``phase_revenue(location, income, direction, distance, orientation, colors)``
 * ``private(location, direction, distance, location1,
@@ -1992,7 +2000,7 @@ then switch that out with a substitute /fallback value.
 * ``offboard_label(location, label, direction, distance, stroke, label_size)``
 * ``town(location, label, direction, distance, style, rotation, color, stroke, label_size)``
 * ``track(location, label, position, town, color, style)``
-* ``track_curve(location, direction, distance, height, color, style)``
+* ``track_points(location, direction, distance, height, direction1, distance1, color, style)``
 * ``track_edge(location, position, direction, distance, height, color, style)``
 
 

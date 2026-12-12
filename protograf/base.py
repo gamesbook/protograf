@@ -273,13 +273,25 @@ class BaseCanvas:
             "grid_marks_stroke_width", self.stroke_width
         )
         self.grid_marks_transparency = self.defaults.get("grid_marks_transparency", 1.0)
-
         self.grid_marks_length = self.defaults.get(
             "grid_marks_length", 0.85
         )  # 1/3 inch
         self.grid_marks_offset = self.defaults.get("grid_marks_offset", 0.0)
         self.grid_marks_dotted = self.defaults.get("grid_marks_dotted", False)
         self.grid_marks_style = self.defaults.get("grid_marks_style", "edge")
+        # ---- pin lines (at hexagon vertices)
+        self.pins = self.defaults.get("pins_marks", False)
+        pins_stroke = self.defaults.get("pins_stroke", "gray")
+        self.pins_ends = self.defaults.get("pins_ends", None)
+        self.pins_stroke = colrs.get_color(pins_stroke)
+        self.pins_stroke_width = self.defaults.get(
+            "pins_stroke_width", 2 * self.stroke_width
+        )
+        self.pins_transparency = self.defaults.get("pins_transparency", 1.0)
+        self.pins_length = self.defaults.get("pins_length", 0.318)  # 1/8 inch
+        self.pins_offset = self.defaults.get("pins_offset", 0.0)
+        self.pins_dotted = self.defaults.get("pins_dotted", False)
+        # self.pins_style = self.defaults.get("pins_style", "edge")
         # ---- line style
         self.line_stroke = self.defaults.get("line_stroke", WIDTH)
         self.line_width = self.defaults.get("line_width", self.stroke_width)
@@ -968,6 +980,20 @@ class BaseShape:
             kwargs.get("grid_marks_dotted", base.grid_marks_dotted)
         )
         self.grid_marks_style = kwargs.get("grid_marks_style", base.grid_marks_style)
+        # ---- pin lines (at hexagon vertices)
+        self.pins = self.kw_bool(kwargs.get("pins", base.pins))
+        self.pins_stroke = kwargs.get("pins_stroke", base.pins_stroke)
+        self.pins_ends = kwargs.get("pins_ends", base.pins_ends)
+        self.pins_stroke_width = self.kw_float(
+            kwargs.get("pins_stroke_width", base.pins_stroke_width)
+        )
+        self.pins_transparency = self.kw_float(
+            kwargs.get("pins_transparency", base.pins_transparency)
+        )
+        self.pins_length = self.kw_float(kwargs.get("pins_length", base.pins_length))
+        self.pins_offset = self.kw_float(kwargs.get("pins_offset", base.pins_offset))
+        self.pins_dotted = self.kw_bool(kwargs.get("pins_dotted", base.pins_dotted))
+        # self.pins_style = kwargs.get("pins_style", base.pins_style)
         # ---- sizes
         self.row = kwargs.get("row", base.row)
         self.col = self.kw_int(kwargs.get("col", kwargs.get("column", base.col)), "col")

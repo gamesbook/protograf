@@ -78,7 +78,6 @@ xghp = XX18Game(
     """)
 XX18State(board=xghp)
 
-
 # ---- XX18Game: Features: City
 PageBreak()
 xgfc = XX18Game(
@@ -182,10 +181,10 @@ xgfkt = XX18Game(
         ('C1', 'track', 'nw,w,t'),
         ('C3', 'track', 'ne,e,t,0.66'),
         ('C5', 'track', 'sw,se,t'),
-        ('D2', 'track_curve', (0, 0.6), 1.2),
+        ('D2', 'track_points', (0, 0.6), 1.2),
         ('D2', 'city'),
         ('D4', 'track', 'e,w'),
-        ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
+        ('D4', 'track_points', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'city'),
         ('D6', 'track', 'sw,t,1'),
     ]
@@ -356,7 +355,6 @@ xgttp = XX18Game(
 XX18State(board=xgttp)
 Text("XX18Game: Track-to-Point", common=footer)
 
-
 # ---- XX18Game: Miscellaneous
 PageBreak()
 xgmis = XX18Game(
@@ -366,10 +364,13 @@ xgmis = XX18Game(
     label_size=18,
     features=[
         ('A1', 'tile-letter', (330, 0.6), "Y"),
+        ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),
         ('B4', 'block', "w nw ne"),
-        ('B6', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
+        ('B6', 'hex_fill', None, "#B96F0E"),
+        ('B6', 'track', "sw,ne w,se"),
+        ('B6', 'bridge', (120, 0.24), 60),
         ('C1', 'river_line', 'nw C1,se C3,se D6,e'),
         ('C5', 'block', "nw", "xred"),
         ('D2 D4', polygon(sides=5, side=0.5, fill_stroke="olive"), (210, 0.7)),
@@ -457,7 +458,6 @@ xgffn.symbol(
 
 Text("XX18Game: Functions", common=footer)
 
-
 # ---- XX18Game: Track Style Functions
 PageBreak()
 xgtsf = XX18Game(
@@ -496,7 +496,6 @@ xgtsf.track(
 
 Text("XX18Game: Track Style Functions", common=footer)
 
-
 # ---- XX18Game: zzz
 PageBreak()
 xgzz = XX18Game(
@@ -509,41 +508,9 @@ xgzz = XX18Game(
 XX18State(board=xgzz)
 Text("XX18Game: zzz", common=footer)
 
-'''
-# ---- XX18Game: Features: Track & Town & Curve
-PageBreak()
-xgfkt = XX18Game(
-    rows=4, cols=3,
-    fill='berylgreen',
-    label=True,
-    label_size=18,
-    features=[
-        ('A1', 'track', 'e,w nw,t,0.5 se,t,0.5 ', "Test", "left"),
-        ('A3', 'track', 'se,nw,t,0.75'),
-        ('A5', 'track', 'w,sw sw,se se,w,t'),
-        ('B2', 'track', 'nw,sw,t', "Test", "right"),
-        ('B4', 'track', 'nw,e,t'),
-        ('B6', 'track', 'sw,e,t,0.33', "Test", "right"),
-        ('C1', 'track', 'nw,w,t', "Test", "left"),
-        ('C3', 'track', 'ne,sw ne,e,t,0.66'),
-        ('C5', 'track', 'sw,se,t', "Test"),
-        # ('D2', 'track_curve', (0, 0.6), 1.2),
-        # ('D2', 'city'),
-        # ('D4', 'track', 'e,w'),
-        # ('D4', 'track_curve', (7, 0.6), -1.2, (173, 0.6)),
-        # ('D4', 'city'),
-        ('D2', 'track', 'nw,t,1', "Test", "right"),
-        ('D4', 'track', 'w,t,1', "Test", "right"),
-        ('D6', 'track', 'sw,t,1', "Test", "right"),
-        # ('B2', 'track', 'ne,t,1'),
-        # ('B4', 'track', 'e,t,1'),
-        # ('B6', 'track', 'se,t,1'),
-    ]
-)
-XX18State(board=xgfkt)
-Text("XX18Game: Track & Town & Curve", common=footer)
-'''
+
 # ---- *Save* images
+# Save()
 Save(
     output='png',
     dpi=300,

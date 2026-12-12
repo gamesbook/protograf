@@ -653,7 +653,7 @@ class DeckOfCards:
                 )
             if rendered_one:
                 # If we're here, the last call finished rendering without a full page
-                # Add a page break to match what happens when it finishes with a full page
+                # page break for new page to match what happens when it ends with a full page
                 PageBreak(**kwargs)
                 cnv = globals.canvas  # new one from page break
                 self.draw_bleed(cnv, page_across, page_down)
@@ -1282,7 +1282,7 @@ def Deck(**kwargs):
       thickness to be used for the *gutter* line
     - gutter_dotted (bool): sets the style of the *gutter* line
     - gutter_layout (str): sets the orientation of the page for the cards drawn in
-      the two gutter "halves"; this can be ``portrait`` (the default) or
+          the two gutter "halves"; this can be ``portrait`` (the default) or
       ``landscape``` (the latter is useful when you have very tall cards e.g.
       ``tarot`` sized ones)
     - height (float): card height for a *rectangular* card; defaults to 8.89 cm

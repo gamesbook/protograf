@@ -129,8 +129,8 @@ DEFAULT_SETTINGS = {
     "XX18_TOWN_BORDER_DIAMETER": 0.55,  # cm; outer-circle
     "XX18_TOWN_HEIGHT": 0.7,  # cm
     "XX18_TOWN_HEIGHT_OUTER": 0.8,  # cm
-    "XX18_TOWN_WIDTH": 0.4,  # cm
-    "XX18_TOWN_WIDTH_OUTER": 0.5,  # cm
+    "XX18_TOWN_WIDTH": 0.3,  # cm
+    "XX18_TOWN_WIDTH_OUTER": 0.4,  # cm
     "XX18_TOWN_STROKE": "black",
     "XX18_TOWN_FILL": "black",
     "XX18_PRIVATE_DIAMETER": 0.4,  # cm
@@ -152,6 +152,7 @@ DEFAULT_SETTINGS = {
     "XX18_TRACK_DASHED_RATIO": 2.0 / 3.0,  # ratio of width:height
     "XX18_MOUNTAIN_SIDE": 0.6,  # cm; side of triangle
     "XX18_MOUNTAIN_FILL": "black",  # inside triangle
+    "XX18_BRIDGE_LENGTH": 1.2,  # cm; side of rectangle
     "XX18_SPIKE_FRACTION_SHORT": 0.1,  # fraction of hex
     "XX18_SPIKE_FRACTION_MEDIUM": 0.25,  # fraction of hex
     "XX18_SPIKE_FRACTION_LONG": 0.45,  # fraction of hex
@@ -184,6 +185,7 @@ DEFAULT_SETTINGS = {
     "XX18_TEXT_XL": 20,  # points
     "XX18_TEXT_XXL": 24,  # points
     "XX18_TEXT_XXXL": 28,  # points
+    "XX18_TEXT_ID": 10,  # points
     "XX18_TEXT_FONT": "Times-Roman",
     "XX18_TEXT_FONT_BOLD": "Times-Bold",
     # ---- color constants
@@ -255,6 +257,7 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "cityx2v",
     "cityx3",
     "cityx4",
+    "bridge",
     "mountain",
     "private",
     "revenue",
@@ -270,8 +273,8 @@ XX18_FEATURE_SET = XX18_SYMBOL_SET + [
     "track",
     "track_edge",
     "track-edge",
-    "track_curve",
-    "track-curve",
+    "track_points",
+    "track-points",
     "river_line",
     "river-line",
 ]
@@ -405,11 +408,11 @@ class XX18BaseObject(CoreGameObject):
             _locations = tools.split(location, separator=" ", clean=True)
         else:
             _locations = [location]
-        # check each location exists in the grid
+        # ---- check each location exists in the grid
         for _loc in _locations:
             if _loc not in self.cells.keys():
                 feedback(
-                    f'The hexagon reference "{_loc}" is not on this board.',
+                    f'The hexagon reference "{_loc}" is not available.',
                     True,
                     True,
                 )
@@ -516,7 +519,7 @@ class XX18BaseObject(CoreGameObject):
 
         Notes:
             * The feature (tuple) can contain in this order:
-                  * cellID (str): the alphanumeric grid coordinate of the hexagon
+                  * cellID (str): the grid coordinate of the hexagon
                   * position (tuple | str):
                       either a tuple of
                         direction (float): optional, degrees
@@ -594,10 +597,18 @@ class XX18BaseObject(CoreGameObject):
         if len(feature) >= 5 and ftype in ["phase_revenue", "phase-revenue"]:
             # see below; phase_revenue overloads
             kwargs["colors"] = feature[4]
-        if len(feature) >= 5 and ftype not in ["private", "track_curve", "track-curve"]:
-            # see below; private & track_curve overloads
+        if len(feature) >= 5 and ftype not in [
+            "private",
+            "track_points",
+            "track-points",
+        ]:
+            # see below; private & track_points overloads
             kwargs["label_location"] = feature[4]
-        if len(feature) >= 6 and ftype not in ["private", "track_curve", "track-curve"]:
+        if len(feature) >= 6 and ftype not in [
+            "private",
+            "track_points",
+            "track-points",
+        ]:
             # see below; private overloads
             fshapes = feature[5]
             if not isinstance(fshapes, (tuple, list)):
@@ -675,7 +686,7 @@ class XX18BaseObject(CoreGameObject):
                     position=fdirection,
                     **kwargs,
                 )
-            case "track_curve" | "track-curve":
+            case "track_points" | "track-points":
                 height = None
                 if len(feature) >= 4:
                     if feature[3] is not None:
@@ -686,7 +697,7 @@ class XX18BaseObject(CoreGameObject):
                     )
                 else:
                     fdirection1, fdistance1 = None, None
-                self.track_curve(
+                self.track_points(
                     location=fhexagon,
                     direction=fdirection,
                     distance=fdistance,
@@ -714,6 +725,15 @@ class XX18BaseObject(CoreGameObject):
                     position=fdirection,
                     stroke=flabel,
                     breadth="medium",  # all thicknesses: medium/m; narrow/n; wide/w
+                    **kwargs,
+                )
+            case "bridge":
+                rotate = tools.as_float(flabel, "bridge rotation") if flabel else 0.0
+                self.bridge(
+                    location=fhexagon,
+                    rotation=rotate,
+                    direction=fdirection,
+                    distance=fdistance,
                     **kwargs,
                 )
             case "mountain":
@@ -1567,7 +1587,7 @@ class XX18BaseObject(CoreGameObject):
                         alert=True,
                     )
 
-    def track_curve(
+    def track_points(
         self,
         location: str = None,
         direction: float = None,
@@ -1579,7 +1599,7 @@ class XX18BaseObject(CoreGameObject):
         style: str = None,
         **kwargs,
     ):
-        """Draw curve track between at hex location(s).
+        """Draw track between two hex location(s); curved if a height is set
 
         Args:
             location (str): grid reference or references for one or more hexagons
@@ -1596,10 +1616,11 @@ class XX18BaseObject(CoreGameObject):
               at an equal distance away from the centre, but at 180 degrees from
               the first point i.e. start and end are equidistant from the centre
               on a line passing through it.
+            * If height is set, then track is curved.
         """
         from protograf.protos import Line
 
-        _locations = self.process_locations(location, "track_curve")
+        _locations = self.process_locations(location, "track_points")
         track_outer_fill = self.process_color(None, self.xxs["XX18_TRACK_OUTER_FILL"])
         track_inner_fill = self.process_color(color, self.xxs["XX18_TRACK_INNER_FILL"])
         width_inner, width_outer, width_dashed, width_solid = self.process_track_style(
@@ -1609,7 +1630,7 @@ class XX18BaseObject(CoreGameObject):
             height = 0.0
         if not isinstance(height, float):
             feedback(
-                f"The track_curve at {location} requires a floating number for height.",
+                f"The track_points at {location} requires a floating number for height.",
                 True,
                 True,
             )
@@ -2524,6 +2545,86 @@ class XX18BaseObject(CoreGameObject):
                 stroke_width=highlight_width,
                 stroke_transparency=self.xxs["XX18_STROKE_TRANSPARENCY_HIGHLIGHT"],
                 orientation=self.orientation,
+            )
+
+    def bridge(
+        self,
+        location: str = None,
+        direction: float = None,
+        distance: float = None,
+        rotation: float = None,
+        **kwargs,
+    ):
+        """Draw Bridge shape at hex location(s).
+
+        Args:
+            location (str): grid reference or references for one or more hexagons
+            direction (float): degrees clockwise from East
+            distance (float): distance from hex centre
+            rotation (str): degrees of rotation (anti-clockwise from East)
+        """
+        from protograf.protos import Rectangle
+
+        _locations = self.process_locations(location, "bridge")
+
+        for _loc in _locations:
+            geo = self.cells.get(_loc)
+            ccentre = self.feature_location(geo, direction, distance)
+            bheight = self.xxs["XX18_BRIDGE_LENGTH"] or 1.2
+            bwidth = bheight / 2.0
+            outer = 1.6  # points
+            inner = 1.0  # points
+            # ---- white section
+            Rectangle(
+                cx=ccentre.x,
+                cy=ccentre.y,
+                height=bwidth,
+                width=bwidth,
+                stroke_width=outer,
+                stroke="white",
+                fill=None,
+                hatches_count=1,
+                hatches="d",
+                hatches_stroke_width=outer,
+                hatches_stroke="white",
+                rotation=rotation,
+            )
+            Rectangle(
+                cx=ccentre.x,
+                cy=ccentre.y,
+                height=bheight,
+                width=bwidth,
+                stroke_width=outer,
+                stroke="white",
+                fill=None,
+                rotation=rotation,
+                **kwargs,
+            )
+            # ---- black section overlay
+            Rectangle(
+                cx=ccentre.x,
+                cy=ccentre.y,
+                height=bwidth,
+                width=bwidth,
+                stroke_width=inner,
+                stroke="black",
+                fill=None,
+                hatches_count=1,
+                hatches="d",
+                hatches_stroke_width=inner,
+                hatches_stroke="black",
+                rotation=rotation,
+            )
+            Rectangle(
+                cx=ccentre.x,
+                cy=ccentre.y,
+                height=bheight,
+                width=bwidth,
+                stroke_width=inner,
+                stroke="black",
+                fill=None,
+                rotation=rotation,
+                **kwargs,
             )
 
     def mountain(
