@@ -85,7 +85,7 @@ XX18_EXISTING = {
         "fill": GREEN,
         "features": [
             ("track", "s,n sw,ne"),
-            ("cityx2se",),
+            ("cityx2",),
             ("revenue", (300, 0.66), "30"),
         ],
     },
@@ -94,7 +94,7 @@ XX18_EXISTING = {
         "features": [
             ("track", "s,n nw sw"),
             ("cityx2",),
-            ("revenue", (240, 0.66), "30"),
+            ("revenue", (300, 0.66), "30"),
         ],
     },
     "16": {
@@ -103,11 +103,11 @@ XX18_EXISTING = {
     },
     "17": {
         "fill": GREEN,
-        "features": [],
+        "features": [("track", "sw,n"), ("track", "s,ne")],
     },
     "18": {
         "fill": GREEN,
-        "features": [("track", "s,n ne,sw")],
+        "features": [("track", "s,n ne,se")],
     },
     "19": {
         "fill": GREEN,
@@ -119,15 +119,19 @@ XX18_EXISTING = {
     },
     "21": {
         "fill": GREEN,
-        "features": [],
+        "features": [
+            ("track", "s,nw ne,n"),
+        ],
     },
     "22": {
         "fill": GREEN,
-        "features": [],
+        "features": [
+            ("track", "s,ne nw,n"),
+        ],
     },
     "23": {
         "fill": GREEN,
-        "features": [("track", "s,n n,sw")],
+        "features": [("track", "s,n s,ne")],
     },
     "24": {
         "fill": GREEN,
@@ -139,7 +143,7 @@ XX18_EXISTING = {
     },
     "26": {
         "fill": GREEN,
-        "features": [("track", "s,n n,nw")],
+        "features": [("track", "s,n nw,n")],
     },
     "27": {
         "fill": GREEN,
@@ -147,18 +151,18 @@ XX18_EXISTING = {
     },
     "28": {
         "fill": GREEN,
-        "features": [("track", "s,nw se,nw")],
+        "features": [("track", "s,nw sw,nw")],
     },
     "29": {
         "fill": GREEN,
-        "features": [("track", "s,nw s,se")],
+        "features": [("track", "s,nw s,sw")],
     },
     "30": {
-        "fill": BROWN,
+        "fill": GREEN,
         "features": [],
     },
     "31": {
-        "fill": BROWN,
+        "fill": GREEN,
         "features": [],
     },
     "32": {
@@ -226,23 +230,23 @@ XX18_EXISTING = {
         "features": [("track", "s,n sw,ne sw,n s,ne"), ("bridge", (0, 0), 120)],
     },
     "48": {
-        "fill": BROWN,
+        "fill": GREY,
         "features": [],
     },
     "49": {
-        "fill": BROWN,
+        "fill": GREY,
         "features": [],
     },
     "50": {
-        "fill": GREEN,
+        "fill": GREY,
         "features": [],
     },
     "51": {
-        "fill": GREEN,
+        "fill": GREY,
         "features": [],
     },
     "52": {
-        "fill": GREEN,
+        "fill": GREY,
         "features": [],
     },
     "53": {
@@ -412,7 +416,105 @@ XX18_EXISTING = {
         "features": [],
     },
     # ---- 1870 Extra Tiles
+    "141": {
+        "fill": GREEN,
+        "features": [
+            ("track", "n,s ne"),
+            ("town_border",),
+            ("revenue", (210, 0.4), "10"),
+        ],
+    },
+    "142": {
+        "fill": GREEN,
+        "features": [
+            ("track", "n,s se"),
+            ("town_border",),
+            ("revenue", (210, 0.4), "10"),
+        ],
+    },
+    "143": {
+        "fill": GREEN,
+        "features": [
+            ("track", "se s ne"),
+            ("town_border",),
+            ("revenue", (240, 0.4), "10"),
+        ],
+    },
+    "144": {
+        "fill": GREEN,
+        "features": [
+            ("track", "nw s ne"),
+            ("town_border",),
+            ("revenue", (270, 0.4), "10"),
+        ],
+    },
+    "145": {
+        "fill": BROWN,
+        "features": [
+            ("track", "n,s sw,ne"),
+            ("town_border",),
+            ("revenue", (210, 0.5), "20"),
+        ],
+    },
+    "146": {
+        "fill": BROWN,
+        "features": [
+            ("track", "n,s ne se"),
+            ("town_border",),
+            ("revenue", (210, 0.5), "20"),
+        ],
+    },
+    "147": {
+        "fill": BROWN,
+        "features": [
+            ("track", "n,s ne nw"),
+            ("town_border",),
+            ("revenue", (150, 0.5), "20"),
+        ],
+    },
+    "170": {
+        "fill": BROWN,
+        "features": [
+            ("track", "s sw,ne, se,nw"),
+            ("cityx2",),
+            ("letter", (180, 0.7), "P"),
+            ("revenue", (270, 0.6), "50"),
+        ],
+    },
+    "171": {
+        "fill": GREY,
+        "features": [
+            ("track", "n,s sw,ne se,nw"),
+            ("cityx3",),
+            ("revenue", (120, 0.77), "60"),
+        ],
+    },
+    "172": {
+        "fill": GREY,
+        "features": [
+            ("track", "n,s sw,ne se,nw"),
+            ("cityx2",),
+            ("revenue", (240, 0.7), "60"),
+        ],
+    },
     # ---- 1882 Extra Tiles
+    "R1": {
+        "fill": GREEN,
+        "features": [
+            ("track", "se,ne s,sw"),
+            ("city", (0, 0.5)),
+            ("revenue", (240, 0.1), "60"),
+            ("city", (120, 0.5)),
+        ],
+    },
+    "R2": {
+        "fill": BROWN,
+        "features": [
+            ("track", "sw,ne s sw se"),
+            ("cityx2",),
+            ("revenue", (240, 0.66), "70"),
+        ],
+    },
     # ---- 1889 Extra Tiles
     "437": {
         "fill": YELLOW,
@@ -435,31 +537,41 @@ XX18_EXISTING = {
         "features": [
             ("track", "n,s sw"),
             ("city",),
-            ("revenue", (0, 0.6), "30"),
+            ("revenue", (300, 0.66), "30"),
         ],
     },
     "206": {
         "fill": GREEN,
         "features": [
-            ("track", "n,s nw"),
+            ("track", "n,s se"),
             ("city",),
-            ("revenue", (0, 0.6), "30"),
+            ("revenue", (300, 0.66), "30"),
         ],
     },
     "439": {
         "fill": GREEN,
-        "features": [("track", "s nw ne"), ("cityx2",), ("revenue", (270, 0.6), "60")],
+        "features": [
+            ("track", "s nw ne"),
+            ("cityx2",),
+            ("letter", (240, 0.6), "H"),
+            ("revenue", (300, 0.7), "60"),
+        ],
     },
     "440": {
         "fill": GREEN,
-        "features": [("track", "s nw sw"), ("cityx2",), ("revenue", (270, 0.6), "40")],
+        "features": [
+            ("track", "s nw sw"),
+            ("cityx2",),
+            ("letter", (240, 0.6), "T"),
+            ("revenue", (300, 0.7), "40"),
+        ],
     },
     "448": {
         "fill": BROWN,
         "features": [
             ("track", "s,n nw sw"),
             ("cityx2",),
-            ("revenue", (240, 0.66), "40"),
+            ("revenue", (300, 0.66), "40"),
         ],
     },
     "465": {
@@ -472,20 +584,26 @@ XX18_EXISTING = {
     },
     "466": {
         "fill": BROWN,
-        "features": [("track", "s nw sw"), ("cityx2",), ("revenue", (270, 0.6), "60")],
+        "features": [
+            ("track", "s nw sw"),
+            ("cityx2",),
+            ("letter", (240, 0.6), "T"),
+            ("revenue", (300, 0.7), "60"),
+        ],
     },
     "492": {
         "fill": BROWN,
         "features": [
             ("track", "s,n ne,sw se,nw"),
             ("cityx3",),
-            ("revenue", (240, 0.77), "80"),
+            ("letter", (170, 0.8), "H"),
+            ("revenue", (300, 0.77), "80"),
         ],
     },
     "611": {
         "fill": BROWN,
         "features": [
-            ("track", "s,n nw sw se"),
+            ("track", "s,n nw sw ne"),
             ("cityx2",),
             ("revenue", (300, 0.66), "40"),
         ],
@@ -546,6 +664,103 @@ XX18_MANIFESTS = {
         XXTile(existing=68, copies=1),
         XXTile(existing=70, copies=1),
     ],
+    # ---- 1870
+    "XX18_1870": [
+        # ---- * yellow
+        XXTile(existing=1, copies=1),
+        XXTile(existing=2, copies=1),
+        XXTile(existing=3, copies=3),
+        XXTile(existing=4, copies=6),
+        XXTile(existing=5, copies=2),
+        XXTile(existing=6, copies=2),
+        XXTile(existing=7, copies=9),
+        XXTile(existing=8, copies=22),
+        XXTile(existing=9, copies=23),
+        XXTile(existing=55, copies=1),
+        XXTile(existing=56, copies=1),
+        XXTile(existing=57, copies=5),
+        XXTile(existing=58, copies=4),
+        XXTile(existing=69, copies=1),
+        # ---- * green
+        XXTile(existing=14, copies=4),
+        XXTile(existing=15, copies=4),
+        XXTile(existing=16, copies=2),
+        XXTile(existing=17, copies=2),
+        XXTile(existing=18, copies=2),
+        XXTile(existing=19, copies=2),
+        XXTile(existing=20, copies=2),
+        XXTile(existing=23, copies=4),
+        XXTile(existing=24, copies=4),
+        XXTile(existing=25, copies=3),
+        XXTile(existing=26, copies=2),
+        XXTile(existing=27, copies=2),
+        XXTile(existing=28, copies=2),
+        XXTile(existing=29, copies=2),
+        XXTile(existing=141, copies=2),
+        XXTile(existing=142, copies=2),
+        XXTile(existing=143, copies=1),
+        XXTile(existing=144, copies=1),
+        # ---- * brown
+        XXTile(existing=39, copies=1),
+        XXTile(existing=40, copies=2),
+        XXTile(existing=41, copies=3),
+        XXTile(existing=42, copies=3),
+        XXTile(existing=43, copies=2),
+        XXTile(existing=44, copies=1),
+        XXTile(existing=45, copies=2),
+        XXTile(existing=46, copies=2),
+        XXTile(existing=47, copies=3),
+        XXTile(existing=63, copies=5),
+        XXTile(existing=70, copies=1),
+        XXTile(existing=145, copies=2),
+        XXTile(existing=146, copies=2),
+        XXTile(existing=147, copies=2),
+        XXTile(existing=170, copies=4),
+        # ---- * grey
+        XXTile(existing=171, copies=1),
+        XXTile(existing=172, copies=1),
+    ],
+    # ---- 1882
+    "XX18_1882": [
+        # ---- * yellow
+        XXTile(existing=1, copies=1),
+        XXTile(existing=2, copies=1),
+        XXTile(existing=3, copies=1),
+        XXTile(existing=4, copies=1),
+        XXTile(existing=7, copies=5),
+        XXTile(existing=8, copies=10),
+        XXTile(existing=9, copies=10),
+        XXTile(existing=55, copies=1),
+        XXTile(existing=56, copies=1),
+        XXTile(existing=57, copies=4),
+        XXTile(existing=58, copies=1),
+        XXTile(existing=69, copies=1),
+        # ---- * green
+        XXTile(existing=14, copies=3),
+        XXTile(existing=15, copies=2),
+        XXTile(existing=18, copies=1),
+        XXTile(existing=19, copies=1),
+        XXTile(existing=20, copies=1),
+        XXTile(existing=23, copies=3),
+        XXTile(existing=24, copies=3),
+        XXTile(existing=26, copies=1),
+        XXTile(existing=27, copies=1),
+        XXTile(existing=59, copies=1),
+        XXTile(existing="R1", copies=1),
+        # ---- * brown
+        XXTile(existing=41, copies=2),
+        XXTile(existing=42, copies=2),
+        XXTile(existing=43, copies=2),
+        XXTile(existing=44, copies=1),
+        XXTile(existing=45, copies=2),
+        XXTile(existing=46, copies=2),
+        XXTile(existing=47, copies=1),
+        XXTile(existing=63, copies=3),
+        XXTile(existing=66, copies=1),
+        XXTile(existing=67, copies=1),
+        XXTile(existing=68, copies=1),
+        XXTile(existing="R2", copies=1),
+    ],
     # ---- 1889
     "XX18_1889": [
         # ---- * yellow
@@ -591,5 +806,105 @@ XX18_MANIFESTS = {
         XXTile(existing=466, copies=1),
         XXTile(existing=492, copies=1),
         XXTile(existing=611, copies=2),
+    ],
+    # ---- ALL
+    "XX18_ALL": [
+        # ---- * yellow
+        XXTile(existing=1, copies=1),
+        XXTile(existing=2, copies=1),
+        XXTile(existing=3, copies=1),
+        XXTile(existing=4, copies=1),
+        XXTile(existing=5, copies=1),
+        XXTile(existing=6, copies=1),
+        XXTile(existing=7, copies=1),
+        XXTile(existing=8, copies=1),
+        XXTile(existing=9, copies=1),
+        XXTile(existing=10, copies=1),
+        XXTile(existing=11, copies=1),
+        XXTile(existing=55, copies=1),
+        XXTile(existing=56, copies=1),
+        XXTile(existing=57, copies=1),
+        XXTile(existing=58, copies=1),
+        XXTile(existing=69, copies=1),
+        XXTile(existing=437, copies=1),
+        XXTile(existing=438, copies=1),
+        # ---- * green
+        XXTile(existing=12, copies=1),
+        XXTile(existing=13, copies=1),
+        XXTile(existing=14, copies=1),
+        XXTile(existing=15, copies=1),
+        XXTile(existing=16, copies=1),
+        XXTile(existing=17, copies=1),
+        XXTile(existing=18, copies=1),
+        XXTile(existing=19, copies=1),
+        XXTile(existing=20, copies=1),
+        XXTile(existing=21, copies=1),
+        XXTile(existing=22, copies=1),
+        XXTile(existing=23, copies=1),
+        XXTile(existing=24, copies=1),
+        XXTile(existing=25, copies=1),
+        XXTile(existing=26, copies=1),
+        XXTile(existing=27, copies=1),
+        XXTile(existing=28, copies=1),
+        XXTile(existing=29, copies=1),
+        XXTile(existing=30, copies=1),
+        XXTile(existing=31, copies=1),
+        XXTile(existing=53, copies=1),
+        XXTile(existing=54, copies=1),
+        XXTile(existing=59, copies=1),
+        XXTile(existing="R1", copies=1),
+        XXTile(existing=141, copies=1),
+        XXTile(existing=142, copies=1),
+        XXTile(existing=143, copies=1),
+        XXTile(existing=144, copies=1),
+        XXTile(existing=205, copies=1),
+        XXTile(existing=206, copies=1),
+        XXTile(existing=439, copies=1),
+        XXTile(existing=440, copies=1),
+        # ---- * brown
+        XXTile(existing=32, copies=1),
+        XXTile(existing=33, copies=1),
+        XXTile(existing=34, copies=1),
+        XXTile(existing=35, copies=1),
+        XXTile(existing=36, copies=1),
+        XXTile(existing=37, copies=1),
+        XXTile(existing=38, copies=1),
+        XXTile(existing=39, copies=1),
+        XXTile(existing=40, copies=1),
+        XXTile(existing=41, copies=1),
+        XXTile(existing=42, copies=1),
+        XXTile(existing=43, copies=1),
+        XXTile(existing=44, copies=1),
+        XXTile(existing=45, copies=1),
+        XXTile(existing=46, copies=1),
+        XXTile(existing=47, copies=1),
+        XXTile(existing=60, copies=1),
+        XXTile(existing=61, copies=1),
+        XXTile(existing=62, copies=1),
+        XXTile(existing=63, copies=1),
+        XXTile(existing=64, copies=1),
+        XXTile(existing=65, copies=1),
+        XXTile(existing=66, copies=1),
+        XXTile(existing=67, copies=1),
+        XXTile(existing=68, copies=1),
+        XXTile(existing=70, copies=1),
+        XXTile(existing=145, copies=2),
+        XXTile(existing=146, copies=1),
+        XXTile(existing=147, copies=1),
+        XXTile(existing=170, copies=1),
+        XXTile(existing="R2", copies=1),
+        XXTile(existing=448, copies=1),
+        XXTile(existing=465, copies=1),
+        XXTile(existing=466, copies=1),
+        XXTile(existing=492, copies=1),
+        XXTile(existing=611, copies=1),
+        # ---- * grey
+        XXTile(existing=48, copies=1),
+        XXTile(existing=49, copies=1),
+        XXTile(existing=50, copies=1),
+        XXTile(existing=51, copies=1),
+        XXTile(existing=52, copies=1),
+        XXTile(existing=171, copies=1),
+        XXTile(existing=172, copies=1),
     ],
 }

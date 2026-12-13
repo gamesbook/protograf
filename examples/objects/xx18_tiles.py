@@ -15,13 +15,15 @@ Create(
     margin=1,
     page_grid=1)
 
-# ---- blank tile
-xtb = XX18Tiles(
+
+# ---- single blank tile
+xt1 = XX18Tiles(
     tiles=[
         XXTile(),
     ]
 )
-XX18State(tiles=xtb)
+XX18State(tiles=xt1)
+
 
 # ---- 1830 yellow tiles
 PageBreak()
@@ -60,68 +62,54 @@ xt3 = XX18Tiles(
 )
 XX18State(tiles=xt3)
 
+
 # ---- existing tiles
 PageBreak()
-xtc = XX18Tiles(
+xtx = XX18Tiles(
     tiles=[
+        # yellow
         XXTile(existing=1, copies=1),
         XXTile(existing=2, copies=1),
         XXTile(existing=9, copies=1),
-
+        # green
         XXTile(existing=14, copies=1),
         XXTile(existing=19, copies=1),
         XXTile(existing=54, copies=1),
-
+        # brown
         XXTile(existing=61, copies=1),
-        XXTile(existing=70, copies=1),
-
+        XXTile(existing=70, copies=2),
     ],
 )
-XX18State(tiles=xtc)
+XX18State(tiles=xtx)
 
-# ---- TEST tiles
+
+# ---- tiles with bleed
 PageBreak()
-xtt = XX18Tiles(
+xtb = XX18Tiles(
+    bleed=0.4,
+    pins_stroke="red",
+    pins_stroke_width=0.75,
+    pins_length=0.5,
     tiles=[
-        # XXTile(existing=1, copies=1),
-        # XXTile(existing=5, copies=1),
-        # XXTile(existing=6, copies=1),
-        # XXTile(existing=7, copies=1),
-        # XXTile(existing=14, copies=1),
-        # XXTile(existing=15, copies=1),
-        # XXTile(existing=16, copies=1),
-        # XXTile(existing=19, copies=1),
-        # XXTile(existing=53, copies=1),
-        # XXTile(existing=54, copies=1),
-        # XXTile(existing=59, copies=1),
-        # XXTile(existing=61, copies=1),
-        # XXTile(existing=20, copies=1),
-        # XXTile(existing=43, copies=1),
-        # XXTile(existing=70, copies=1),
-        # XXTile(existing=44, copies=1),
-        XXTile(existing=45, copies=1),
-        XXTile(existing=46, copies=1),
-        XXTile(existing=47, copies=1),
-        XXTile(existing=64, copies=1),
-        XXTile(existing=65, copies=1),
-        XXTile(existing=66, copies=1),
-        XXTile(existing=59, copies=1),
-        XXTile(existing=63, copies=1),
-        XXTile(existing=62, copies=1),
-        XXTile(existing=67, copies=1),
-        XXTile(existing=68, copies=1),
+        # yellow
+        XXTile(existing=1, copies=1),
+        XXTile(existing=2, copies=1),
+        XXTile(existing=9, copies=1),
+        # green
+        XXTile(existing=14, copies=1),
+        XXTile(existing=19, copies=1),
+        XXTile(existing=54, copies=1),
+        # brown
+        XXTile(existing=61, copies=1),
+        XXTile(existing=70, copies=2),
     ],
 )
-XX18State(tiles=xtt)
+XX18State(tiles=xtb)
 
 
 # ---- unusual tiles
 PageBreak()
-xt3 = XX18Tiles(
-    # bleed=0.4,
-    # pins_stroke="red",
-    # pins_stroke_width=0.75,
-    # pins_length=0.5,
+xtu = XX18Tiles(
     tiles=[
         XXTile(id=56, fill="xbrown", features=[
             ("track", "s,ne s,se se,n n,ne"),
@@ -142,16 +130,17 @@ xt3 = XX18Tiles(
         ]),
     ]
 )
-XX18State(tiles=xt3)
+XX18State(tiles=xtu)
 
 Save(
-    # output='png',
-    # dpi=300,
-    # directory="../docs/source/images/objects",
-    # names=[
-    #     'xx18_tiles_blank',
-    #     'xx18_tiles_1830_yellow',
-    #     'xx18_tiles_existing',
-    #     'xx18_tiles_unusual',
-    # ]
+    output='png',
+    dpi=300,
+    directory="../docs/source/images/objects",
+    names=[
+        'xx18_tiles_blank',
+        'xx18_tiles_1830_yellow',
+        'xx18_tiles_existing',
+        'xx18_tiles_bleed',
+        'xx18_tiles_unusual',
+    ]
 )

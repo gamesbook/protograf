@@ -66,7 +66,9 @@ class XX18TilesObject(XX18BaseObject):
         self.manifest = self._commons("manifest") or kwargs.get("manifest") or {}
         _bleed = self._commons("bleed") or kwargs.get("bleed") or None
         self.bleed = tools.as_float(_bleed, "bleed", minimum=0.0) if _bleed else None
-        self.bleed_diameter = 0.0  # set in create_frames()
+        # ----  set in create_frames()
+        self.u_hex_diameter, self.u_hex_height, self.bleed_diameter = 0.0, 0.0, 0.0
+        self.row_space, self.col_space = 0.0, 0.0
         # ---- add in defaults
         if not self.rows:
             self.rows = 1
@@ -98,8 +100,14 @@ class XX18TilesObject(XX18BaseObject):
     def set_tiles_from_manifest(self):
         """Set all tile values from a pre-existing manifest"""
         match self.manifest:
+            case "ALL":
+                self.tiles = XX18_MANIFESTS.get("XX18_ALL")
             case "1830":
                 self.tiles = XX18_MANIFESTS.get("XX18_1830")
+            case "1870":
+                self.tiles = XX18_MANIFESTS.get("XX18_1870")
+            case "1882":
+                self.tiles = XX18_MANIFESTS.get("XX18_1882")
             case "1889":
                 self.tiles = XX18_MANIFESTS.get("XX18_1889")
             case _:
@@ -120,7 +128,7 @@ class XX18TilesObject(XX18BaseObject):
             list of ShapeGeometry namedtuples
 
         Notes:
-            * Creates dict of hexagon ShapeGeometry tuples, keyed on col & row
+            * Creates dict of hexagon ShapeGeometry tuples, keyed on 1-based col & row
         """
         from protograf.protos import Hexagon
 
@@ -129,47 +137,51 @@ class XX18TilesObject(XX18BaseObject):
         top_x = self.x if self.kwargs.get("x") else 0
         top_y = self.y if self.kwargs.get("y") else 0
         if self.bleed:
-            hex_height = self.hex_height + self.bleed
-            hex_diameter = 2 * hex_height / math.sqrt(3)
-            self.bleed_diameter = hex_diameter  # needed to fill hexes on the fly
+            self.u_hex_height = self.hex_height + self.bleed
+            self.u_hex_diameter = 2 * self.u_hex_height / math.sqrt(3)
+            self.bleed_diameter = self.u_hex_diameter  # needed to fill hexes on the fly
         else:
-            hex_diameter, hex_height = self.hex_diameter, self.hex_height
+            self.u_hex_diameter, self.u_hex_height = self.hex_diameter, self.hex_height
         # ---- calculate space available
-        col_space = (
-            globals.page.width
-            - globals.margins.left
-            - globals.margins.right
-            - (hex_diameter / 2.0)
+        self.col_space = (
+            globals.page.width - globals.margins.left - globals.margins.right
         )
-        row_space = globals.page.height - globals.margins.top - globals.margins.bottom
-        self.cols = int(col_space / hex_diameter)
-        self.rows = int(row_space / hex_height)
+        self.row_space = (
+            globals.page.height - globals.margins.top - globals.margins.bottom
+        )
+        self.cols = int(self.col_space / self.u_hex_diameter)
+        self.rows = int(self.row_space / self.u_hex_height)
         # print(f'{col_space=} {row_space=} {hex_diameter=} {hex_height=} ')
         # print(f'{self.cols=} {self.rows=}')
         # ---- create & draw hexagons
         for row in range(0, self.rows):
-            offset_x = hex_diameter / 2.0 if (self.odd(row) and offset) else 0.0
-            for col in range(0, self.cols):
-                x = top_x + col * hex_diameter + offset_x
-                y = top_y + row * hex_height
+            offset_x = self.u_hex_diameter / 2.0 if (self.odd(row) and offset) else 0.0
+            col = 0
+            col_space_used = 0.0
+            while col_space_used < self.col_space:
+                x = top_x + col * self.u_hex_diameter + offset_x
+                y = top_y + row * self.u_hex_height
                 h = Hexagon(
                     x=x,
                     y=y,
                     orientation="flat",
-                    height=hex_height,
+                    height=self.u_hex_height,
                     fill=None,
                     stroke_transparency=100,
                 )
-                key = f"C{col + 1}R{row + 1}"
+                key = f"C{col + 1}R{row + 1}"  # 1-based col & row
                 self.cells[key] = h.geo
+                col += 1
+                col_space_used += self.u_hex_diameter
 
     def process_tiles(self):
         """Create each tile's details on the grid"""
         from protograf.protos import Hexagon, Text, PageBreak
 
         tiles_ids = []  # track all IDs used
-        row = 1
-        col = 1
+        row, col = 1, 1
+        col_space_used, row_space_used = self.u_hex_diameter, self.u_hex_height
+
         for tile_num, tile in enumerate(self.tiles):
             # ---- get Tile ID as str
             tile_id = str(tile.existing) if tile.existing else str(tile.id)
@@ -280,14 +292,29 @@ class XX18TilesObject(XX18BaseObject):
                 )
                 # ---- * on to the next tile/copy
                 col += 1
-                if col > self.cols:
+                if col_space_used + self.u_hex_diameter > self.col_space:  # check ahead
                     col = 1
                     row += 1
-                    if row > self.rows:
+                    col_space_used = (
+                        self.u_hex_diameter
+                        if self.odd(row)
+                        else self.u_hex_diameter + self.u_hex_diameter / 2.0
+                    )
+                    # print(f"\n&&& tiles RESET  {row=} {col=} {self.col_space=} {col_space_used=}")
+                    row_space_used += self.u_hex_height
+                    if row_space_used > self.row_space:
                         PageBreak(**self.kwargs)
                         self.cnv = globals.canvas  # new from page break
                         row, col = 1, 1
+                        row_space_used = self.u_hex_height
+                        col_space_used = (
+                            self.u_hex_diameter
+                            if self.odd(row)
+                            else self.u_hex_diameter + self.u_hex_diameter / 2.0
+                        )
                         self.create_frames()  # new page
+                else:
+                    col_space_used += self.u_hex_diameter
 
     def draw(self):
         """Draw tiles, with frames, grid marks and bleed."""

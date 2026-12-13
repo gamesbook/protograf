@@ -4,9 +4,9 @@ XX18 Commands for 18xx-games
 
 .. |dash| unicode:: U+2014 .. EM DASH SIGN
 
-The *XX18* commands |dash| ``XX18Game``, ``XX18Market`` and ``XX18State``
-|dash| are some of a number of commands used to create what are termed
-:doc:`Compound Objects <index>`.
+The *XX18* commands |dash| ``XX18Game``, ``XX18Market``, ``XX18Tiles``
+and ``XX18State`` |dash| are some of a number of commands used to create
+what are termed :doc:`Compound Objects <index>`.
 
 This section assumes you are very familiar with the concepts, terms and ideas
 for :doc:`protograf <../index>`  as presented in the
@@ -41,6 +41,14 @@ will also help with understanding how an 18xx game board is created and used.
     - `XX18Market Value Attributes`_
     - `XX18Market Value Color`_
     - `XX18Market Examples`_
+
+- `XX18Tiles Command`_
+
+    - `XX18Tiles Summary`_
+    - `XX18Tiles Properties`_
+    - `The XXTile Command`_
+    - `XX18Tiles Features`_
+    - `XX18Tiles Manifest`_
 
 - `XX18State Command`_
 
@@ -2664,6 +2672,135 @@ For this example, the ``xgf.csv`` CSV file would contain:
 Note that there is no header row in the file.
 
 
+.. _xx18tiles-command:
+
+XX18Tiles Command
+=================
+`↑ <xx18Index_>`_
+
+The ``XX18Tile()`` command defines tiles for an 18xx game; primarily
+their construction and styling, with the objective to create an output in
+which these are displayed.
+
+Topics covered are:
+
+- `XX18Tiles Summary`_
+- `XX18Tiles Properties`_
+- `The XXTile Command`_
+- `XX18Tiles Features`_
+- `XX18Tiles Manifest`_
+
+
+.. _xx18tiles-summary:
+
+XX18Tiles Summary
+-----------------
+`^ <xx18tiles-command_>`_
+
+The most common features drawn on a 18xx-tiles are tracks, towns and cities,
+along with any associated revenue and, possibly lettering for special tiles.
+The tiles are usually filled with a solid color; from one of the standard
+yellow, green, brown, or gray.
+
+However, because tiles are constructed with the same underlying methods
+used to draw features on a 18xx-game board, any other features relevant to a
+specific game can be drawn on these tiles.
+
+Some tile features, for example, cities, towns, icons, symbols or lettering
+will, by default, appear at the centre of the tiles. These can be repositioned
+using a combination of direction |dash| in degrees clockwise from east |dash|
+and distance |dash| as a fraction of the tile radius.
+
+Drawing of features is done following the order in which they are provided.
+
+
+.. _xx18TilesProperties:
+
+XX18Tiles Properties
+--------------------
+`^ <xx18tiles-command_>`_
+
+The key properties that can be set for an ``XX18Tiles()`` command are:
+
+* *tiles*: this is a list of ``XXTile`` values (see below or details)
+* *manifest*: this a reference to an existing / preset set of tiles for a
+  specifix 18xx game.
+
+Other properties that can be set for an ``XX18Tiles()`` command are:
+
+* *bleed*: this is ...
+* *pins*: this is ...
+
+
+.. _xxTileCommand:
+
+The XXTile Command
+------------------
+`^ <xx18tiles-command_>`_
+
+The ``XXTile()`` command specifies the *feature* for a single tile, that can
+be created multiple times in the output.  There can be multiple ``XXTile()``
+provided in the *tiles* list property of an ``XX18Tiles()`` command; each
+defining one or more `XX18Tiles Features`_.
+
+The `XX18Tiles()`` command has the following properties:
+
+- *id*: a unique number of alpha-numeric value for that tile in the set of
+  tiles; this will appear near the lower-right vertex of the tile
+- *fill*: the color for the tile; a number of colors are predefined and can
+  be used with reference to their names, otherwise your own color can be chosen
+- *features*: a list of one or more `XX18Tiles Features`_; each feature
+  contains one or more pieces of information as a *set* of values
+  enclosed in round brackets ``( ... )``.
+- *existing*: instead of defining ID, fill, and features, provide the ID for
+  a tile that has already been defined in *protograf* |dash| there are
+  approximately 80 of these
+- *copies*: an integer number specifying how many copies of that tile
+  should appear in the output
+
+For example, a tile, with the unique ID of ``999`` that defines a north-south
+track running through a city located at the centre of the tile, would have an
+``XXTile()`` created as follows:
+
+.. code:: python
+
+    XXTile(
+        id=999,
+        features=[('track', 'n,s'), ('city', )])
+
+The track is drawn first, and then the city.
+
+By default, only one copy is created, and because no *fill* is provided, the
+tile is ``yellow``.
+
+An `XXTile()`` can also refer a pre-defined tile; example:
+
+.. code:: python
+
+    XXTile(existing=9, copies=3)
+
+Here three copies are created of the pre-defined tile with the ID of ``9``.
+
+
+XX18Tiles Features
+------------------
+`^ <xx18tiles-command_>`_
+
+Each feature contains one or more pieces of information as a *set* of values
+enclosed in round brackets ``( ... )``.  These features follow the same rules
+and guidelines as described in the :ref:`XX18Game <xx18GameFeatureSpecification>`.
+
+The primary difference between features for tiles and those for an ``XX18Game``
+board are that the tiles **do not have a location reference**. This is
+because tiles are automically laid out, in grid format, on the output page.
+
+
+XX18Tiles Manifest
+------------------
+`^ <xx18tiles-command_>`_
+
+
+
 .. _xx18state-command:
 
 XX18State Command
@@ -2673,18 +2810,36 @@ XX18State Command
 The ``XX18State()`` command will create a display of a board and its annotations
 that have been defined in an :ref:`XX18Game <xx18game-command>`. It can also
 create a display of a Stock Market grid and its annotations
-that have been defined in an :ref:`XX18Market <xx18market-command>`.
+that have been defined in an :ref:`XX18Market <xx18market-command>`. Finally,
+it can be used to create one or more pages on which
+:ref:`XX18Tiles <xx18tiles-command>` are displayed.
 
 In the current version of the software, there are no other specific settings
 for the ``XX18State()`` command other than the *board* property, which refers
-to the name assigned to the ``XX18Game()``, or the *market* property, which refers
-to the name assigned to the ``XX18Market()``.
+to the name assigned to the ``XX18Game()``, or the *market* property, which
+refers to the name assigned to the ``XX18Market()``, or the *tiles* property,
+which refers to the name assigned to ``XX18Tiles()``.
+
+For example:
 
 .. code:: python
 
     xx_game = XX18Game()
+    XX18State(board=xx_game)
+
+or:
+
+.. code:: python
+
     xx_market = XX18Market()
-    XX18State(board=xx_game, market=xx_market)
+    XX18State(market=xx_market)
+
+or:
+
+.. code:: python
+
+    xx_tiles = XX18Tiles()
+    XX18State(tiles=xx_tiles)
 
 
 .. _xx18-resources:
@@ -2711,6 +2866,7 @@ https://boardgamegeek.com/thread/1023598/xxpaper-a-tool-for-generating-charters-
 For helping to build an interesting and challenging Stock Market, this tool
 may be of use: https://github.com/Galatolol/market_heatmap
 
-A comprehensive resource of available games can be found at
+A comprehensive resource of available games and all their compoenents, including
+details of what *tiles* come with each game, can be found at
 http://www.fwtwr.com/18xx/index.htm and games themselves can be played at
 https://18xx.games/ .
