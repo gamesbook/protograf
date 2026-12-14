@@ -66,12 +66,22 @@ XX18_EXISTING = {
         "features": [("track", "s,n")],
     },
     "10": {
-        "fill": YELLOW,
-        "features": [],
+        "fill": GREEN,
+        "features": [
+            ("track_edge", (290, 0.3), "n", 0.1),
+            ("city", (300, 0.5)),
+            ("track_edge", (140, 0.3), "s", 0.1),
+            ("city", (120, 0.5)),
+            ("revenue", (45, 0.5), "30"),
+            ("revenue", (225, 0.5), "30"),
+        ],
     },
     "11": {
-        "fill": YELLOW,
-        "features": [],
+        "fill": GREEN,
+        "features": [
+            ("track", "s,ne s,nw nw,ne,t"),
+            ("letter", (270, 0.5), "HALT"),
+        ],
     },
     "12": {
         "fill": GREEN,
@@ -159,11 +169,11 @@ XX18_EXISTING = {
     },
     "30": {
         "fill": GREEN,
-        "features": [],
+        "features": [("track", "s,ne s,sw")],
     },
     "31": {
         "fill": GREEN,
-        "features": [],
+        "features": [("track", "s,se s,nw")],
     },
     "32": {
         "fill": BROWN,
@@ -179,11 +189,24 @@ XX18_EXISTING = {
     },
     "35": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track", "s,nw sw,se"),
+            ("city", (225, 0.5)),
+            ("city", (15, 0.5)),
+            ("revenue", (320, 0.66), "40"),
+            ("revenue", (280, 0.66), "40"),
+            ("bridge", (120, 0.3), 95),
+        ],
     },
     "36": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track", "s,ne sw,n"),
+            ("city", (335, 0.5)),
+            ("city", (160, 0.5)),
+            ("revenue", (115, 0.73), "40"),
+            ("revenue", (292, 0.73), "40"),
+        ],
     },
     "37": {
         "fill": BROWN,
@@ -191,7 +214,11 @@ XX18_EXISTING = {
     },
     "38": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track", "s,n ne nw"),
+            ("cityx2",),
+            ("revenue", (300, 0.66), "40"),
+        ],
     },
     "39": {
         "fill": BROWN,
@@ -235,7 +262,12 @@ XX18_EXISTING = {
     },
     "49": {
         "fill": GREY,
-        "features": [],
+        "features": [
+            ("track", "s sw nw"),
+            ("cityx3",),
+            ("revenue", (120, 0.77), "70"),
+            ("letter", (320, 0.66), "L"),
+        ],
     },
     "50": {
         "fill": GREY,
@@ -243,7 +275,11 @@ XX18_EXISTING = {
     },
     "51": {
         "fill": GREY,
-        "features": [],
+        "features": [
+            ("track", "s sw,ne, se,nw"),
+            ("cityx2",),
+            ("revenue", (270, 0.6), "50"),
+        ],
     },
     "52": {
         "fill": GREY,
@@ -477,7 +513,7 @@ XX18_EXISTING = {
         "features": [
             ("track", "s sw,ne, se,nw"),
             ("cityx2",),
-            ("letter", (180, 0.7), "P"),
+            ("letter", (175, 0.75), "P"),
             ("revenue", (270, 0.6), "50"),
         ],
     },
@@ -606,6 +642,25 @@ XX18_EXISTING = {
             ("track", "s,n nw sw ne"),
             ("cityx2",),
             ("revenue", (300, 0.66), "40"),
+        ],
+    },
+    # ---- 1825 Kit D1 Extra Tiles
+    "81": {
+        "fill": GREEN,
+        "features": [
+            ("track", "s,ne s,nw nw,ne"),
+        ],
+    },
+    "82": {
+        "fill": GREEN,
+        "features": [
+            ("track", "s,ne s,n ne,n"),
+        ],
+    },
+    "83": {
+        "fill": GREEN,
+        "features": [
+            ("track", "s,n s,nw nw,n"),
         ],
     },
 }
@@ -852,6 +907,9 @@ XX18_MANIFESTS = {
         XXTile(existing=53, copies=1),
         XXTile(existing=54, copies=1),
         XXTile(existing=59, copies=1),
+        XXTile(existing=81, copies=1),
+        XXTile(existing=82, copies=1),
+        XXTile(existing=83, copies=1),
         XXTile(existing="R1", copies=1),
         XXTile(existing=141, copies=1),
         XXTile(existing=142, copies=1),
