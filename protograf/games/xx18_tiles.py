@@ -177,6 +177,7 @@ class XX18TilesObject(XX18BaseObject):
     def process_tiles(self):
         """Create each tile's details on the grid"""
         from protograf.protos import Hexagon, Text, PageBreak
+        from protograf import BaseShape
 
         tiles_ids = []  # track all IDs used
         row, col = 1, 1
@@ -270,9 +271,10 @@ class XX18TilesObject(XX18BaseObject):
                             True,
                         )
                     for feature in tile_features:
-                        if not isinstance(feature, tuple):
+                        if not isinstance(feature, (tuple, BaseShape)):
                             feedback(
-                                f'Tile "ID:{tile_id}" feature "{feature}" must be a set of strings.',
+                                f'Tile "ID:{tile_id}" feature "{feature}" must be a set'
+                                " (e.g. of strings, shapes)",
                                 True,
                                 True,
                             )

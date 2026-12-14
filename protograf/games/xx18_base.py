@@ -428,10 +428,11 @@ class XX18BaseObject(CoreGameObject):
                   * label (str): a label for the feature or symbol (default "")
                   * label_location (str): the position for label
                     (above, below, left, right)
-                  * shapes (BaseShape): a list of one or more shape to be drawn
+                  * shapes (BaseShape): a list of one or more shapes to be drawn
                     inside the feature; usually inside a city or, if multiple items
                     in the list, one shape per city circle in a compound city -
-                    this could be to add color, or text or an Image e.g. a logo
+                    this could be to add a color, or custom Text or an Image
+                    e.g. a company logo
 
             * For a private railroad, which has a start and end hex, the
               start settings are the ones above, and then the following extras
@@ -1283,27 +1284,42 @@ class XX18BaseObject(CoreGameObject):
         """
         from protograf.protos import Hexagon, Rectangle, Text
 
-        def set_edges(edges: str):
+        def set_edges(edges: str) -> tuple:
+            """Return line edges and styling (town-fraction OR centre-line)."""
             if not edges or not isinstance(edges, str):
-                return "", "", None
+                return "", "", None, False
             town_fraction = None
             result = tools.split(edges, separator=",", clean=True)
+            # print(f'set_edges: {edges=} {result=}')
             if len(result) == 1:
-                start, end, town = result[0], "", None
+                start, end, town, centre = result[0], "", None, False
             if len(result) == 2:
-                if result[1] == "t":
-                    start, end, town = result[0], "", 0.5
+                if result[1] == "l":
+                    start, end, town, centre = result[0], "", None, True
+                elif result[1] == "t":
+                    start, end, town, centre = result[0], "", 0.5, False
                 else:
-                    start, end, town = result[0], result[1], None
+                    start, end, town, centre = result[0], result[1], None, False
             if len(result) == 3:
-                if result[1] == "t":
-                    town_fraction = tools.as_float(result[2], "town fraction")
-                    start, end, town = result[0], "", town_fraction
+                if result[2] == "l":
+                    start, end, town, centre = result[0], result[1], None, True
+                elif result[2] == "t":
+                    start, end, town, centre = result[0], result[1], 0.5, False
                 else:
-                    start, end, town = result[0], result[1], 0.5
+                    start, end, town, centre = result[0], result[1], None, False
             if len(result) >= 4:
-                town_fraction = tools.as_float(result[3], "town fraction")
-                start, end, town = result[0], result[1], town_fraction
+                if result[2] == "l":
+                    start, end, town, centre = result[0], result[1], None, True
+                elif result[2] == "t":
+                    town_fraction = tools.as_float(result[3], "town fraction")
+                    start, end, town, centre = (
+                        result[0],
+                        result[1],
+                        town_fraction,
+                        False,
+                    )
+                else:
+                    start, end, town, centre = result[0], result[1], None, False
             if town_fraction is not None and town_fraction <= 0:
                 feedback(
                     "Town fraction must be greater than zero"
@@ -1311,7 +1327,7 @@ class XX18BaseObject(CoreGameObject):
                     True,
                     True,
                 )
-            return start, end, town
+            return start, end, town, centre
 
         _locations = self.process_locations(location, "track")
         if position is None:
@@ -1325,10 +1341,11 @@ class XX18BaseObject(CoreGameObject):
         paths = []
         perbii = ""
 
+        # ---- loop locations
         for _loc in _locations:
             geo = self.cells.get(_loc)
             for edges in _positions:
-                start, end, town = set_edges(edges)
+                start, end, town, centre_line = set_edges(edges)
                 # ---- validate allowed track directions
                 if self.orientation == HexOrientationName.POINTY.value:
                     if start not in ALLOWED_POINTY or end not in ALLOWED_POINTY:
@@ -1352,22 +1369,23 @@ class XX18BaseObject(CoreGameObject):
                     perbii = perbii + " " + start
                     end = "c"
                 if paths or perbii:
-                    hxw = Hexagon(  # underlying white
-                        cxy=geo.centre,
-                        height=self.hex_height,
-                        fill=None,
-                        stroke="white",
-                        stroke_width=0.1,
-                        stroke_transparency=100,
-                        orientation=self.orientation,
-                        paths_stroke=track_outer_fill,
-                        paths_stroke_width=width_outer,
-                        paths=paths,
-                        perbii=perbii,
-                        perbii_stroke=track_outer_fill,
-                        perbii_stroke_width=width_outer,
-                        **kwargs,
-                    )
+                    if not centre_line:
+                        hxw = Hexagon(  # underlying white
+                            cxy=geo.centre,
+                            height=self.hex_height,
+                            fill=None,
+                            stroke="white",
+                            stroke_width=0.1,
+                            stroke_transparency=100,
+                            orientation=self.orientation,
+                            paths_stroke=track_outer_fill,
+                            paths_stroke_width=width_outer,
+                            paths=paths,
+                            perbii=perbii,
+                            perbii_stroke=track_outer_fill,
+                            perbii_stroke_width=width_outer,
+                            **kwargs,
+                        )
                     # ---- town-on-track
                     if town:
                         ccentre, rotate = self.process_track_town(
@@ -1386,15 +1404,16 @@ class XX18BaseObject(CoreGameObject):
                         lblwargs = {}
                         if relative_location in [Placement.ABOVE, Placement.BELOW]:
                             lblwargs = lwargs  # only use Rect. label if above/below
-                        Rectangle(
-                            cxy=ccentre,
-                            height=self.xxs["XX18_TOWN_HEIGHT_OUTER"],
-                            width=self.xxs["XX18_TOWN_WIDTH_OUTER"],
-                            fill_stroke=track_outer_fill,
-                            stroke_width=self.stroke_width_xx,
-                            rotation=rotate,
-                            **{**kwargs, **lblwargs},
-                        )
+                        if not centre_line:
+                            Rectangle(
+                                cxy=ccentre,
+                                height=self.xxs["XX18_TOWN_HEIGHT_OUTER"],
+                                width=self.xxs["XX18_TOWN_WIDTH_OUTER"],
+                                fill_stroke=track_outer_fill,
+                                stroke_width=self.stroke_width_xx,
+                                rotation=rotate,
+                                **{**kwargs, **lblwargs},
+                            )
                         # ---- place town-on-track label
                         if relative_location not in [Placement.ABOVE, Placement.BELOW]:
                             feature_size = min(

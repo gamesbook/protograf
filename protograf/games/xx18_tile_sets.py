@@ -8,6 +8,7 @@ from protograf.utils.structures import XXTile
 
 # local
 from .xx18_settings import DEFAULT_SETTINGS
+from protograf.protos import text, Text
 
 # ---- base tile colors
 YELLOW = DEFAULT_SETTINGS["XX18_TILE_YELLOW"]
@@ -177,7 +178,10 @@ XX18_EXISTING = {
     },
     "32": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("revenue", (270, 0.2), "70"),
+            (text("London"), (90, 0.1)),
+        ],
     },
     "33": {
         "fill": BROWN,
@@ -210,7 +214,17 @@ XX18_EXISTING = {
     },
     "37": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track", "s,n"),
+            ("track_edge", (340, 0.4), "s", -0.19),
+            ("track", "s,n,l"),
+            ("track_edge", (160, 0.4), "n", -0.19),
+            ("track", "n,s,l"),
+            ("city", (0, 0.5)),
+            ("city", (180, 0.5)),
+            ("revenue", (125, 0.66), "40"),
+            ("revenue", (305, 0.66), "40"),
+        ],
     },
     "38": {
         "fill": BROWN,
@@ -258,7 +272,10 @@ XX18_EXISTING = {
     },
     "48": {
         "fill": GREY,
-        "features": [],
+        "features": [
+            ("revenue", (270, 0.2), "70"),
+            (text("London"), (90, 0.1)),
+        ],
     },
     "49": {
         "fill": GREY,
@@ -271,7 +288,13 @@ XX18_EXISTING = {
     },
     "50": {
         "fill": GREY,
-        "features": [],
+        "features": [
+            ("track", "s,n se,ne"),
+            ("city", (270, 0.5)),
+            ("city", (0, 0.5)),
+            ("revenue", (60, 0.6), "70"),
+            ("letter", (170, 0.45), "BGM"),
+        ],
     },
     "51": {
         "fill": GREY,
