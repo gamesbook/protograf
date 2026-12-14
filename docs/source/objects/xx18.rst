@@ -821,7 +821,7 @@ and ``s``.  Using other values will trigger an error such as:
 
 
 Feature #4. Train Track: Town & Points
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 `^ <xx18GameFeatures_>`_
 
 .. |gfn| image:: ../images/objects/xx18_features_track_town.png
@@ -2287,7 +2287,7 @@ in a script follows this pattern:
 However; in this specific case, nothing will be seen because the *values*
 property has not been set, so there is nothing to draw!
 
-The following examples illustrate how different propeties can be set to
+The following examples illustrate how different properties can be set to
 style the Stock Market.
 
 - `Example 1. Unstyled Stock Market`_
@@ -2678,9 +2678,9 @@ XX18Tiles Command
 =================
 `↑ <xx18Index_>`_
 
-The ``XX18Tile()`` command defines tiles for an 18xx game; primarily
-their construction and styling, with the objective to create an output in
-which these are displayed.
+The ``XX18Tiles()`` command supports the definition of the hexagonal tiles
+used to play an 18xx game; primarily for their construction and styling, with
+the objective being to create an output by which these are displayed.
 
 Topics covered are:
 
@@ -2699,7 +2699,7 @@ XX18Tiles Summary
 
 The most common features drawn on a 18xx-tiles are tracks, towns and cities,
 along with any associated revenue and, possibly lettering for special tiles.
-The tiles are usually filled with a solid color; from one of the standard
+The tiles are usually filled with a solid color from one of the standard
 yellow, green, brown, or gray.
 
 However, because tiles are constructed with the same underlying methods
@@ -2740,8 +2740,8 @@ The XXTile Command
 
 The ``XXTile()`` command specifies the *feature* for a single tile, that can
 be created multiple times in the output.  There can be multiple ``XXTile()``
-provided in the *tiles* list property of an ``XX18Tiles()`` command; each
-defining one or more `XX18Tiles Features`_.
+commands provided in the *tiles* list property of an ``XX18Tiles()`` command;
+each defining one or more `XX18Tiles Features`_.
 
 The `XX18Tiles()`` command has the following properties:
 
@@ -2782,6 +2782,15 @@ An `XXTile()`` can also refer a pre-defined tile; example:
 Here three copies are created of the pre-defined tile with the ID of ``9``.
 
 
+        'xx18_tiles_blank',
+        'xx18_tiles_1830_yellow',
+        'xx18_tiles_existing',
+        'xx18_tiles_bleed',
+        'xx18_tiles_unusual',
+
+
+.. _xx18TilesFeatures:
+
 XX18Tiles Features
 ------------------
 `^ <xx18tiles-command_>`_
@@ -2793,6 +2802,218 @@ and guidelines as described in the :ref:`XX18Game <xx18GameFeatureSpecification>
 The primary difference between features for tiles and those for an ``XX18Game``
 board are that the tiles **do not have a location reference**. This is
 because tiles are automically laid out, in grid format, on the output page.
+
+Tiles #1. Blank
+~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfb| image:: ../images/objects/xx18_tiles_blank.png
+   :width: 330
+
+===== ======
+|tfb| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xt1 = XX18Tiles(
+            tiles=[
+                XXTile(),
+            ]
+        )
+        XX18State(tiles=xt1)
+
+===== ======
+
+In this example, there is only one ``XXTile()`` command and no properties
+have been set for it.  It takes on the default ID of ``1``, the default
+*fill* color of ``yellow`` and, obviously, because there are no *features*
+set, the tile is otherwise blank.
+
+
+Tiles #2. Samples
+~~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tf8| image:: ../images/objects/xx18_tiles_1830.png
+   :width: 400
+
+===== ======
+|tf8| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xt3 = XX18Tiles(
+            tiles=[
+                XXTile(id=9, features=[
+                    ("track", "s,n")]),
+                XXTile(id=4, copies=1, features=[
+                    ("track", "s,n,t"),
+                    ('revenue', (0, .4), '10')]),
+                XXTile(id=2, features=[
+                    ("track", "s,n,t,0.8"),
+                    ("track", "se,ne,t"),
+                    ('revenue', (230, .6), '10'),
+                    ('revenue', (55, .5), '10')]),
+
+                XXTile(id=18, fill="xgreen", features=[
+                    ("track", "s,n ne,se")
+                ]),
+                XXTile(id=20, fill="xgreen", features=[
+                    ("track", "s,n sw,ne"),
+                    ("bridge", (0, 0), 120)
+                ]),
+                XXTile(id=53, fill="xgreen", features=[
+                    ("track", "s ne nw"),
+                    ("city",),
+                    ("revenue", (270, 0.6), "30"),
+                    ("letter", (30, 0.6), "B"),
+                ]),
+
+                XXTile(id=46, fill="xbrown", features=[
+                    ("track", "s,n nw,ne s,nw ne,n"),
+                    ("bridge", (270, 0.25), 90)
+                ]),
+                XXTile(id=63, fill="xbrown", features=[
+                    ("track", "s,n sw,ne se,nw"),
+                    ("cityx2",),
+                    ("revenue", (300, 0.66), "40"),
+                ]),
+                XXTile(id=66, fill="xbrown", copies=1, features=[
+                    ("track", "n,s sw,nw"),
+                    ("city", (270, 0.5)),
+                    ("revenue", (330, 0.6), "50"),
+                    ("city", (180, 0.5)),
+                    ("revenue", (120, 0.6), "50"),
+                    ("letter", (40, 0.6), "OO"),
+                ]),
+            ]
+        )
+        XX18State(tiles=xt3)
+
+===== ======
+
+In this example,
+
+
+Tiles #3. Existing
+~~~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfx| image:: ../images/objects/xx18_tiles_existing.png
+   :width: 400
+
+===== ======
+|tfx| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtx = XX18Tiles(
+            tiles=[
+                # yellow
+                XXTile(existing=1, copies=1),
+                XXTile(existing=2, copies=1),
+                XXTile(existing=9, copies=1),
+                # green
+                XXTile(existing=14, copies=1),
+                XXTile(existing=19, copies=1),
+                XXTile(existing=54, copies=1),
+                # brown
+                XXTile(existing=61, copies=1),
+                XXTile(existing=70, copies=2),
+            ],
+        )
+        XX18State(tiles=xtx)
+
+===== ======
+
+In this example,
+
+
+Tiles #4. Bleed
+~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfe| image:: ../images/objects/xx18_tiles_bleed.png
+   :width: 330
+
+===== ======
+|tfe| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtb = XX18Tiles(
+            bleed=0.4,
+            pins_stroke="red",
+            pins_stroke_width=0.75,
+            pins_length=0.5,
+            tiles=[
+                # yellow
+                XXTile(existing=1, copies=1),
+                XXTile(existing=2, copies=1),
+                XXTile(existing=9, copies=1),
+                # green
+                XXTile(existing=14, copies=1),
+                XXTile(existing=19, copies=1),
+                XXTile(existing=54, copies=1),
+                # brown
+                XXTile(existing=61, copies=1),
+                XXTile(existing=70, copies=2),
+            ],
+        )
+        XX18State(tiles=xtb)
+
+===== ======
+
+
+Tiles #5. Custom
+~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfu| image:: ../images/objects/xx18_tiles_unusual.png
+   :width: 400
+
+===== ======
+|tfu| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtu = XX18Tiles(
+            tiles=[
+                XXTile(id=56, fill="xbrown", features=[
+                    ("track", "s,ne s,se se,n n,ne"),
+                ]),
+                XXTile(id="PG01", features=[
+                    ("track", "s,n"),
+                    (polygon(sides=5, side=0.5, fill_stroke="olive"), (240, 0.66)),
+                ]),
+                XXTile(id="PG02", fill="xgreen", features=[
+                    ("track", "s,n"),
+                    (circle(sides=5, radius=0.25, fill_stroke="red"), (0, 0.66)),
+                ]),
+                XXTile(id="PG03", fill="xgrey", features=[
+                    ("track", "se,n"),
+                    ('tunnel', (150, 0.4)),
+                ]),
+                XXTile(id="PG04", features=[
+                    ("track", "sw,n"),
+                    (text("BGM",
+                          font_name="Times-Bold",
+                          font_size=12,
+                          rotation=300), (330, 0.75)),
+                ]),
+                XXTile(id="PG05", fill="pink", features=[
+                    ("track", "sw,nw"),
+                    (image('images/Jinchu_Railway.svg',
+                           height=1.5, width=1.5), (0, 0.2)),
+                ]),
+            ]
+        )
+        XX18State(tiles=xtu)
+
+===== ======
+
+In this example,
+
 
 
 XX18Tiles Manifest

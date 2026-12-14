@@ -16,6 +16,7 @@ GREEN = DEFAULT_SETTINGS["XX18_TILE_GREEN"]
 BROWN = DEFAULT_SETTINGS["XX18_TILE_BROWN"]
 GRAY = DEFAULT_SETTINGS["XX18_TILE_GRAY"]
 GREY = DEFAULT_SETTINGS["XX18_TILE_GREY"]
+LETTER = DEFAULT_SETTINGS["XX18_TEXT_FONT_LETTER"]
 
 
 # ---- Common Single Tiles
@@ -185,11 +186,28 @@ XX18_EXISTING = {
     },
     "33": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track_edge", (240, 0.47), "nw", 0.1),
+            ("track_edge", (60, 0.5), "s", -0.1),
+            ("track_edge", (150, 0.28), "sw", 0),
+            ("city", (240, 0.5)),
+            ("city", (45, 0.5)),
+            ("city", (150, 0.45)),
+            ("letter", (330, 0.4), "L"),
+        ],
     },
     "34": {
         "fill": BROWN,
-        "features": [],
+        "features": [
+            ("track", "s,n"),
+            ("city", (270, 0.5)),
+            ("track_edge", (20, 0.6), "ne", 0.27),
+            ("track_edge", (160, 0.6), "nw", -0.27),
+            ("city", (10, 0.5)),
+            ("city", (170, 0.5)),
+            ("revenue", (118, 0.7), "50"),
+            (text("BGM", font_name=LETTER, font_size=12, rotation=300), (305, 0.75)),
+        ],
     },
     "35": {
         "fill": BROWN,
@@ -305,8 +323,15 @@ XX18_EXISTING = {
         ],
     },
     "52": {
-        "fill": GREY,
-        "features": [],
+        "fill": GREEN,
+        "features": [
+            ("track_edge", (260, 0.26), "nw", 0.1),
+            ("track_edge", (60, 0.24), "s", -0.1),
+            ("city", (240, 0.5)),
+            ("city", (60, 0.4)),
+            ("revenue", (305, 0.5), "40"),
+            ("revenue", (0, 0.6), "40"),
+        ],
     },
     "53": {
         "fill": GREEN,
@@ -366,8 +391,10 @@ XX18_EXISTING = {
         ],
     },
     "60": {
-        "fill": BROWN,
-        "features": [],
+        "fill": GREY,
+        "features": [
+            ("track", "n,s ne,sw se,nw"),
+        ],
     },
     "61": {
         "fill": BROWN,
@@ -927,6 +954,7 @@ XX18_MANIFESTS = {
         XXTile(existing=29, copies=1),
         XXTile(existing=30, copies=1),
         XXTile(existing=31, copies=1),
+        XXTile(existing=52, copies=1),
         XXTile(existing=53, copies=1),
         XXTile(existing=54, copies=1),
         XXTile(existing=59, copies=1),
@@ -959,7 +987,6 @@ XX18_MANIFESTS = {
         XXTile(existing=45, copies=1),
         XXTile(existing=46, copies=1),
         XXTile(existing=47, copies=1),
-        XXTile(existing=60, copies=1),
         XXTile(existing=61, copies=1),
         XXTile(existing=62, copies=1),
         XXTile(existing=63, copies=1),
@@ -984,7 +1011,7 @@ XX18_MANIFESTS = {
         XXTile(existing=49, copies=1),
         XXTile(existing=50, copies=1),
         XXTile(existing=51, copies=1),
-        XXTile(existing=52, copies=1),
+        XXTile(existing=60, copies=1),
         XXTile(existing=171, copies=1),
         XXTile(existing=172, copies=1),
     ],

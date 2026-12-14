@@ -304,6 +304,10 @@ class XX18TilesObject(XX18BaseObject):
                     )
                     # print(f"\n&&& tiles RESET  {row=} {col=} {self.col_space=} {col_space_used=}")
                     row_space_used += self.u_hex_height
+                    # ---- test if end of tiles
+                    if copy == tile.copies - 1 and tile_num == len(self.tiles) - 1:
+                        break
+                    # ---- test for new page
                     if row_space_used > self.row_space:
                         PageBreak(**self.kwargs)
                         self.cnv = globals.canvas  # new from page break

@@ -11,7 +11,7 @@ from protograf import *
 Create(
     filename="xx18_tiles.pdf",
     paper_width=20,
-    paper_height=20,
+    paper_height=16,
     margin=1,
     page_grid=1)
 
@@ -29,34 +29,47 @@ XX18State(tiles=xt1)
 PageBreak()
 xt3 = XX18Tiles(
     tiles=[
-        XXTile(id=1, features=[
-            ("track", "sw,n,t,0.25"), ("track", "s,ne,t,0.75"),
-            ('revenue', (120, .7), '10'), ('revenue', (300, .7), '10')
-        ]),
-        XXTile(id=2, features=[
-            ("track", "s,n,t,0.8"), ("track", "se,ne,t"),
-            ('revenue', (230, .6), '10'), ('revenue', (55, .5), '10')
-        ]),
-        XXTile(id=3, features=[("track", "s,sw,t"), ('revenue', (120, .1), '10')]),
+        XXTile(id=9, features=[
+            ("track", "s,n")]),
         XXTile(id=4, copies=1, features=[
-            ("track", "s,n,t"), ('revenue', (0, .4), '10')]),
-        XXTile(id=7, features=[("track", "sw,s")]),
-        XXTile(id=8, features=[("track", "s,nw")]),
-        XXTile(id=9, features=[("track", "s,n")]),
-        XXTile(id=55, features=[
-            ("track", "s,n,t,0.8"), ("track", "se,nw,t,0.2"),
-            ('revenue', (310, .66), '10'), ('revenue', (-10, .6), '10')
+            ("track", "s,n,t"),
+            ('revenue', (0, .4), '10')]),
+        XXTile(id=2, features=[
+            ("track", "s,n,t,0.8"),
+            ("track", "se,ne,t"),
+            ('revenue', (230, .6), '10'),
+            ('revenue', (55, .5), '10')]),
+
+        XXTile(id=18, fill="xgreen", features=[
+            ("track", "s,n ne,se")
         ]),
-        XXTile(id=56, copies=1, features=[
-            ("track", "s,ne,t,0.8"), ("track", "se,sw,t,0.85"),
-            ('revenue', (290, .6), '10'), ('revenue', (180, .7), '10')
+        XXTile(id=20, fill="xgreen", features=[
+            ("track", "s,n sw,ne"),
+            ("bridge", (0, 0), 120)
         ]),
-        XXTile(id=57, features=[
-            ("track", "n,s"), ("city", ), ('revenue', (0, .6), '20')
+        XXTile(id=53, fill="xgreen", features=[
+            ("track", "s ne nw"),
+            ("city",),
+            ("revenue", (270, 0.6), "30"),
+            ("letter", (30, 0.6), "B"),
         ]),
-        XXTile(id=69, copies=1, features=[
-            ("track", "s,n,t,0.75"), ("track", "sw,se,t,0.85"),
-            ('revenue', (230, .6), '10'), ('revenue', (-5, .7), '10')
+
+        XXTile(id=46, fill="xbrown", features=[
+            ("track", "s,n nw,ne s,nw ne,n"),
+            ("bridge", (270, 0.25), 90)
+        ]),
+        XXTile(id=63, fill="xbrown", features=[
+            ("track", "s,n sw,ne se,nw"),
+            ("cityx2",),
+            ("revenue", (300, 0.66), "40"),
+        ]),
+        XXTile(id=66, fill="xbrown", copies=1, features=[
+            ("track", "n,s sw,nw"),
+            ("city", (270, 0.5)),
+            ("revenue", (330, 0.6), "50"),
+            ("city", (180, 0.5)),
+            ("revenue", (120, 0.6), "50"),
+            ("letter", (40, 0.6), "OO"),
         ]),
     ]
 )
@@ -122,11 +135,17 @@ xtu = XX18Tiles(
             ("track", "s,n"),
             (circle(sides=5, radius=0.25, fill_stroke="red"), (0, 0.66)),
         ]),
-        XXTile(id="PG03", features=[
+        XXTile(id="PG03", fill="xgrey", features=[
             ("track", "se,n"),
+            ('tunnel', (150, 0.4)),
         ]),
         XXTile(id="PG04", features=[
             ("track", "sw,n"),
+            (text("BGM", font_name="Times-Bold", font_size=12, rotation=300), (330, 0.75)),
+        ]),
+        XXTile(id="PG05", fill="pink", features=[
+            ("track", "sw,nw"),
+            (image('images/Jinchu_Railway.svg', height=1.5, width=1.5), (0, 0.2)),
         ]),
     ]
 )
@@ -138,7 +157,7 @@ Save(
     directory="../docs/source/images/objects",
     names=[
         'xx18_tiles_blank',
-        'xx18_tiles_1830_yellow',
+        'xx18_tiles_1830',
         'xx18_tiles_existing',
         'xx18_tiles_bleed',
         'xx18_tiles_unusual',
