@@ -16,7 +16,8 @@ Create(
 
 # ---- all 1830 tiles
 x30 = XX18Tiles(
-    manifest="1830"  # ALL to see one of each tile
+    manifest="1830"
+    # manifest="ALL"  # see one of each tile
 )
 XX18State(tiles=x30)
 

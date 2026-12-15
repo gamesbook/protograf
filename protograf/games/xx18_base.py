@@ -1301,12 +1301,21 @@ class XX18BaseObject(CoreGameObject):
                 else:
                     start, end, town, centre = result[0], result[1], None, False
             if len(result) == 3:
-                if result[2] == "l":
-                    start, end, town, centre = result[0], result[1], None, True
-                elif result[2] == "t":
-                    start, end, town, centre = result[0], result[1], 0.5, False
+                if result[1] == "t":
+                    town_fraction = tools.as_float(result[2], "town fraction")
+                    start, end, town, centre = (
+                        result[0],
+                        "",
+                        town_fraction,
+                        False,
+                    )
                 else:
-                    start, end, town, centre = result[0], result[1], None, False
+                    if result[2] == "l":
+                        start, end, town, centre = result[0], result[1], None, True
+                    elif result[2] == "t":
+                        start, end, town, centre = result[0], result[1], 0.5, False
+                    else:
+                        start, end, town, centre = result[0], result[1], None, False
             if len(result) >= 4:
                 if result[2] == "l":
                     start, end, town, centre = result[0], result[1], None, True

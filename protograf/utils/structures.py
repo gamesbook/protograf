@@ -607,7 +607,7 @@ class XXTile:
     - id (str): unique identifier for the tile (usually a number)
     - existing (str): unique identifier for existing/pre-defined tile (usually a number)
     - copies (int): how many should be created
-    - fill (str): primary fill color for the hexagon
+    - fill (str): primary fill color for the hexagon (defaults to XX18 tile yellow)
     - features (list): list of strings, each containing the details for a
       different feature
     """
@@ -615,7 +615,7 @@ class XXTile:
     id: str | None = "1"
     existing: str | None = None
     copies: int | None = 1
-    fill: str | None = "xyellow"
+    fill: str | None = "xtyellow"
     features: list | None = None
 
 

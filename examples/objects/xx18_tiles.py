@@ -124,18 +124,18 @@ XX18State(tiles=xtb)
 PageBreak()
 xtu = XX18Tiles(
     tiles=[
-        XXTile(id=56, fill="xbrown", features=[
+        XXTile(id=56, fill="xtbrown", features=[
             ("track", "s,ne s,se se,n n,ne"),
         ]),
         XXTile(id="PG01", features=[
             ("track", "s,n"),
             (polygon(sides=5, side=0.5, fill_stroke="olive"), (240, 0.66)),
         ]),
-        XXTile(id="PG02", fill="xgreen", features=[
+        XXTile(id="PG02", fill="xtgreen", features=[
             ("track", "s,n"),
             (circle(sides=5, radius=0.25, fill_stroke="red"), (0, 0.66)),
         ]),
-        XXTile(id="PG03", fill="xgrey", features=[
+        XXTile(id="PG03", fill="xtgrey", features=[
             ("track", "se,n"),
             ('tunnel', (150, 0.4)),
         ]),

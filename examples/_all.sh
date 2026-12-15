@@ -31,6 +31,7 @@ python core/layouts/layouts_sequence.py
 python core/layouts/layouts_tracks.py
 python core/layouts/layouts_repeat.py
 # ---- examples: objects
+echo -e "\nCreating objects..."
 python objects/abstracts.py
 python objects/abstracts_labels.py
 python objects/cardbox.py
@@ -42,11 +43,12 @@ python objects/pentominoes.py
 python objects/polyominoes.py
 python objects/racetrack.py
 # ---- examples: XX18
-python objects/18xx.py
-python objects/18xx_map.py
-python objects/18xx_market.py
-python objects/18xx_tiles.py
-python objects/18xx_tiles_manifest.py
+echo -e "\nCreating xx18 game..."
+python objects/xx18.py
+python objects/xx18_map.py
+python objects/xx18_market.py
+python objects/xx18_tiles.py
+python objects/xx18_tiles_manifest.py
 # ---- boards: abstract
 echo -e "\nCreating abstract boards..."
 python boards/abstract/chessboard.py

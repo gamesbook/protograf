@@ -102,6 +102,14 @@ class XX18TilesObject(XX18BaseObject):
         match self.manifest:
             case "ALL":
                 self.tiles = XX18_MANIFESTS.get("XX18_ALL")
+            case "1825_unit1" | "1825_Unit1" | "1825-unit1" | "1825-Unit1":
+                self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit1")
+            case "1825_unit2" | "1825_Unit2" | "1825-unit2" | "1825-Unit2":
+                self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit2")
+            case "1825_unit3" | "1825_Unit3" | "1825-unit3" | "1825-Unit3":
+                self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit3")
+            case "1825_unit4" | "1825_Unit4" | "1825-unit4" | "1825-Unit4":
+                self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit4")
             case "1830":
                 self.tiles = XX18_MANIFESTS.get("XX18_1830")
             case "1870":

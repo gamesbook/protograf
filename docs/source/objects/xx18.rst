@@ -179,8 +179,9 @@ The command also provides:
 
 In-hexagon features, for example, cities, towns, icons, symbols or lettering
 will, by default, appear at the centre of a hexagon. These can be repositioned
-using a combination of direction |dash| in degrees clockwise from east |dash|
-and distance |dash| as a fraction of the hexagon radius.
+within the hexagon using an *offset* from the centre. The offset is a combination
+of direction |dash| in degrees clockwise from east, and distance |dash| as a
+fraction of the hexagon radius.
 
 Positioning of features, such as lines, spikes, bumps or numbered circles on
 hexagon edges, will be done using standard compass directions; "ne" for northeast,
@@ -2698,18 +2699,21 @@ XX18Tiles Summary
 `^ <xx18tiles-command_>`_
 
 The most common features drawn on a 18xx-tiles are tracks, towns and cities,
-along with any associated revenue and, possibly lettering for special tiles.
+along with any associated revenue and, possibly, lettering for special tiles.
 The tiles are usually filled with a solid color from one of the standard
 yellow, green, brown, or gray.
 
 However, because tiles are constructed with the same underlying methods
-used to draw features on a 18xx-game board, any other features relevant to a
-specific game can be drawn on these tiles.
+used to draw features on a 18xx-game board, as described in
+as described in the :ref:`XX18Game section <xx18GameFeatureSpecification>`,
+any other features relevant to a specific game can also be drawn on these
+tiles.
 
 Some tile features, for example, cities, towns, icons, symbols or lettering
 will, by default, appear at the centre of the tiles. These can be repositioned
-using a combination of direction |dash| in degrees clockwise from east |dash|
-and distance |dash| as a fraction of the tile radius.
+within the tile using an *offset* from the centre. The offset is a combination
+of direction |dash| in degrees clockwise from east, and distance |dash| as a
+fraction of the tile radius.
 
 Drawing of features is done following the order in which they are provided.
 
@@ -2722,14 +2726,20 @@ XX18Tiles Properties
 
 The key properties that can be set for an ``XX18Tiles()`` command are:
 
-* *tiles*: this is a list of ``XXTile`` values (see below or details)
-* *manifest*: this a reference to an existing / preset set of tiles for a
-  specifix 18xx game.
+* *tiles*: this is a list of ``XXTile`` values (see below for details)
+* *manifest*: this is a reference to an existing / preset full set of tiles
+  available for a specific 18xx game
 
 Other properties that can be set for an ``XX18Tiles()`` command are:
 
-* *bleed*: this is ...
-* *pins*: this is ...
+* *bleed*: this is an extra band of color, of the width set here, that is
+  drawn around the outer edge of the tile's hexagonal frame
+* *pins_length*: setting this value causes small pairs of lines, angled to
+  point at each of the vertices of the tile's hexagonal frame, to be drawn
+* *pins_stroke*: this is the color used to draw the pins
+* *pins_stroke_width*: this is the width of the line used to draw the pins
+
+For an example of the use of *bleed* and *pins*, see `Tiles #4. Bleed`_.
 
 
 .. _xxTileCommand:
@@ -2738,15 +2748,16 @@ The XXTile Command
 ------------------
 `^ <xx18tiles-command_>`_
 
-The ``XXTile()`` command specifies the *feature* for a single tile, that can
-be created multiple times in the output.  There can be multiple ``XXTile()``
-commands provided in the *tiles* list property of an ``XX18Tiles()`` command;
-each defining one or more `XX18Tiles Features`_.
+The ``XXTile()`` command specifies the *features* for a single tile.
+This tile can also appear multiple times in the output.  There can be multiple
+``XXTile()`` commands provided in the *tiles* list property of an
+``XX18Tiles()`` command; each defining one or more `XX18Tiles Features`_.
 
-The `XX18Tiles()`` command has the following properties:
+The ``XXTile()`` command has the following properties:
 
-- *id*: a unique number of alpha-numeric value for that tile in the set of
-  tiles; this will appear near the lower-right vertex of the tile
+- *id*: a unique number of alpha-numeric value for that tile within the set
+  of all ``XX18Tiles()``; this will appear near the lower-right vertex of
+  the tile
 - *fill*: the color for the tile; a number of colors are predefined and can
   be used with reference to their names, otherwise your own color can be chosen
 - *features*: a list of one or more `XX18Tiles Features`_; each feature
@@ -2759,34 +2770,27 @@ The `XX18Tiles()`` command has the following properties:
   should appear in the output
 
 For example, a tile, with the unique ID of ``999`` that defines a north-south
-track running through a city located at the centre of the tile, would have an
-``XXTile()`` created as follows:
+track running through a city located at the centre of the tile, that should
+appear three times in the output, would have these ``XXTile()`` properties:
 
 .. code:: python
 
     XXTile(
         id=999,
+        copies=3,
         features=[('track', 'n,s'), ('city', )])
 
 The track is drawn first, and then the city.
 
-By default, only one copy is created, and because no *fill* is provided, the
-tile is ``yellow``.
+Because no *fill* is provided, by default the tile is ``yellow``.
 
-An `XXTile()`` can also refer a pre-defined tile; example:
+An ``XXTile()`` can also refer to a pre-defined tile; for example:
 
 .. code:: python
 
-    XXTile(existing=9, copies=3)
+    XXTile(existing=9, copies=4)
 
-Here three copies are created of the pre-defined tile with the ID of ``9``.
-
-
-        'xx18_tiles_blank',
-        'xx18_tiles_1830_yellow',
-        'xx18_tiles_existing',
-        'xx18_tiles_bleed',
-        'xx18_tiles_unusual',
+Here four copies are created of the pre-defined tile whose ID is ``9``.
 
 
 .. _xx18TilesFeatures:
@@ -2802,6 +2806,15 @@ and guidelines as described in the :ref:`XX18Game <xx18GameFeatureSpecification>
 The primary difference between features for tiles and those for an ``XX18Game``
 board are that the tiles **do not have a location reference**. This is
 because tiles are automically laid out, in grid format, on the output page.
+
+The following example illustrate how to setup tiles:
+
+- `Tiles #1. Blank`_
+- `Tiles #2. Samples`_
+- `Tiles #3. Existing`_
+- `Tiles #4. Bleed`_
+- `Tiles #5. Custom`_
+
 
 Tiles #1. Blank
 ~~~~~~~~~~~~~~~
@@ -2892,7 +2905,18 @@ Tiles #2. Samples
 
 ===== ======
 
-In this example,
+In this example, various features are drawn on tiles, following the approach
+described in the :ref:`feature specification <xx18GameFeatureSpecification>`.
+
+For more detailed description on these features and how to customise them,
+please refer to the :ref:`features section <xx18GameFeatures>` of the
+``18XXGame()`` command.
+
+.. NOTE::
+
+    Unlike features drawn on a board, the ones drawn on a tile do **NOT**
+    require a grid *location*, as tiles are simply laid out in a row and
+    column pattern when they are generated by the ``XX18State`` command.
 
 
 Tiles #3. Existing
@@ -2926,7 +2950,15 @@ Tiles #3. Existing
 
 ===== ======
 
-In this example,
+In this example, tiles are not created by drawing one or more features,
+but by making use of a predefined features associated with an *existing*
+tile ID.
+
+**protograf** has predefined tiles available for a number of 18xx games:
+including ``1830``, ``1870``, ``1882``, ``1889``, and ``1825``.  Their tiles
+can be used by referring to them by the tile ID used in that game via the
+*existing* property. For example, ``existing=9`` refers to the *"1830"*
+yellow tile, which shows track running from south to north.
 
 
 Tiles #4. Bleed
@@ -2943,9 +2975,9 @@ Tiles #4. Bleed
 
         xtb = XX18Tiles(
             bleed=0.4,
+            pins_length=0.5,
             pins_stroke="red",
             pins_stroke_width=0.75,
-            pins_length=0.5,
             tiles=[
                 # yellow
                 XXTile(existing=1, copies=1),
@@ -2963,6 +2995,21 @@ Tiles #4. Bleed
         XX18State(tiles=xtb)
 
 ===== ======
+
+The tiles in this example are exactly the same as those used for
+`Tiles #3. Existing`_, but the ``XX18Tiles()`` command has been altered.
+
+The following properties affect the way the tiles are created in the
+output:
+
+* *bleed*: this is an extra band of color, in this case a width of
+  ``0.4`` cm,  that is drawn around the outer edge of the
+  tile's hexagonal frame |dash| it matches the color of the tile itself
+* *pins_length*: setting this value, in this case a length of ``0.5`` cm,
+  draws small pairs of lines, angled to point at each of the vertices of
+  the tile's hexagonal frame
+* *pins_stroke*: the pins are drawn in a ``red`` color
+* *pins_stroke_width*: the pins are drawn with a line width of ``0.75`` points
 
 
 Tiles #5. Custom
@@ -3012,14 +3059,38 @@ Tiles #5. Custom
 
 ===== ======
 
-In this example,
+In this example, various **protograf** shapes are shown added to a tile.
 
+The general format of use is ``(SHAPE, OFFSET)``.  The shape is defined as
+described elsewhere |dash| refer to :doc:`core shapes <../core_shapes>` |dash|
+and the *offset* value is set as described in the
+:ref:`feature specification <xx18GameFeatureSpecification>`.  The offset is
+used to determine where on the hexagon the shape is drawn; the usual *x* and
+*y* (or *cx* and *cy*) values are not used.
 
 
 XX18Tiles Manifest
 ------------------
 `^ <xx18tiles-command_>`_
 
+The *manifest* property for the ``XX18Tiles`` command allows you to generate
+a full set of tiles for a specific 18xx game.
+
+The games for which a manifest is available include ``"1830"``, ``"1870"``,
+``"1882"``, ``"1889"``, ``"1825_Unit1"``, ``"1825_Unit2"` and
+``"1825_Unit3"``.
+
+The script to generate a manifest looks like:
+
+.. code:: python
+
+    x30 = XX18Tiles(manifest="1830")
+    XX18State(tiles=x30)
+
+The manifest also includes the correct number of copies of each tile that
+appear in the game.
+
+If you need to see a copy of **all** predefined tiles, set ``manifest="ALL"``.
 
 
 .. _xx18state-command:

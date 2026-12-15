@@ -359,16 +359,6 @@ COLORS_SVG = {
 
 # ---- 18XX colors
 COLORS_18XX = {
-    "xtile_yellow": "#ffd200",
-    "xtile_green": "#00a651",
-    "xtile_brown": "#7a4b1b",
-    "xtile_gray": "#7f8c8d",
-    "xtile_grey": "#7f8c8d",
-    "xtile_yellow_mf": "#f1c40f",
-    "xtile_green_mf": "#27ae60",
-    "xtile_brown_mf": "#7e5109",
-    "xtile_gray_mf": "#95a5a6",
-    "xtile_grey_mf": "#95a5a6",
     "xback": "#eaeaea",
     "xplain": "#ffffff",
     "xplain_off": "#f9f9f9",
@@ -381,6 +371,17 @@ COLORS_18XX = {
     "xoffboard": "#ef5350",
     "xred": "#ef5350",
     "xwater": "#4a7f9d",
+    # tiles
+    "xtyellow": "#FDD800",
+    "xtgreen": "#91BE2E",
+    "xtbrown": "#D46C27",
+    "xtgray": "#BDBDBB",
+    "xtgrey": "#BDBDBB",
+    "xtile_yellow_mf": "#f1c40f",
+    "xtile_green_mf": "#27ae60",
+    "xtile_brown_mf": "#7e5109",
+    "xtile_gray_mf": "#95a5a6",
+    "xtile_grey_mf": "#95a5a6",
 }
 
 # 18xx colors from https://github.com/XeryusTC/map18xx/blob/master/src/tile.rs

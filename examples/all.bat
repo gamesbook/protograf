@@ -42,11 +42,12 @@ python objects\abstracts_labels.py --no-png -d %location%
 python objects\abstracts.py --no-png -d %location%
 
 REM ---- examples: objects: 18xx
-python objects\18xx.py --no-png -d %location%
-python objects\18xx_map.py --no-png -d %location%
-python objects\18xx_market.py --no-png -d %location%
-python objects\18xx_tiles.py --no-png -d %location%
-python objects\18xx_tiles_manifest.py --no-png -d %location%
+ECHO "Creating XX18 game..."
+python objects\xx18.py --no-png -d %location%
+python objects\xx18_map.py --no-png -d %location%
+python objects\xx18_market.py --no-png -d %location%
+python objects\xx18_tiles.py --no-png -d %location%
+python objects\xx18_tiles_manifest.py --no-png -d %location%
 
 REM ---- examples: simple: layouts
 ECHO "Creating customised layouts..."
