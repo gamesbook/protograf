@@ -1203,6 +1203,46 @@ def xx18game(*args, **kwargs):
 
 
 @docstring_base
+def XX18Tiles(row=None, col=None, **kwargs):
+    """Store an XX18TilesObject for the canvas.
+
+    Args:
+
+    - row (int): row in which the shape is located.
+    - col (int): column in which the shape is located.
+
+    Kwargs:
+
+    - tiles (list): a list of 18xx Tiles (hexagons) to be drawn
+    - manifest (str): the name of a predefined list of Tiles (usually associated
+      with a specific 18xx game e.g. "1830")
+    - bleed (float): the width of the bleed area around each hexagon
+    - grid_marks (bool): if set to ``True``, will cause small marks to be drawn at
+      the hexagon vertices
+    - grid_marks_length (float): the length of the *grid_marks*; defaults to ``0.85`` cm
+    - grid_marks_stroke (str): line color of the *grid_marks*; defaults to ``grey``
+    - grid_marks_stroke_width (float): line width of the *grid_marks*; defaults to 0.1
+
+    <base>
+
+    """
+    from protograf.games.xx18_tiles import XX18TilesObject
+
+    kwargs = utils.margins(**kwargs)
+    xxtiles = XX18TilesObject(canvas=globals.canvas, **kwargs)
+    # xxtiles.draw()
+    return xxtiles
+
+
+def xx18tiles(*args, **kwargs):
+    from protograf.games.xx18_tiles import XX18TilesObject
+
+    kwargs = utils.margins(**kwargs)
+    _obj = args[0] if args else None
+    return XX18TilesObject(_object=_obj, canvas=globals.canvas, **kwargs)
+
+
+@docstring_base
 def XX18Market(row=None, col=None, **kwargs):
     """Store an XX18MarketObject for the canvas.
 

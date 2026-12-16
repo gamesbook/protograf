@@ -1314,7 +1314,7 @@ class DeckOfCards:
                 )
             if rendered_one:
                 # If we're here, the last call finished rendering without a full page
-                # Add a page break to match what happens when it finishes with a full page
+                # page break for new page to match what happens when it ends with a full page
                 PageBreak(**kwargs)
                 cnv = globals.canvas  # new one from page break
                 self.draw_bleed(cnv, page_across, page_down)

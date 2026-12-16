@@ -194,12 +194,39 @@ Circle(cx=1, cy=5, radius=1, fill="gold",
 PageBreak()
 
 # ---- circle nested
-Blueprint(stroke_width=0.5)
+Blueprint(stroke_width=0.5, frame=1)
 Text(common=txt, text="Circle: Nested")
 Circle(cx=1, cy=1, radius=1, nested=2)
 Circle(cx=2, cy=3, radius=1, nested=[0.8, 0.1, 0.4])
 Circle(cx=3, cy=5, radius=1, nested=4,
        dotted=True, stroke="red", fill="yellow")
+PageBreak()
+
+# ---- circle strip
+Blueprint(stroke_width=0.5, frame=1)
+Text(common=txt, text="Circle: Strip")
+Circle(
+   cx=1, cy=1.2,
+   radius=1.1,
+   strip_breadth=0.25,
+   )
+Circle(
+   cx=3, cy=3,
+   radius=1.1,
+   fill="navy",
+   strip_angles=[0, 90],
+   strip_breadth=0.25,
+   strip_fill="gold",
+   strip_stroke="black",
+   )
+Circle(
+   cx=1, cy=5,
+   radius=1.1,
+   strip_angles='35, 85',
+   strip_breadth=0.25,
+   strip_fill_stroke="red",
+   strip_transparency=50,
+   )
 PageBreak()
 
 # ---- END
@@ -221,4 +248,5 @@ Save(
         "radii_labels",
         "circle_slices",
         "circle_nested",
+        "circle_strip",
         None])

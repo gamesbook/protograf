@@ -89,21 +89,15 @@ xgfc = XX18Game(
         ('A1', 'city'),
         ('A3', 'city', None, 'Arkwright'),
         ('A5', 'city', (180, .4), 'Aylish', 'right'),
+        ('A5', 'revenue', (240, .6), '20'),
 
         ('B2', 'cityx2', None, 'Baroque'),
         ('B4', 'cityx3', None, 'Blau'),
         ('B6', 'cityx4', None, 'Branth'),
 
-        ('C1', 'city', None, 'Cantile', 'b',
-            [image('images/Panama_Canal_Railway.svg')]),
-        ('C3', 'city', None, 'Colwa', 'below',
-            [circle(fill="aqua", label="6", radius=0.7)]),
-        ('C5', 'city', None, 'Cuwate', 'above',
-            [text("8", font_name='Times-Bold', font_size=24)]),
-
-        ('D2', 'cityx2v', None, 'Darpa'),
-
-        ('D4', 'cityx3', None, 'Delroux', 'b',
+        ('C1', 'cityx2v', None, 'Cantile'),
+        ('C3', 'cityx2se', (330, .4), 'Cuwate'),
+        ('C5', 'cityx3', None, 'Colwa', 'b',
             [
               image('images/Jinchu_Railway.svg'),
               image('images/Panama_Canal_Railway.svg'),
@@ -111,8 +105,12 @@ xgfc = XX18Game(
             ]
         ),
 
-        ('D6', 'city', None, 'Domrus', 'above'),
-        ('D6', 'revenue',  (120, .6), '20'),
+        ('D2', 'city', None, 'Darpa', 'b',
+            [image('images/Panama_Canal_Railway.svg')]),
+        ('D4', 'city', None, 'Delroux', 'below',
+            [circle(fill="aqua", label="6", radius=0.7)]),
+        ('D6', 'city', None, 'Domrus', 'above',
+            [text("8", font_name='Times-Bold', font_size=24)]),
     ]
 )
 XX18State(board=xgfc)
@@ -174,14 +172,21 @@ xgfkt = XX18Game(
     label=True,
     label_size=18,
     features=[
-        ('A1', 'track_town', 'e,w'),
-        ('B2', 'track_town', 'nw,sw'),
-        ('C1', 'track_town', 'nw,w'),
-        ('D2', 'track_curve', (0, 0.6), 1.2),
+        ('A1', 'track', 'e,w,t'),
+        ('A3', 'track', 'ne,sw,t'),
+        ('A5', 'track', 'se,nw,t,0.75'),
+        ('B2', 'track', 'nw,sw,t'),
+        ('B4', 'track', 'nw,e,t'),
+        ('B6', 'track', 'sw,e,t,0.33'),
+        ('C1', 'track', 'nw,w,t'),
+        ('C3', 'track', 'ne,e,t,0.66'),
+        ('C5', 'track', 'sw,se,t'),
+        ('D2', 'track_points', (0, 0.6), 1.2),
         ('D2', 'city'),
-        ('D4', 'track_curve', (0, 0.6), -1.2),
         ('D4', 'track', 'e,w'),
+        ('D4', 'track_points', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'city'),
+        ('D6', 'track', 'sw,t,1'),
     ]
 )
 XX18State(board=xgfkt)
@@ -350,7 +355,6 @@ xgttp = XX18Game(
 XX18State(board=xgttp)
 Text("XX18Game: Track-to-Point", common=footer)
 
-
 # ---- XX18Game: Miscellaneous
 PageBreak()
 xgmis = XX18Game(
@@ -359,11 +363,14 @@ xgmis = XX18Game(
     label=True,
     label_size=18,
     features=[
-        ('A1', 'tile-letter', (330, 0.6), "Y"),
+        ('A1', 'letter', (330, 0.6), "Y"),
+        ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),
         ('B4', 'block', "w nw ne"),
-        ('B6', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
+        ('B6', 'hex_fill', None, "#B96F0E"),
+        ('B6', 'track', "sw,ne w,se"),
+        ('B6', 'bridge', (120, 0.24), 60),
         ('C1', 'river_line', 'nw C1,se C3,se D6,e'),
         ('C5', 'block', "nw", "xred"),
         ('D2 D4', polygon(sides=5, side=0.5, fill_stroke="olive"), (210, 0.7)),
@@ -384,7 +391,7 @@ xgzz = XX18Game(
     features=[
         ('A1', 'mountain', None, '$20'),
         ('A3', 'track', 'e,w'),
-        ('A3', 'town', None, 'St. Agnes', 'below'),
+        ('A3', 'town', None, 'St. Agnes'),
         ('B2', 'city', None, 'Brodie'),
         ('B2', 'revenue',  (240, .6), '30'),
         ('C1', 'river_line', 'nw C1,n C1,ne C3,n C3,ne C5,n C5,ne'),
@@ -451,7 +458,6 @@ xgffn.symbol(
 
 Text("XX18Game: Functions", common=footer)
 
-
 # ---- XX18Game: Track Style Functions
 PageBreak()
 xgtsf = XX18Game(
@@ -470,14 +476,14 @@ xgtsf.track(
 xgtsf.track_edge(
     'B2', 'n', 30, .3, 0, style="narrow")
 xgtsf.track(
-    'C1', position='sw,ne', town="middle", color=None, style="n")
+    'C1', position='sw,ne', town=0.33, color=None, style="n")
 
 xgtsf.track(
     'A3', position='nw,se', style="solid")
 xgtsf.track_edge(
     'B4', 'n', 30, .3, 0, style="s")
 xgtsf.track(
-    'C5', position='sw,ne', town="middle", color=None, style="dual")
+    'C5', position='n,sw', town=0.25, color=None, style="dual")
 
 xgtsf.track(
     'A5 B6', position='nw,se', style="thin")
@@ -486,10 +492,9 @@ xgtsf.track(
 xgtsf.track_edge(
     'A7', 'nw', 30, .3, 0, color="red", style="thin")
 xgtsf.track(
-    'B8', position='sw,ne', town="middle", color=None, style="thin")
+    'B8', position='sw,se', town=0.75, color=None, style="thin")
 
 Text("XX18Game: Track Style Functions", common=footer)
-
 
 # ---- XX18Game: zzz
 PageBreak()
@@ -505,13 +510,16 @@ Text("XX18Game: zzz", common=footer)
 
 
 # ---- *Save* images
+# Save()
 Save(
     output='png',
     dpi=300,
     directory="../docs/source/images/objects",
     names=[
-        'xx18_grid_pointy', 'xx18_grid_flat',
-        'xx18_grid_pointy_offset', 'xx18_grid_flat_offset',
+        'xx18_grid_pointy',
+        'xx18_grid_flat',
+        'xx18_grid_pointy_offset',
+        'xx18_grid_flat_offset',
         'xx18_grid_labels_debug',
         'xx18_styled',
         'xx18_hexagons_pattern',

@@ -4,9 +4,9 @@ XX18 Commands for 18xx-games
 
 .. |dash| unicode:: U+2014 .. EM DASH SIGN
 
-The *XX18* commands |dash| ``XX18Game``, ``XX18Market`` and ``XX18State``
-|dash| are some of a number of commands used to create what are termed
-:doc:`Compound Objects <index>`.
+The *XX18* commands |dash| ``XX18Game``, ``XX18Market``, ``XX18Tiles``
+and ``XX18State`` |dash| are some of a number of commands used to create
+what are termed :doc:`Compound Objects <index>`.
 
 This section assumes you are very familiar with the concepts, terms and ideas
 for :doc:`protograf <../index>`  as presented in the
@@ -34,13 +34,21 @@ will also help with understanding how an 18xx game board is created and used.
 
 - `XX18Market Command`_
 
-    -  `18xx Stock Markets`_
+    - `18xx Stock Markets`_
     - `XX18Market Summary`_
     - `XX18Market Properties`_
     - `XX18Market Values`_
     - `XX18Market Value Attributes`_
     - `XX18Market Value Color`_
     - `XX18Market Examples`_
+
+- `XX18Tiles Command`_
+
+    - `XX18Tiles Summary`_
+    - `XX18Tiles Properties`_
+    - `The XXTile Command`_
+    - `XX18Tiles Features`_
+    - `XX18Tiles Manifest`_
 
 - `XX18State Command`_
 
@@ -148,7 +156,7 @@ can depict:
 * a highlighted hexagon as a yellow band inside all the hexagon edges
 * private railways; either in-hexagon or across hexagons
 * icons for common in-hexagon features; including mountains
-  (two sizes), hills, and rivers
+  (two sizes), bridges, hills, and rivers
 * symbols for special features such as: coal, desert, factory, fish,
   flag, forest, hills, lock, mine, noentry, oil, pennant, port,
   swamp, swamps, train, tree, tunnel
@@ -171,8 +179,9 @@ The command also provides:
 
 In-hexagon features, for example, cities, towns, icons, symbols or lettering
 will, by default, appear at the centre of a hexagon. These can be repositioned
-using a combination of direction |dash| in degrees clockwise from east |dash|
-and distance |dash| as a fraction of the hexagon radius.
+within the hexagon using an *offset* from the centre. The offset is a combination
+of direction |dash| in degrees clockwise from east, and distance |dash| as a
+fraction of the hexagon radius.
 
 Positioning of features, such as lines, spikes, bumps or numbered circles on
 hexagon edges, will be done using standard compass directions; "ne" for northeast,
@@ -544,7 +553,7 @@ and asssigned to the *features* property.
 - `Feature #1. City`_
 - `Feature #2. Town and Mountain`_
 - `Feature #3. Train Track`_
-- `Feature #4. Train Track & Town & Curve`_
+- `Feature #4. Train Track: Town & Points`_
 - `Feature #5. Train track-to-edge`_
 - `Feature #6. Symbols`_
 - `Feature #7. Colored Hexagons`_
@@ -556,6 +565,7 @@ and asssigned to the *features* property.
 - `XX18Game Functions`_
 - `XX18Game AdHoc Drawing with a Map`_
 
+.. _xx18GameFeatureSpecification:
 
 General Feature Specification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -584,15 +594,20 @@ and **must** follow the sequence below.
    along the radius.
 4. Feature **label**:  the name or text associated with a feature; for example,
    the name of a city, or the cost associated with a mountain.
-5. Feature **label location**: the place where the label is drawn relative
-   to the feature, by default it is drawn below it.  Possible label locations
-   are: ``above``, ``below``, ``left``, or ``right``.
-
+5. Feature **label_location**: the place where the label is drawn relative
+   to the feature; by default it is drawn ``below`` it.  The possible label
+   locations are: ``above``, ``below``, ``left``, ``right``, ``above_left``,
+   ``above_right``, ``above_centre``, ``below_left``,  ``below_right``,
+   ``below_centre``, and ``over``.  These can be abbreviated as ``a``, ``b``,
+   ``l``, ``r``, ``al``, ``ar``, ``ac``, ``bl``,``br``, ``bc`` and ``o``.
+   Labels drawn ``above`` or ``below`` will generally be rotated with the
+   feature itself, whereas other label placements draw the text parallel to
+   the top of the board.
 
 This general pattern of feature specification is changed somewhat for the
-following features: *hex_fill*, *highlight*, *private* railroads, and
-*track_edge*.  See the specific feature examples and description below for
-details of the differences.
+following features: *hex_fill*, *highlight*, *private* railroads, *bridge*,
+and *track_edge*.  See these specific feature examples and descriptions
+below for the details of the differences.
 
 
 Construction of Examples
@@ -639,32 +654,30 @@ Feature #1. City
       .. code:: python
 
         ('A1', 'city'),
-        ('A3', 'city', None, 'Arkwright', 'above'),
-        ('A5', 'city', (180, 0.4), 'Aylish', 'right'),
+        ('A3', 'city', None, 'Arkwright'),
+        ('A5', 'city', (180, .4), 'Aylish', 'right'),
+        ('A5', 'revenue', (240, .6), '20'),
 
         ('B2', 'cityx2', None, 'Baroque'),
         ('B4', 'cityx3', None, 'Blau'),
         ('B6', 'cityx4', None, 'Branth'),
 
-        ('C1', 'city', None, 'Cantile', 'b',
-            [image('images/Panama_Canal_Railway.svg')]),
-        ('C3', 'city', None, 'Colwa', 'below',
-            [circle(fill='aqua', label='6', radius=0.7)]),
-        ('C5', 'city', None, 'Cuwate', 'above',
-            [text('8', font_name='Times-Bold', font_size=24)]),
-
-        ('D2', 'cityx2v', None, 'Darpa'),
-
-        ('D4', 'cityx3', None, 'Delroux', 'b',
+        ('C1', 'cityx2v', None, 'Cantile'),
+        ('C3', 'cityx2se', (330, .4), 'Cuwate'),
+        ('C5', 'cityx3', None, 'Colwa', 'b',
             [
               image('images/Jinchu_Railway.svg'),
               image('images/Panama_Canal_Railway.svg'),
-              circle(fill='orange', label='6')
+              circle(fill="orange", label='6')
             ]
         ),
 
-        ('D6', 'city', None, 'Domrus'),
-        ('D6', 'revenue',  (240, 0.6), '20'),
+        ('D2', 'city', None, 'Darpa', 'b',
+            [image('images/Panama_Canal_Railway.svg')]),
+        ('D4', 'city', None, 'Delroux', 'below',
+            [circle(fill="aqua", label="6", radius=0.7)]),
+        ('D6', 'city', None, 'Domrus', 'above',
+            [text("8", font_name='Times-Bold', font_size=24)]),
 
 ===== ======
 
@@ -681,17 +694,22 @@ for ``A3`` and ``A5``.
 
 A city can also be comprised of multiple circles; the feature name for
 this includes an ``x`` followed by the number of circles; for example,
-the cities in ``B2``, ``B4`` and ``B6``.  An additional option for a
-size "2" city is to display it vertically, as can be seen in ``D2``,
-by adding a ``v`` at the end.
+the cities in ``B2``, ``B4`` and ``B6``.
+
+An additional option for a size "2" city is to display it vertically, as
+can be seen in ``C1``, by adding a ``v`` at the end.  This size city can
+also be rotated in one of the compass directions aligned to a hex edge;
+as can be seen in ``C3``.  The city can also be shifted in its position,
+by setting values for the ``(direction, distance)``.
 
 Adding shapes to be displayed inside the city's circle is also possible.
-This is shown for ``C1``, ``C3`` and ``C5``, each of which have a
+This is shown for ``D2``, ``D4`` and ``D6``, each of which have a
 different :ref:`kind of shape <shape-index>` embedded.
 
 Multiple shapes can be added to a city comprised of multiple circles;
 the features should be in a list i.e. enclosed in square brackets
 ``[ ... ]``, and will appear on the city circles in clockwise order.
+This can be seen in the ``C5`` city.
 
 
 Feature #2. Town and Mountain
@@ -803,7 +821,7 @@ and ``s``.  Using other values will trigger an error such as:
   FEEDBACK:: Could not continue with script.
 
 
-Feature #4. Train Track & Town & Curve
+Feature #4. Train Track: Town & Points
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 `^ <xx18GameFeatures_>`_
 
@@ -815,31 +833,58 @@ Feature #4. Train Track & Town & Curve
 
       .. code:: python
 
-        ('A1', 'track_town', 'e,w'),
-        ('B2', 'track_town', 'nw,sw'),
-        ('C1', 'track_town', 'nw,w'),
-
-        ('D2', 'track_curve', (0, 0.6), 1.2),
+        ('A1', 'track', 'e,w,t'),
+        ('A3', 'track', 'ne,sw,t'),
+        ('A5', 'track', 'se,nw,t,0.75'),
+        ('B2', 'track', 'nw,sw,t'),
+        ('B4', 'track', 'nw,e,t'),
+        ('B6', 'track', 'sw,e,t,0.33'),
+        ('C1', 'track', 'nw,w,t'),
+        ('C3', 'track', 'ne,e,t,0.66'),
+        ('C5', 'track', 'sw,se,t'),
+        ('D2', 'track_points', (0, 0.6), 1.2),
         ('D2', 'city'),
-        ('D4', 'track_curve', (0, 0.6), -1.2),
+        ('D4', 'track_points', (7, 0.6), -1.2, (173, 0.6)),
         ('D4', 'track', 'e,w'),
         ('D4', 'city'),
+        ('D6', 'track', 'sw,t,1'),
 
 ===== ======
 
 This example shows how to add track, with a town on it, to the board,
 as well a curve inside a hexagon.
 
-The name of the first feature is ``track_town``, and it should be followed
-by the track settings for a single piece of track that connects two hexagon
-edges (see `Feature #3. Train Track`_).
+As in  `Feature #3. Train Track`_, the name of the feature to use is ``track``.
+This is followed by the track settings which, in addition to the directions of
+the hexagon edges that it connects, adds a ``t`` and, optionally, a fractional
+value, all separated by commas with **no spaces** between them.
 
-The town is drawn as a rectangular shape at the centre of the track segment.
+The ``t`` after the directions indicated that a rectangular shape, representing
+the town should be drawn on the track, at right angles to it. By default,
+the town is drawn at the centre of the track segment.
 
-The name of the second feature is ``track_curve``, and it should be followed
-by the location of the curve's start.  The opposite end is automatically
-calculated.  The height of the curve can be set as the fourth option; if
-negative it will be drawn "downwards".
+If there is a fractional value provided after the ``t``, the town shape is
+drawn at this distance along the segment, in the direction going from the
+first edge to the second. For example:
+
+* the town in ``A5`` is drawn three-quarters of the way along the track going
+  from the south-east edge to the north-west edge,
+* the town in ``D6`` is drawn at the end of the track going from the south-west
+  edge to the centre.
+
+The name of the other feature is ``track_points``, and it should be followed
+by the location of the curve's start, set by an
+:ref:`offset value <xx18GameFeatureSpecification>`.
+
+The exact end point can also be set, as an offset value for the fifth option
+(``D4`` in this example). If not supplied, then the end is automatically
+calculated as lying on the other side of the hexagon's centre (``D2`` in
+this example)
+
+The height of the curve can be set as the fourth option; if negative (``D4``
+in this example) it will be drawn "downwards". If the curve is ``None``,
+then a straight track is drawn between the two end points.
+
 
 Feature #5. Train track-to-edge
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1046,6 +1091,10 @@ must appear, are as follows:
    ``above`` or ``below`` draw the label centred on the connecting line,
    at a distance based on the font size
 
+The other change, for private railroads is that their *label_location* can
+only be ``above``, ``below``, ``left``, or ``right`` (abbreviated as ``a``,
+``b``,  ``l``, or ``r``).
+
 
 Feature #9. Offboard Income: Pointy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1179,11 +1228,13 @@ Feature #11. Miscellaneous
 
       .. code:: python
 
-        ('A1', 'tile-letter', (330, 0.6), 'Y'),
+        ('A1', 'letter', (330, 0.6), "Y"),
+        ('A1', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
         ('A3', 'town_border'),
         ('B2', 'river_line', 'sw B2,ne A3,e A5,ne'),
-        ('B4', 'block', 'w nw ne'),
-        ('B6', image('images/Jinchu_Railway.svg', height=1.5, width=1.5)),
+        ('B4', 'block', "w nw ne"),
+        ('B6', 'hex_fill', None, "#B96F0E"),
+        ('B6', 'track', "sw,ne w,se"),
         ('C1', 'river_line', 'nw C1,se C3,se D6,e'),
         ('C5', 'block', "nw", 'xred'),
         ('D2 D4', polygon(sides=5, side=0.5, fill_stroke="olive"), (210, 0.7)),
@@ -1194,10 +1245,10 @@ Feature #11. Miscellaneous
 This example shows how to add various kinds of special, or more unusual,
 features to the board. These are:
 
-* A **tile_letter** is a single large character drawn either at the centre
-  of the hexagon, or at an offset, by setting the values for
+* A **letter** is a single large character (or maybe two) drawn either at the
+  centre of the hexagon, or at an offset, by setting the values for
   ``(direction, distance)``. See the example in ``A1``.
-* A **town_border**, as shown in ``A13`` depicts a town with a white line
+* A **town_border**, as shown in ``A3`` depicts a town with a white line
   drawn around it; other specifications for a town can be used as normal.
 * A **block** is a single thick line drawn at one or more hexagon edges;
   an edge can be identified by ``ne``, ``nw``, ``se``, ``sw``, ``e``,
@@ -1215,12 +1266,16 @@ features to the board. These are:
 
   * The olive-colored :ref:`polygon <polygon-command>` shown in ``D2``
     and ``D4`` is one example of adding a normal shape with an offset.
-  * The SVG :ref:`image <image-command>` shown in ``B6`` is another example
+  * The SVG :ref:`image <image-command>` shown in ``A1`` is another example
     of adding a normal shape; because it has no offset it is drawn, by default,
     at the hexagon centre.
   * The orange :ref:`circle <circle-command>` shapes shown in ``C5`` and
     ``D6`` are an example of adding a normal shape at the centre of a
     hexagon edge(s).
+* A *bridge* shape can be drawn at an offset location by setting the values
+  for ``(direction, distance)`` and also rotated |dash| in this case, the
+  usual label value is replaced by a rotation angle in degrees. Note that
+  this rotation is counter-clockwise.  See the example in ``B6``.
 * A **river_line** is a wavy line drawn between hexagon edges/vertices.
   The locations for the points along the river are given by pairs of
   ``Hexagon,Vertex`` location values; for example ``C1,se`` to indicate
@@ -1270,7 +1325,7 @@ The full list of settings is provided in `XX18Game Style Settings`_.
             features=[
                 ('A1', 'mountain', None, '$20'),
                 ('A3', 'track', 'e,w'),
-                ('A3', 'town', None, 'St. Agnes', 'below'),
+                ('A3', 'town', None, 'St. Agnes'),
                 ('B2', 'city', None, 'Brodie'),
                 ('B2', 'revenue',  (240, 0.6), '30'),
                 ('C1',
@@ -1474,14 +1529,14 @@ Example 2: Track Styling Functions
         xgtsf.track_edge(
             'B2', 'n', 30, .3, 0, style="narrow")
         xgtsf.track(
-            'C1', position='sw,ne', town="middle", color=None, style="n")
+            'C1', position='sw,ne', town=0.33, color=None, style="n")
 
         xgtsf.track(
             'A3', position='nw,se', style="solid")
         xgtsf.track_edge(
             'B4', 'n', 30, .3, 0, style="s")
         xgtsf.track(
-            'C5', position='sw,ne', town="middle", color=None, style="dual")
+            'C5', position='n,sw', town=0.25, color=None, style="dual")
 
         xgtsf.track(
             'A5 B6', position='nw,se', style="thin")
@@ -1490,7 +1545,7 @@ Example 2: Track Styling Functions
         xgtsf.track_edge(
             'A7', 'nw', 30, .3, 0, color="red", style="thin")
         xgtsf.track(
-            'B8', position='sw,ne', town="middle", color=None, style="thin")
+            'B8', position='sw,se', town=0.75, color=None, style="thin")
 
 ===== ======
 
@@ -1518,6 +1573,12 @@ shows how setting the *color* will also override a thin track's default.
 
 It can be seen that size of the town rectangle drawn on the track does not
 change when its *style* is set to ``thin``.
+
+Town rectangle positions along the track are set by providing a *town*
+property value. This represents the fraction of the track at which the
+town will be drawn, in the direction set by the *position*. So, for example,
+``position='sw,se', town=0.75`` means the town is drawn three-quarters of the
+way along the curved track going from the south-west to the south-east edge.
 
 
 .. _xx18GameAdHocDrawing:
@@ -1846,7 +1907,9 @@ the ``XX18Game()`` command, that be changed in a JSON file; see
 * ``"XX18_TEXT_XXL"`` - default is ``24`` points; extra-extra large text
 * ``"XX18_TEXT_XXXL"`` - default is ``28`` points; super-size text
 * ``"XX18_TEXT_FONT"`` - default is ``Times-Roman``; font name used throughout
-* ``"XX18_TEXT_FONT_BOLD"`` - default is ``Times-Bold``; font name for tile_letter
+* ``"XX18_TEXT_FONT_BOLD"`` - default is ``Times-Bold``
+* ``"XX18_TEXT_LETTER"`` - default is ``20`` points; font size for letter feature
+* ``"XX18_TEXT_FONT_LETTER"`` - default is ``Times-Bold``; font name for letter feature
 * ``"XX18_OFFBOARD_TEXT_STROKE"`` - default is ``"black"``; offboard text
 * ``"XX18_OFFBOARD_TEXT_SIZE"`` - default is ``16`` points; offboard text
 * ``"XX18_OFFBOARD_TEXT_FONT"`` - default is ``"Times-Bold"``; offboard text
@@ -1879,7 +1942,7 @@ built-in functions.
 * *label* - a string used to annonate or name a feature; any combination of
   letters or numbers or symbols
 * *label_location* - where a label is drawn, relative to the feature; this can
-  be ``left``, ``right``, ``above``, ``below``
+  be ``left``, ``right``, ``above``, ``below`` (the default)
 * *label_size* - how large or small the label for a feature should be (if
   different from its default value)
 * *location* - the hexagon grid reference where a feature is to be drawn;
@@ -1894,7 +1957,7 @@ built-in functions.
 * *stroke* - the color name for a line
 * *style* - this is an additional option |dash| used when drawing a town,
   it can be ``circle`` (default) or ``rectangle``; used when drawing track,
-  or track_curve, it can be ``thin``, ``solid`` or ``dashed`` (no default)
+  or track_points, it can be ``thin``, ``solid`` or ``dashed`` (no default)
 * *thing* - a **protograf** :doc:`shape <../core_shapes>`
 * *town* - where a town "block" should appear on a track; this can
   be ``middle``, ``start`` or ``end``
@@ -1935,6 +1998,7 @@ then switch that out with a substitute /fallback value.
 * ``figure(location, direction, distance, position, thing)``
 * ``hex_fill(location, color)``
 * ``highlight(location, color, width)``
+* ``bridge(location, rotation, direction, distance)``
 * ``mountain(location, label, direction, distance, label_size)``
 * ``phase_revenue(location, income, direction, distance, orientation, colors)``
 * ``private(location, direction, distance, location1,
@@ -1943,11 +2007,11 @@ then switch that out with a substitute /fallback value.
 * ``river_line(location, position, stroke, breadth, color)``
 * ``spike(location, position, size, color)``
 * ``symbol(location, label, direction, distance, name, label_size)``
-* ``tile_letter(location, label, direction, distance, stroke, label_size)``
+* ``letter(location, label, direction, distance, stroke, label_size)``
 * ``offboard_label(location, label, direction, distance, stroke, label_size)``
 * ``town(location, label, direction, distance, style, rotation, color, stroke, label_size)``
 * ``track(location, label, position, town, color, style)``
-* ``track_curve(location, direction, distance, height, color, style)``
+* ``track_points(location, direction, distance, height, direction1, distance1, color, style)``
 * ``track_edge(location, position, direction, distance, height, color, style)``
 
 
@@ -2224,7 +2288,7 @@ in a script follows this pattern:
 However; in this specific case, nothing will be seen because the *values*
 property has not been set, so there is nothing to draw!
 
-The following examples illustrate how different propeties can be set to
+The following examples illustrate how different properties can be set to
 style the Stock Market.
 
 - `Example 1. Unstyled Stock Market`_
@@ -2609,6 +2673,427 @@ For this example, the ``xgf.csv`` CSV file would contain:
 Note that there is no header row in the file.
 
 
+.. _xx18tiles-command:
+
+XX18Tiles Command
+=================
+`↑ <xx18Index_>`_
+
+The ``XX18Tiles()`` command supports the definition of the hexagonal tiles
+used to play an 18xx game; primarily for their construction and styling, with
+the objective being to create an output by which these are displayed.
+
+Topics covered are:
+
+- `XX18Tiles Summary`_
+- `XX18Tiles Properties`_
+- `The XXTile Command`_
+- `XX18Tiles Features`_
+- `XX18Tiles Manifest`_
+
+
+.. _xx18tiles-summary:
+
+XX18Tiles Summary
+-----------------
+`^ <xx18tiles-command_>`_
+
+The most common features drawn on a 18xx-tiles are tracks, towns and cities,
+along with any associated revenue and, possibly, lettering for special tiles.
+The tiles are usually filled with a solid color from one of the standard
+yellow, green, brown, or gray.
+
+However, because tiles are constructed with the same underlying methods
+used to draw features on a 18xx-game board, as described in
+as described in the :ref:`XX18Game section <xx18GameFeatureSpecification>`,
+any other features relevant to a specific game can also be drawn on these
+tiles.
+
+Some tile features, for example, cities, towns, icons, symbols or lettering
+will, by default, appear at the centre of the tiles. These can be repositioned
+within the tile using an *offset* from the centre. The offset is a combination
+of direction |dash| in degrees clockwise from east, and distance |dash| as a
+fraction of the tile radius.
+
+Drawing of features is done following the order in which they are provided.
+
+
+.. _xx18TilesProperties:
+
+XX18Tiles Properties
+--------------------
+`^ <xx18tiles-command_>`_
+
+The key properties that can be set for an ``XX18Tiles()`` command are:
+
+* *tiles*: this is a list of ``XXTile`` values (see below for details)
+* *manifest*: this is a reference to an existing / preset full set of tiles
+  available for a specific 18xx game
+
+Other properties that can be set for an ``XX18Tiles()`` command are:
+
+* *bleed*: this is an extra band of color, of the width set here, that is
+  drawn around the outer edge of the tile's hexagonal frame
+* *pins_length*: setting this value causes small pairs of lines, angled to
+  point at each of the vertices of the tile's hexagonal frame, to be drawn
+* *pins_stroke*: this is the color used to draw the pins
+* *pins_stroke_width*: this is the width of the line used to draw the pins
+
+For an example of the use of *bleed* and *pins*, see `Tiles #4. Bleed`_.
+
+
+.. _xxTileCommand:
+
+The XXTile Command
+------------------
+`^ <xx18tiles-command_>`_
+
+The ``XXTile()`` command specifies the *features* for a single tile.
+This tile can also appear multiple times in the output.  There can be multiple
+``XXTile()`` commands provided in the *tiles* list property of an
+``XX18Tiles()`` command; each defining one or more `XX18Tiles Features`_.
+
+The ``XXTile()`` command has the following properties:
+
+- *id*: a unique number of alpha-numeric value for that tile within the set
+  of all ``XX18Tiles()``; this will appear near the lower-right vertex of
+  the tile
+- *fill*: the color for the tile; a number of colors are predefined and can
+  be used with reference to their names, otherwise your own color can be chosen
+- *features*: a list of one or more `XX18Tiles Features`_; each feature
+  contains one or more pieces of information as a *set* of values
+  enclosed in round brackets ``( ... )``.
+- *existing*: instead of defining ID, fill, and features, provide the ID for
+  a tile that has already been defined in *protograf* |dash| there are
+  approximately 80 of these
+- *copies*: an integer number specifying how many copies of that tile
+  should appear in the output
+
+For example, a tile, with the unique ID of ``999`` that defines a north-south
+track running through a city located at the centre of the tile, that should
+appear three times in the output, would have these ``XXTile()`` properties:
+
+.. code:: python
+
+    XXTile(
+        id=999,
+        copies=3,
+        features=[('track', 'n,s'), ('city', )])
+
+The track is drawn first, and then the city.
+
+Because no *fill* is provided, by default the tile is ``yellow``.
+
+An ``XXTile()`` can also refer to a pre-defined tile; for example:
+
+.. code:: python
+
+    XXTile(existing=9, copies=4)
+
+Here four copies are created of the pre-defined tile whose ID is ``9``.
+
+
+.. _xx18TilesFeatures:
+
+XX18Tiles Features
+------------------
+`^ <xx18tiles-command_>`_
+
+Each feature contains one or more pieces of information as a *set* of values
+enclosed in round brackets ``( ... )``.  These features follow the same rules
+and guidelines as described in the :ref:`XX18Game <xx18GameFeatureSpecification>`.
+
+The primary difference between features for tiles and those for an ``XX18Game``
+board are that the tiles **do not have a location reference**. This is
+because tiles are automically laid out, in grid format, on the output page.
+
+The following example illustrate how to setup tiles:
+
+- `Tiles #1. Blank`_
+- `Tiles #2. Samples`_
+- `Tiles #3. Existing`_
+- `Tiles #4. Bleed`_
+- `Tiles #5. Custom`_
+
+
+Tiles #1. Blank
+~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfb| image:: ../images/objects/xx18_tiles_blank.png
+   :width: 330
+
+===== ======
+|tfb| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xt1 = XX18Tiles(
+            tiles=[
+                XXTile(),
+            ]
+        )
+        XX18State(tiles=xt1)
+
+===== ======
+
+In this example, there is only one ``XXTile()`` command and no properties
+have been set for it.  It takes on the default ID of ``1``, the default
+*fill* color of ``yellow`` and, obviously, because there are no *features*
+set, the tile is otherwise blank.
+
+
+Tiles #2. Samples
+~~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tf8| image:: ../images/objects/xx18_tiles_1830.png
+   :width: 400
+
+===== ======
+|tf8| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xt3 = XX18Tiles(
+            tiles=[
+                XXTile(id=9, features=[
+                    ("track", "s,n")]),
+                XXTile(id=4, copies=1, features=[
+                    ("track", "s,n,t"),
+                    ('revenue', (0, .4), '10')]),
+                XXTile(id=2, features=[
+                    ("track", "s,n,t,0.8"),
+                    ("track", "se,ne,t"),
+                    ('revenue', (230, .6), '10'),
+                    ('revenue', (55, .5), '10')]),
+
+                XXTile(id=18, fill="xgreen", features=[
+                    ("track", "s,n ne,se")
+                ]),
+                XXTile(id=20, fill="xgreen", features=[
+                    ("track", "s,n sw,ne"),
+                    ("bridge", (0, 0), 120)
+                ]),
+                XXTile(id=53, fill="xgreen", features=[
+                    ("track", "s ne nw"),
+                    ("city",),
+                    ("revenue", (270, 0.6), "30"),
+                    ("letter", (30, 0.6), "B"),
+                ]),
+
+                XXTile(id=46, fill="xbrown", features=[
+                    ("track", "s,n nw,ne s,nw ne,n"),
+                    ("bridge", (270, 0.25), 90)
+                ]),
+                XXTile(id=63, fill="xbrown", features=[
+                    ("track", "s,n sw,ne se,nw"),
+                    ("cityx2",),
+                    ("revenue", (300, 0.66), "40"),
+                ]),
+                XXTile(id=66, fill="xbrown", copies=1, features=[
+                    ("track", "n,s sw,nw"),
+                    ("city", (270, 0.5)),
+                    ("revenue", (330, 0.6), "50"),
+                    ("city", (180, 0.5)),
+                    ("revenue", (120, 0.6), "50"),
+                    ("letter", (40, 0.6), "OO"),
+                ]),
+            ]
+        )
+        XX18State(tiles=xt3)
+
+===== ======
+
+In this example, various features are drawn on tiles, following the approach
+described in the :ref:`feature specification <xx18GameFeatureSpecification>`.
+
+For more detailed description on these features and how to customise them,
+please refer to the :ref:`features section <xx18GameFeatures>` of the
+``18XXGame()`` command.
+
+.. NOTE::
+
+    Unlike features drawn on a board, the ones drawn on a tile do **NOT**
+    require a grid *location*, as tiles are simply laid out in a row and
+    column pattern when they are generated by the ``XX18State`` command.
+
+
+Tiles #3. Existing
+~~~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfx| image:: ../images/objects/xx18_tiles_existing.png
+   :width: 400
+
+===== ======
+|tfx| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtx = XX18Tiles(
+            tiles=[
+                # yellow
+                XXTile(existing=1, copies=1),
+                XXTile(existing=2, copies=1),
+                XXTile(existing=9, copies=1),
+                # green
+                XXTile(existing=14, copies=1),
+                XXTile(existing=19, copies=1),
+                XXTile(existing=54, copies=1),
+                # brown
+                XXTile(existing=61, copies=1),
+                XXTile(existing=70, copies=2),
+            ],
+        )
+        XX18State(tiles=xtx)
+
+===== ======
+
+In this example, tiles are not created by drawing one or more features,
+but by making use of a predefined features associated with an *existing*
+tile ID.
+
+**protograf** has predefined tiles available for a number of 18xx games:
+including ``1830``, ``1870``, ``1882``, ``1889``, and ``1825``.  Their tiles
+can be used by referring to them by the tile ID used in that game via the
+*existing* property. For example, ``existing=9`` refers to the *"1830"*
+yellow tile, which shows track running from south to north.
+
+
+Tiles #4. Bleed
+~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfe| image:: ../images/objects/xx18_tiles_bleed.png
+   :width: 330
+
+===== ======
+|tfe| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtb = XX18Tiles(
+            bleed=0.4,
+            pins_length=0.5,
+            pins_stroke="red",
+            pins_stroke_width=0.75,
+            tiles=[
+                # yellow
+                XXTile(existing=1, copies=1),
+                XXTile(existing=2, copies=1),
+                XXTile(existing=9, copies=1),
+                # green
+                XXTile(existing=14, copies=1),
+                XXTile(existing=19, copies=1),
+                XXTile(existing=54, copies=1),
+                # brown
+                XXTile(existing=61, copies=1),
+                XXTile(existing=70, copies=2),
+            ],
+        )
+        XX18State(tiles=xtb)
+
+===== ======
+
+The tiles in this example are exactly the same as those used for
+`Tiles #3. Existing`_, but the ``XX18Tiles()`` command has been altered.
+
+The following properties affect the way the tiles are created in the
+output:
+
+* *bleed*: this is an extra band of color, in this case a width of
+  ``0.4`` cm,  that is drawn around the outer edge of the
+  tile's hexagonal frame |dash| it matches the color of the tile itself
+* *pins_length*: setting this value, in this case a length of ``0.5`` cm,
+  draws small pairs of lines, angled to point at each of the vertices of
+  the tile's hexagonal frame
+* *pins_stroke*: the pins are drawn in a ``red`` color
+* *pins_stroke_width*: the pins are drawn with a line width of ``0.75`` points
+
+
+Tiles #5. Custom
+~~~~~~~~~~~~~~~~
+`^ <xx18TilesFeatures_>`_
+
+.. |tfu| image:: ../images/objects/xx18_tiles_unusual.png
+   :width: 400
+
+===== ======
+|tfu| This example shows setting of *tiles* for ``XX18Tiles``:
+
+      .. code:: python
+
+        xtu = XX18Tiles(
+            tiles=[
+                XXTile(id=56, fill="xbrown", features=[
+                    ("track", "s,ne s,se se,n n,ne"),
+                ]),
+                XXTile(id="PG01", features=[
+                    ("track", "s,n"),
+                    (polygon(sides=5, side=0.5, fill_stroke="olive"), (240, 0.66)),
+                ]),
+                XXTile(id="PG02", fill="xgreen", features=[
+                    ("track", "s,n"),
+                    (circle(sides=5, radius=0.25, fill_stroke="red"), (0, 0.66)),
+                ]),
+                XXTile(id="PG03", fill="xgrey", features=[
+                    ("track", "se,n"),
+                    ('tunnel', (150, 0.4)),
+                ]),
+                XXTile(id="PG04", features=[
+                    ("track", "sw,n"),
+                    (text("BGM",
+                          font_name="Times-Bold",
+                          font_size=12,
+                          rotation=300), (330, 0.75)),
+                ]),
+                XXTile(id="PG05", fill="pink", features=[
+                    ("track", "sw,nw"),
+                    (image('images/Jinchu_Railway.svg',
+                           height=1.5, width=1.5), (0, 0.2)),
+                ]),
+            ]
+        )
+        XX18State(tiles=xtu)
+
+===== ======
+
+In this example, various **protograf** shapes are shown added to a tile.
+
+The general format of use is ``(SHAPE, OFFSET)``.  The shape is defined as
+described elsewhere |dash| refer to :doc:`core shapes <../core_shapes>` |dash|
+and the *offset* value is set as described in the
+:ref:`feature specification <xx18GameFeatureSpecification>`.  The offset is
+used to determine where on the hexagon the shape is drawn; the usual *x* and
+*y* (or *cx* and *cy*) values are not used.
+
+
+XX18Tiles Manifest
+------------------
+`^ <xx18tiles-command_>`_
+
+The *manifest* property for the ``XX18Tiles`` command allows you to generate
+a full set of tiles for a specific 18xx game.
+
+The games for which a manifest is available include ``"1830"``, ``"1870"``,
+``"1882"``, ``"1889"``, ``"1825_Unit1"``, ``"1825_Unit2"``, ``"1825_Unit3"``,
+and ``"1825_Unit4"``.
+
+The script to generate a manifest looks like:
+
+.. code:: python
+
+    x30 = XX18Tiles(manifest="1830")
+    XX18State(tiles=x30)
+
+The manifest also includes the correct number of copies of each tile that
+appear in the game. Output generated by this script is shown in this
+:download:`example of a tilesheet page<../images/objects/xx18_tiles_1830.png>`.
+
+If you need to see a copy of **all** predefined tiles, set ``manifest="ALL"``.
+
+
 .. _xx18state-command:
 
 XX18State Command
@@ -2618,18 +3103,36 @@ XX18State Command
 The ``XX18State()`` command will create a display of a board and its annotations
 that have been defined in an :ref:`XX18Game <xx18game-command>`. It can also
 create a display of a Stock Market grid and its annotations
-that have been defined in an :ref:`XX18Market <xx18market-command>`.
+that have been defined in an :ref:`XX18Market <xx18market-command>`. Finally,
+it can be used to create one or more pages on which
+:ref:`XX18Tiles <xx18tiles-command>` are displayed.
 
 In the current version of the software, there are no other specific settings
 for the ``XX18State()`` command other than the *board* property, which refers
-to the name assigned to the ``XX18Game()``, or the *market* property, which refers
-to the name assigned to the ``XX18Market()``.
+to the name assigned to the ``XX18Game()``, or the *market* property, which
+refers to the name assigned to the ``XX18Market()``, or the *tiles* property,
+which refers to the name assigned to ``XX18Tiles()``.
+
+For example:
 
 .. code:: python
 
     xx_game = XX18Game()
+    XX18State(board=xx_game)
+
+or:
+
+.. code:: python
+
     xx_market = XX18Market()
-    XX18State(board=xx_game, market=xx_market)
+    XX18State(market=xx_market)
+
+or:
+
+.. code:: python
+
+    xx_tiles = XX18Tiles()
+    XX18State(tiles=xx_tiles)
 
 
 .. _xx18-resources:
@@ -2656,6 +3159,7 @@ https://boardgamegeek.com/thread/1023598/xxpaper-a-tool-for-generating-charters-
 For helping to build an interesting and challenging Stock Market, this tool
 may be of use: https://github.com/Galatolol/market_heatmap
 
-A comprehensive resource of available games can be found at
+A comprehensive resource of available games and all their compoenents, including
+details of what *tiles* come with each game, can be found at
 http://www.fwtwr.com/18xx/index.htm and games themselves can be played at
 https://18xx.games/ .

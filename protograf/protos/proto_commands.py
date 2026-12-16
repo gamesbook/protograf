@@ -131,7 +131,7 @@ from protograf.utils.structures import (
     Locale,
     PageMargins,
     Point,
-    Place,
+    ShapePlace,
     Ray,
     ShapeGeometry,
     TemplatingType,
@@ -908,7 +908,7 @@ def Save(**kwargs):
       *output* files that will be created from the PDF;
       the first name corresponds to the first page, the second name to the second
       and so on.  Each will automatically get the correct extension added to it.
-      If the term ``None`` is used in place of a name, then that page will **not**
+      If the term ``None`` is used instead of a name, then that page will **not**
       have an output file created for it.
     - framerate (float): the delay in seconds between each "page" of a GIF image; by
       default this is ``1`` second
@@ -1456,11 +1456,11 @@ def Layout(grid, **kwargs):
 
     grid_classname = grid.__class__.__name__ if grid else ""
     kwargs = kwargs
-    shapes = kwargs.get("shapes", [])  # shapes or Places
+    shapes = kwargs.get("shapes", [])  # shapes or ShapePlaces
     locations = kwargs.get("locations", [])
     location_rows = kwargs.get("rows", [])
     location_cols = kwargs.get("cols", [])
-    corners = kwargs.get("corners", [])  # shapes or Places for corners only!
+    corners = kwargs.get("corners", [])  # shapes or ShapePlaces for corners only!
     rotations = kwargs.get("rotations", [])  # rotations for an edge
     if kwargs.get("masked") and isinstance(kwargs.get("masked"), str):
         masked = tools.sequence_split(kwargs.get("masked"), "masked")
@@ -1828,7 +1828,7 @@ def Layout(grid, **kwargs):
                     )
                 if len(shapes[shape_id]) > 1:
                     rotation = tools.as_float(shapes[shape_id][1], "rotation")
-            elif isinstance(shapes[shape_id], Place):
+            elif isinstance(shapes[shape_id], ShapePlace):
                 _shape = shapes[shape_id].shape
                 if not isinstance(_shape, BaseShape):
                     feedback(
@@ -1839,7 +1839,8 @@ def Layout(grid, **kwargs):
                     rotation = tools.as_float(shapes[shape_id].rotation, "rotation")
             else:
                 feedback(
-                    f'Use a shape, or set, or Place - not "{shapes[shape_id]}"!', True
+                    f'Use a shape, or set, or ShapePlace - not "{shapes[shape_id]}"!',
+                    True,
                 )
             # ---- * overwrite shape to use for corner
             if corners_dict:

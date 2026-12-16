@@ -87,12 +87,14 @@ CSS_COLOR_NAMES = {
     "geraldine": "#E98A84",
     "glacier": "#62BCDE",  # 18xx hex blue
     "governorbay": "#1444D5",
+    "hotcinnamon": "#D46C27",
     "internationalorange": "#FF5202",
     "lochmara": "#0D81C0",  # 18xx lake blue
     "lynch": "#627890",
     "peachorange": "#FFCC9C",
     "pearl": "#EAE0C8",
     "pearlbush": "#E3DFD5",
+    "pistachio": "#91BE2E",
     "sage": "#9CAA90",
     "sail": "#C1E6FD",  # 18xx sea light blue
     "spindle": "#ADCBF4",
@@ -357,16 +359,6 @@ COLORS_SVG = {
 
 # ---- 18XX colors
 COLORS_18XX = {
-    "xtile_yellow": "#ffd200",
-    "xtile_green": "#00a651",
-    "xtile_brown": "#7a4b1b",
-    "xtile_gray": "#7f8c8d",
-    "xtile_grey": "#7f8c8d",
-    "xtile_yellow_mf": "#f1c40f",
-    "xtile_green_mf": "#27ae60",
-    "xtile_brown_mf": "#7e5109",
-    "xtile_gray_mf": "#95a5a6",
-    "xtile_grey_mf": "#95a5a6",
     "xback": "#eaeaea",
     "xplain": "#ffffff",
     "xplain_off": "#f9f9f9",
@@ -379,6 +371,17 @@ COLORS_18XX = {
     "xoffboard": "#ef5350",
     "xred": "#ef5350",
     "xwater": "#4a7f9d",
+    # tiles
+    "xtyellow": "#FDD800",
+    "xtgreen": "#91BE2E",
+    "xtbrown": "#D46C27",
+    "xtgray": "#BDBDBB",
+    "xtgrey": "#BDBDBB",
+    "xtile_yellow_mf": "#f1c40f",
+    "xtile_green_mf": "#27ae60",
+    "xtile_brown_mf": "#7e5109",
+    "xtile_gray_mf": "#95a5a6",
+    "xtile_grey_mf": "#95a5a6",
 }
 
 # 18xx colors from https://github.com/XeryusTC/map18xx/blob/master/src/tile.rs

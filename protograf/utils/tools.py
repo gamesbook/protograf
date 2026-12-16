@@ -561,11 +561,26 @@ def sequence_split(
     [3]
     >>> sequence_split(3.1)
     [3.1]
-    >>> sequence_split('A=,B,C=', to_int=False, unique=False, no_blanks=True)
+    >>> sequence_split('A=,B,C=', to_int=False, unique=False, no_blanks=True, to_float=False)
     ['A=', 'B', 'C=']
+
+    # sequence_split([3.1,4.2,5.3,'a'], unique=False, to_float=True)
+    #[3.1, 4.2, 5.3, 'a']
     """
     values = []
     if isinstance(strng, list):
+        if to_float:
+            values = []
+            for item in strng:
+                try:
+                    values.append(float(item))
+                except ValueError:
+                    feedback(
+                        f'Not all values are decimal numbers ("{item}")',
+                        True,
+                        True,
+                    )
+            return values
         return strng
     if isinstance(strng, (int, float)):
         return [strng]

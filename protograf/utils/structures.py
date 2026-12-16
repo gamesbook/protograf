@@ -91,6 +91,22 @@ class FontStyleType(Enum):
     BOLDITALIC = 4
 
 
+class Placement(Enum):
+    """Constants for positions of a label relative to its target"""
+
+    ABOVE = "a"
+    ABOVE_LEFT = "al"
+    ABOVE_CENTRE = "ac"
+    ABOVE_RIGHT = "ar"
+    BELOW = "b"
+    BELOW_LEFT = "bl"
+    BELOW_CENTRE = "bc"
+    BELOW_RIGHT = "br"
+    LEFT = "l"
+    RIGHT = "r"
+    OVER = "o"
+
+
 class RelativeLocation(Enum):
     """Constants for each side of a object"""
 
@@ -131,6 +147,13 @@ class TriangleType(Enum):
 
 
 # ---- NAMEDTUPLES
+
+# ---- * ArcSector
+# store key Points of an arc
+ArcSector = namedtuple(
+    "ArcSector",
+    ["centre", "start", "end", "clockwise"],
+)
 
 # ---- * Bounds
 Bounds = namedtuple(
@@ -282,7 +305,7 @@ class PageMargins(PageMarginsBase):
         return self.units * self.bottom
 
 
-Place = namedtuple("Place", ["shape", "rotation"])
+ShapePlace = namedtuple("ShapePlace", ["shape", "rotation"])
 
 Point = namedtuple("Point", ["x", "y"])
 
@@ -573,6 +596,27 @@ class Vertex:
 
     point: Point
     direction: str
+
+
+@dataclass
+class XXTile:
+    """Defining properties for an 18xx-series game hexagonal tile
+
+    Properties:
+
+    - id (str): unique identifier for the tile (usually a number)
+    - existing (str): unique identifier for existing/pre-defined tile (usually a number)
+    - copies (int): how many should be created
+    - fill (str): primary fill color for the hexagon (defaults to XX18 tile yellow)
+    - features (list): list of strings, each containing the details for a
+      different feature
+    """
+
+    id: str | None = "1"
+    existing: str | None = None
+    copies: int | None = 1
+    fill: str | None = "xtyellow"
+    features: list | None = None
 
 
 @dataclass
