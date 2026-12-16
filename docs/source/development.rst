@@ -38,7 +38,7 @@ intended purpose.
   representing "real world" items such as dice, dominoes etc.
 
 - *"games"* : in-depth support for creating features (boards, pieces, tiles,
-  cards, etc.) for sets of actual games - at present, Abstract boardgames and
+  cards, etc.) for sets of actual games - at present, abstract boardgames and
   18xx-series games
 
 - *"utils"* : support and helper functions used for calculations;
