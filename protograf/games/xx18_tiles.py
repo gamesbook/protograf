@@ -110,6 +110,8 @@ class XX18TilesObject(XX18BaseObject):
                 self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit3")
             case "1825_unit4" | "1825_Unit4" | "1825-unit4" | "1825-Unit4":
                 self.tiles = XX18_MANIFESTS.get("XX18_1825_Unit4")
+            case "1828":
+                self.tiles = XX18_MANIFESTS.get("XX18_1828")
             case "1830":
                 self.tiles = XX18_MANIFESTS.get("XX18_1830")
             case "1870":

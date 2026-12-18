@@ -793,6 +793,20 @@ class BaseCanvas:
         self.spikes_ends = self.defaults.get("spikes_ends", None)
         self.spikes_dotted = self.defaults.get("spikes_dotted", self.dotted)
         self.spikes_dashed = self.defaults.get("spikes_dashed", self.dashed)
+        # ---- hexagon: bubbles
+        self.bubbles = self.defaults.get("bubbles", [])
+        self.bubbles_offset = self.defaults.get("bubbles_offset", 0.0)
+        self.bubbles_partial = self.defaults.get("bubbles_partial", True)
+        self.bubbles_diameter = self.defaults.get("bubbles_diameter", 0.0)
+        self.bubbles_fill = self.defaults.get("bubbles_fill", self.fill)
+        self.bubbles_stroke = self.defaults.get("bubbles_stroke", globals.black)
+        self.bubbles_stroke_width = self.defaults.get(
+            "bubbles_stroke_width", self.stroke_width
+        )
+        self.bubbles_transparency = self.defaults.get("bubbles_transparency", 1.0)
+        self.bubbles_ends = self.defaults.get("bubbles_ends", None)
+        self.bubbles_dotted = self.defaults.get("bubbles_dotted", self.dotted)
+        self.bubbles_dashed = self.defaults.get("bubbles_dashed", self.dashed)
         # ---- starfield
         self.enclosure = None
         self.colors = [globals.white]
@@ -1713,6 +1727,28 @@ class BaseShape:
         self.spikes_ends = kwargs.get("spikes_ends", base.spikes_ends)
         self.spikes_dotted = kwargs.get("spikes_dotted", base.dotted)
         self.spikes_dashed = kwargs.get("spikes_dashed", self.dashed)
+        # ---- bubbles - Hexagon
+        self.bubbles = kwargs.get("bubbles", base.bubbles)
+        self.bubbles_fill = kwargs.get("bubbles_fill", base.bubbles_fill)
+        self.bubbles_stroke = kwargs.get("bubbles_stroke", base.bubbles_stroke)
+        self.bubbles_stroke_width = self.kw_float(
+            kwargs.get("bubbles_stroke_width", base.bubbles_stroke_width)
+        )
+        self.bubbles_transparency = self.kw_float(
+            kwargs.get("bubbles_transparency", base.bubbles_transparency)
+        )
+        self.bubbles_partial = self.kw_bool(
+            kwargs.get("bubbles_partial", base.bubbles_partial)
+        )
+        self.bubbles_offset = self.kw_float(
+            kwargs.get("bubbles_offset", base.bubbles_offset)
+        )
+        self.bubbles_diameter = self.kw_float(
+            kwargs.get("bubbles_diameter", base.bubbles_diameter)
+        )
+        self.bubbles_ends = kwargs.get("bubbles_ends", base.bubbles_ends)
+        self.bubbles_dotted = kwargs.get("bubbles_dotted", base.dotted)
+        self.bubbles_dashed = kwargs.get("bubbles_dashed", self.dashed)
         # ---- starfield
         self.enclosure = kwargs.get("enclosure", base.enclosure)
         self.colors = kwargs.get("colors", base.colors)
@@ -3647,10 +3683,6 @@ class BaseShape:
                 case _:
                     cnv.draw_polyline(vertexes)
             self.set_canvas_props(cnv=cnv, index=None, **kwargs)
-
-    def make_path_vertices(self, cnv, vertices: list, v1: int, v2: int):
-        """Draw line between two vertices"""
-        cnv.draw_line(vertices[v1], vertices[v2])
 
     def draw_lines_between_sides(
         self,

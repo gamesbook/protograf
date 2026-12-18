@@ -743,19 +743,28 @@ class HexShape(BaseShape):
             # feedback(f'*** HEX hatch {dir_group.name=} {hatch_count=} {lines=} {_dirs=}')
             if hatch_count >= 1:
                 if self.orientation in ["p", "pointy"]:
+                    #     5
+                    #  0 / \4
+                    #  1|  |3
+                    #   \ /
+                    #    2
                     if "ne" in _dirs or "sw" in _dirs:  # slope UP to the right
-                        self.make_path_vertices(cnv, vertices, 1, 4)
+                        cnv.draw_line(vertices[1], vertices[4])
                     if "se" in _dirs or "nw" in _dirs:  # slope down to the right
-                        self.make_path_vertices(cnv, vertices, 0, 3)
+                        cnv.draw_line(vertices[0], vertices[3])
                     if "n" in _dirs or "s" in _dirs:  # vertical
-                        self.make_path_vertices(cnv, vertices, 2, 5)
+                        cnv.draw_line(vertices[2], vertices[5])
                 elif self.orientation in ["f", "flat"]:
+                    #   5__4
+                    # 0 /  \3
+                    #   \__/
+                    #  1    2
                     if "ne" in _dirs or "sw" in _dirs:  # slope UP to the right
-                        self.make_path_vertices(cnv, vertices, 1, 4)
+                        cnv.draw_line(vertices[1], vertices[4])
                     if "se" in _dirs or "nw" in _dirs:  # slope down to the right
-                        self.make_path_vertices(cnv, vertices, 2, 5)
+                        cnv.draw_line(vertices[2], vertices[5])
                     if "e" in _dirs or "w" in _dirs:  # horizontal
-                        self.make_path_vertices(cnv, vertices, 0, 3)
+                        cnv.draw_line(vertices[0], vertices[3])
                 else:
                     feedback(
                         'Invalid orientation "{self.orientation}" supplied for hexagon.',
@@ -819,6 +828,7 @@ class HexShape(BaseShape):
             if self.orientation == "pointy"
             else DirectionGroup.HEX_FLAT
         )
+
         # ---- variable hatches
         if isinstance(self.hatches, list):
             for item in self.hatches:
@@ -1661,6 +1671,80 @@ class HexShape(BaseShape):
                 rotation_point=muPoint(centre[0], centre[1]),
             )
 
+    def draw_bubbles(
+        self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
+    ):
+        pass
+
+    '''
+    def draw_bubbles(
+        self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
+    ):
+        """Draw full or partial circles, extending from the centre of each edge.
+
+        Args:
+
+            ID: unique ID
+            vertices: list of Hex'es nodes as Points
+            centre: the centre Point of the Hex
+            rotation: degrees anti-clockwise from horizontal "east"
+        """
+        if not self.bubbles:
+            return
+        dir_group = (
+            DirectionGroup.HEX_POINTY_EDGE
+            if self.orientation == "pointy"
+            else DirectionGroup.HEX_FLAT_EDGE
+        )
+        bubbles_dirs = tools.validated_directions(self.bubbles, dir_group, "hex perbii")
+        if not bubbles_dirs:
+            return
+
+        bubbles_fill = colrs.get_color(self.bubbles_fill)
+        geo = self.get_geometry()
+        perbii_dict = self.calculate_perbii(centre=centre)
+        # feedback(f"*** HEX {self.bubbles=} {self.orientation=} {bubbles_dirs=}")
+
+        bbl_offset = (
+            self.unit(self.bubbles_offset, label="bubbles offset")
+            if self.bubbles_offset
+            else geo.half_flat
+        )
+
+        for key, a_perbii in perbii_dict.items():
+            if self.bubbles and key not in bubbles_dirs:
+                continue
+            # points based on bubble height, width and inverted perbii angle (degrees)
+            spk_angle = 360.0 - a_perbii.angle
+            edge_pt = a_perbii.point
+
+            if spk_length < 0:
+                top_pt = geoms.point_on_circle(
+                    centre, geo.half_flat - abs(spk_length), spk_angle
+                )
+            else:
+                # print(f'***HEX{spk_length=} {geo.half_flat=} {spk_width=} {edge_pt=}')
+                top_pt = geoms.point_on_circle(
+                    centre, spk_length + geo.half_flat, spk_angle
+                )
+            left_pt = geoms.point_on_line(edge_pt, a_perbii.v1, spk_width / 2.0)
+            right_pt = geoms.point_on_line(edge_pt, a_perbii.v2, spk_width / 2.0)
+            # print(f"*** HEX {spk_angle=} {top_pt=} {left_pt=}, {right_pt=}")
+            cnv.draw_polyline([left_pt, top_pt, right_pt])
+
+        self.set_canvas_props(
+            index=ID,
+            closed=True,  # for triangle
+            stroke=self.bubbles_stroke,
+            fill=bubbles_fill,
+            stroke_width=self.bubbles_stroke_width,
+            stroke_transparency=self.bubbles_transparency,
+            stroke_ends=self.bubbles_ends,
+            dashed=self.bubbles_dashed,
+            dotted=self.bubbles_dotted,
+        )
+    '''
+
     def draw_spikes(
         self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
     ):
@@ -1768,6 +1852,7 @@ class HexShape(BaseShape):
             "borders",
             "shades",
             "slices",
+            "bubbles",
             "spikes",
             "hatches",
             "links",
@@ -1862,6 +1947,16 @@ class HexShape(BaseShape):
                 # ---- * draw slices
                 if self.slices:
                     self.draw_slices(
+                        cnv,
+                        ID,
+                        Point(self.x_d, self.y_d),
+                        self.vertexes,
+                        rotation=kwargs.get("rotation"),
+                    )
+            if item == "bubbles":
+                # ---- * draw bubbles
+                if self.bubbles:
+                    self.draw_bubbles(
                         cnv,
                         ID,
                         Point(self.x_d, self.y_d),
