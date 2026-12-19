@@ -365,7 +365,7 @@ class BaseCanvas:
         self.outline_stroke = self.defaults.get("outline_stroke", None)
         self.outline_width = self.defaults.get("outline_width", 0.0)
         self.outline_dashed = self.defaults.get("outline_dashed", None)
-        self.outline_dotted = self.defaults.get("outline_dotted", None)
+        self.outline_dotted = self.defaults.get("outline_dotted", False)
         self.outline_transparency = self.defaults.get("outline_transparency", 1.0)
         # if self.outlined:
         #     self.stroke = self.outline_stroke
@@ -378,7 +378,7 @@ class BaseCanvas:
         self.box_stroke_width = self.defaults.get("box_stroke_width", 0.0)
         self.box_stroke_transparency = self.defaults.get("box_stroke_transparency", 1.0)
         self.box_dashed = self.defaults.get("box_dashed", None)
-        self.box_dotted = self.defaults.get("box_dotted", None)
+        self.box_dotted = self.defaults.get("box_dotted", False)
         self.box_transparency = self.defaults.get("box_transparency", 1.0)
         # ---- image / file
         self.source = self.defaults.get("source", None)  # file or http://
@@ -503,7 +503,7 @@ class BaseCanvas:
         )
         self.slices_reverse = self.defaults.get("slices_reverse", False)
         self.slices_dashed = self.defaults.get("slices_dashed", None)
-        self.slices_dotted = self.defaults.get("slices_dotted", None)
+        self.slices_dotted = self.defaults.get("slices_dotted", False)
         # ---- stadium
         self.edges = self.defaults.get("edges", "E W")
         # ---- table layout
@@ -531,7 +531,7 @@ class BaseCanvas:
         )
         self.frame_fill = self.defaults.get("frame_fill", None)
         self.frame_width = self.defaults.get("frame_width", self.stroke_width)
-        self.frame_dotted = self.defaults.get("frame_dotted", None)
+        self.frame_dotted = self.defaults.get("frame_dotted", False)
         self.frame_dashed = self.defaults.get("frame_dashed", None)  # ---- OTHER
         self.frame_transparency = self.defaults.get("frame_transparency", 1.0)
         # use for pymupdf lineCap: 0 = line ends in sharp edge; 1 = semi-circle at end
@@ -617,8 +617,8 @@ class BaseCanvas:
         )  # NOT transparent
         self.stripes_breadth = self.defaults.get("stripes_breadth", None)
         self.stripes_buffer = self.defaults.get("stripes_buffer", None)
-        self.stripes_dotted = self.defaults.get("stripes_dotted", self.dotted)
-        self.stripes_dashed = self.defaults.get("stripes_dashed", self.dashed)
+        self.stripes_dotted = self.defaults.get("stripes_dotted", False)
+        self.stripes_dashed = self.defaults.get("stripes_dashed", None)
         # ---- strip (circle)
         self.strip_fill = self.defaults.get("strip_fill", self.fill)
         self.strip_stroke = self.defaults.get("strip_stroke", self.stroke)
@@ -791,12 +791,13 @@ class BaseCanvas:
         )
         self.spikes_transparency = self.defaults.get("spikes_transparency", 1.0)
         self.spikes_ends = self.defaults.get("spikes_ends", None)
-        self.spikes_dotted = self.defaults.get("spikes_dotted", self.dotted)
-        self.spikes_dashed = self.defaults.get("spikes_dashed", self.dashed)
+        self.spikes_dotted = self.defaults.get("spikes_dotted", False)
+        self.spikes_dashed = self.defaults.get("spikes_dashed", None)
         # ---- hexagon: bubbles
         self.bubbles = self.defaults.get("bubbles", [])
         self.bubbles_offset = self.defaults.get("bubbles_offset", 0.0)
-        self.bubbles_partial = self.defaults.get("bubbles_partial", True)
+        self.bubbles_partial = self.defaults.get("bubbles_partial", False)
+        self.bubbles_chord = self.defaults.get("bubbles_chord", False)
         self.bubbles_diameter = self.defaults.get("bubbles_diameter", 0.0)
         self.bubbles_fill = self.defaults.get("bubbles_fill", self.fill)
         self.bubbles_stroke = self.defaults.get("bubbles_stroke", globals.black)
@@ -804,9 +805,12 @@ class BaseCanvas:
             "bubbles_stroke_width", self.stroke_width
         )
         self.bubbles_transparency = self.defaults.get("bubbles_transparency", 1.0)
+        self.bubbles_stroke_transparency = self.defaults.get(
+            "bubbles_stroke_transparency", 1.0
+        )
         self.bubbles_ends = self.defaults.get("bubbles_ends", None)
-        self.bubbles_dotted = self.defaults.get("bubbles_dotted", self.dotted)
-        self.bubbles_dashed = self.defaults.get("bubbles_dashed", self.dashed)
+        self.bubbles_dotted = self.defaults.get("bubbles_dotted", False)
+        self.bubbles_dashed = self.defaults.get("bubbles_dashed", None)
         # ---- starfield
         self.enclosure = None
         self.colors = [globals.white]
@@ -832,7 +836,7 @@ class BaseCanvas:
             "hatches_stroke_width", self.stroke_width
         )
         self.hatches_transparency = self.defaults.get("hatches_transparency", 1.0)
-        self.hatches_dotted = self.defaults.get("hatches_dotted", None)
+        self.hatches_dotted = self.defaults.get("hatches_dotted", False)
         self.hatches_ends = self.defaults.get("hatches_ends", self.line_ends)
         self.hatches_dashed = self.defaults.get("hatches_dashed", None)  # ---- OTHER
         # defaults for attributes called/set elsewhere e.g. in draw()
@@ -1734,11 +1738,17 @@ class BaseShape:
         self.bubbles_stroke_width = self.kw_float(
             kwargs.get("bubbles_stroke_width", base.bubbles_stroke_width)
         )
+        self.bubbles_stroke_transparency = self.kw_float(
+            kwargs.get("bubbles_stroke_transparency", base.bubbles_stroke_transparency)
+        )
         self.bubbles_transparency = self.kw_float(
             kwargs.get("bubbles_transparency", base.bubbles_transparency)
         )
         self.bubbles_partial = self.kw_bool(
             kwargs.get("bubbles_partial", base.bubbles_partial)
+        )
+        self.bubbles_chord = self.kw_bool(
+            kwargs.get("bubbles_chord", base.bubbles_chord)
         )
         self.bubbles_offset = self.kw_float(
             kwargs.get("bubbles_offset", base.bubbles_offset)
@@ -1748,7 +1758,7 @@ class BaseShape:
         )
         self.bubbles_ends = kwargs.get("bubbles_ends", base.bubbles_ends)
         self.bubbles_dotted = kwargs.get("bubbles_dotted", base.dotted)
-        self.bubbles_dashed = kwargs.get("bubbles_dashed", self.dashed)
+        self.bubbles_dashed = kwargs.get("bubbles_dashed", base.dashed)
         # ---- starfield
         self.enclosure = kwargs.get("enclosure", base.enclosure)
         self.colors = kwargs.get("colors", base.colors)

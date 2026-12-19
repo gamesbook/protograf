@@ -1017,6 +1017,76 @@ def bezier_arc_points(
     )
 
 
+def circle_angle_points(
+    center: Point,
+    radius: float,
+    p1: Point,
+    p2: Point,
+    rel_tol: float = 1e-9,
+    abs_tol: float = 1e-9,
+) -> float:
+    """Calculates the signed central angle in degrees in top-left screen coordinates.
+
+    Validates that both points lie on the circle's circumference within a
+    floating-point tolerance. In top-left screen coordinates (+x right, +y down),
+    a positive angle indicates a clockwise rotation from p1 to p2, and a negative
+    angle indicates a counter-clockwise rotation.
+
+    Args:
+        center: Point coordinates of the circle's center.
+        radius: radius of the circle; must be greater than zero.
+        p1: Point coordinates of the first point.
+        p2: Point coordinates of the second point.
+        rel_tol: relative tolerance for the radius check.
+        abs_tol: absolute tolerance for the radius check.
+
+    Returns:
+        The signed angle from p1 to p2 in degrees within the range (-180.0, 180.0].
+
+    Raises:
+        ValueError: If the radius is not positive or if either point does not
+            lie on the circle's circumference.
+
+    Doc Test:
+
+    >>> center = Point(100.0, 100.0)
+    >>> radius = 50.0
+    >>> p1 = Point(150.0, 100.0)
+    >>> p2 = Point(100.0, 150.0)
+    >>> angle = circle_angle_points(center, radius, p1, p2)
+    >>> print(round(angle, 2))
+    90.0
+    """
+    if radius <= 0:
+        raise ValueError(f"Radius must be positive, got {radius}.")
+
+    cx, cy = center
+    x1, y1 = p1
+    x2, y2 = p2
+
+    dist1 = math.hypot(x1 - cx, y1 - cy)
+    if not math.isclose(dist1, radius, rel_tol=rel_tol, abs_tol=abs_tol):
+        raise ValueError(
+            f"Point 1 {p1} is at distance {dist1}, expected radius {radius}."
+        )
+
+    dist2 = math.hypot(x2 - cx, y2 - cy)
+    if not math.isclose(dist2, radius, rel_tol=rel_tol, abs_tol=abs_tol):
+        raise ValueError(
+            f"Point 2 {p2} is at distance {dist2}, expected radius {radius}."
+        )
+
+    angle1 = math.atan2(y1 - cy, x1 - cx)
+    angle2 = math.atan2(y2 - cy, x2 - cx)
+
+    diff_deg = (math.degrees(angle2 - angle1) + 180.0) % 360.0 - 180.0
+
+    if math.isclose(diff_deg, -180.0, abs_tol=abs_tol):
+        return 180.0
+
+    return diff_deg
+
+
 def circle_angles(radius: float, chord: float) -> tuple:
     """Calculate interior angles of isosceles triangle formed inside a circle.
 
@@ -1163,6 +1233,79 @@ def circle_intersections(
     if h == 0:
         return [Point(x3, y3)]  # tangent circles (one point)
     return [Point(x3, y3), Point(x4, y4)]
+
+
+def line_circle_intersections(
+    p1: Point,
+    p2: Point,
+    center: Point,
+    radius: float,
+    segment_only: bool = True,
+    eps: float = 1e-9,
+) -> list[tuple[float, float]]:
+    """Calculates the intersection points between a line (or segment) and a circle.
+
+    The calculation is coordinate-orientation agnostic and works identically in
+    both top-left screen coordinates (x right, y down) and standard Cartesian
+    coordinates (x right, y up), provided all inputs share the same coordinate space.
+
+    Source for code is Google AI
+
+    Args:
+        p1: Point `(x, y)` representing the starting point of the line.
+        p2: Point `(x, y)` representing the ending point of the line.
+        center: Point `(cx, cy)` representing the center point of the circle.
+        radius: radius of the circle.
+        segment_only: if True, restricts returned intersections to those lying
+            on the finite line segment between `p1` and `p2`. If False, treats
+            the line as infinite. Defaults to True.
+        eps: Floating-point tolerance for zero comparisons, tangency checks,
+            and segment boundary bounds. Defaults to 1e-9.
+
+    Returns:
+        list of `(x, y)` tuples representing the intersection points.
+
+        Contains 0 points if there is no intersection, 1 point if the line is
+        tangent to the circle (or only one endpoint crosses the boundary),
+        and 2 points if the line passes cleanly through the circle.
+
+    Doc Test:
+        >>> points = line_circle_intersections((100, 100), (400, 400), (250, 250), 100)
+        >>> assert points == [(179.28932188134524, 179.28932188134524), (320.71067811865476, 320.71067811865476)]
+    """
+    x1, y1 = p1
+    x2, y2 = p2
+    cx, cy = center
+    dx = x2 - x1
+    dy = y2 - y1
+    fx = x1 - cx
+    fy = y1 - cy
+    a = dx**2 + dy**2
+    if a < eps:
+        if abs((fx**2 + fy**2) - radius**2) < eps:
+            return [p1]
+        return []
+    b = 2 * (fx * dx + fy * dy)
+    c = (fx**2 + fy**2) - radius**2
+
+    discriminant = b**2 - 4 * a * c
+    if discriminant < -eps:
+        return []
+
+    intersections = []
+    sqrt_disc = math.sqrt(max(0.0, discriminant))
+
+    t_values = [(-b - sqrt_disc) / (2 * a)]
+    if discriminant > eps:
+        t_values.append((-b + sqrt_disc) / (2 * a))
+
+    for t in t_values:
+        if not segment_only or (-eps <= t <= 1.0 + eps):
+            ix = x1 + t * dx
+            iy = y1 + t * dy
+            intersections.append(Point(ix, iy))
+
+    return intersections
 
 
 def circle_line_intersections(

@@ -5,6 +5,24 @@ Constants used in protograf for edges in hexagonal grids
 
 # lib
 
+# ---- map from compass directions to internal hex directions
+MAP_PERBII_FLAT = {
+    "n": "n",
+    "ne": "ene",
+    "se": "ese",
+    "s": "n",
+    "sw": "wsw",
+    "nw": "wnw",
+}
+MAP_PERBII_POINTY = {
+    "ne": "nen",
+    "e": "e",
+    "se": "ses",
+    "sw": "sws",
+    "w": "w",
+    "nw": "nwn",
+}
+
 # ---- grid directions across a flat side
 FLAT_TOP_GRID = ["n", "ne", "se", "s", "sw", "nw"]
 POINTY_TOP_GRID = ["ne", "e", "se", "sw", "w", "nw"]

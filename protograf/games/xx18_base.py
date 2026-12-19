@@ -105,6 +105,7 @@ from protograf.base import BaseShape
 from protograf.utils import tools, colrs, geoms
 
 # from protograf.utils.constants import GRID_SHAPES_WITH_CENTRE
+from protograf.utils.constants_hexagonal import MAP_PERBII_FLAT, MAP_PERBII_POINTY
 from protograf.utils.messaging import feedback
 from protograf.utils.structures import (  # named tuples; enums
     RelativeLocation,
@@ -1920,17 +1921,70 @@ class XX18BaseObject(CoreGameObject):
             rotation (float): the angle at which the city is drawn
             shapes (list): a list of shapes to be drawn inside the city circle(s)
         """
-        from protograf.protos import Circle, Rectangle, Triangle, Polyshape
+        from protograf.protos import Circle, Hexagon, Polyshape, Rectangle, Triangle
 
         _locations = self.process_locations(location, "city")
         _radius = self.xxs["XX18_CITY_DIAMETER"] / 2.0
         city_diameter = self.xxs["XX18_CITY_DIAMETER"]
+        city_offset = self.xxs["XX18_CITY_DIAMETER"] * 0.25  # for cities "over" edge
+        base_kwargs = {}
+        base_kwargs["radius"] = _radius
+        base_kwargs["fill"] = "white"
+        base_kwargs["stroke"] = "black"
+        base_kwargs["stroke_width"] = self.stroke_width_xx
+
         if count:
             city_count = tools.as_int(count, "city count", maximum=6, minimum=1)
         else:
             city_count = 1
         for _loc in _locations:
             geo = self.cells.get(_loc)
+            # ---- city or cities at hex edge
+            if isinstance(direction, str):
+                # process direction
+                _positions = tools.split(
+                    direction, separator=" ", clean=True, no_blanks=True
+                )
+                for edge in _positions:
+                    if self.orientation == HexOrientationName.POINTY.value:
+                        if edge not in ALLOWED_POINTY:
+                            feedback(
+                                "The city edge location must be chosen from"
+                                f' "{ALLOWED_POINTY}"; option "{edge}" is not allowed.',
+                                True,
+                                True,
+                            )
+                        # pedge = MAP_PERBII_POINTY.get(edge)
+                        # edge_centre = getattr(geo, edge)
+
+                    elif self.orientation == HexOrientationName.FLAT.value:
+                        if edge not in ALLOWED_FLAT:
+                            feedback(
+                                "The city edge location must be chosen from"
+                                f' "{ALLOWED_FLAT}"; option "{edge}" is not allowed.',
+                                True,
+                                True,
+                            )
+                        # pedge = MAP_PERBII_FLAT.get(edge)
+                        # edge_centre = getattr(geo, pedge)
+                Hexagon(
+                    cx=geo.c.x,
+                    cy=geo.c.y,
+                    height=geo.height,
+                    stroke_transparency=100,
+                    fill=None,
+                    orientation=self.orientation,
+                    bubbles=_positions,
+                    bubbles_partial=True,
+                    bubbles_chord=True,
+                    bubbles_fill="white",
+                    bubbles_diameter=city_diameter,
+                    bubbles_offset=-city_offset,
+                    bubbles_stroke="black",
+                    bubbles_stroke_width=self.stroke_width_xx,
+                )
+                break  # SKIP the draw city / cities as normal
+
             ccentre = self.feature_location(geo, direction, distance)
             label_location = kwargs.get("label_location", "below")
             if city_count > 1:
@@ -1943,11 +1997,7 @@ class XX18BaseObject(CoreGameObject):
             lwargs = self.process_label_settings(
                 label, relative_location, _radius, label_size
             )
-            cwargs = {}
-            cwargs["radius"] = _radius
-            cwargs["fill"] = "white"
-            cwargs["stroke"] = "black"
-            cwargs["stroke_width"] = self.stroke_width_xx
+            cwargs = base_kwargs
             cwargs["centre_shape"] = shapes
             match city_count:
                 # ---- city 1
@@ -2145,7 +2195,7 @@ class XX18BaseObject(CoreGameObject):
                     )
                 case _:
                     feedback(
-                        f"Unable to draw a City of size '{city_count}';",
+                        f"Unable to draw a single City of size '{city_count}';",
                         " choose from sizes 1, 2, 3 or 4",
                         True,
                         True,

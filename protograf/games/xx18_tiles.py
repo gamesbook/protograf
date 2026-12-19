@@ -270,7 +270,8 @@ class XX18TilesObject(XX18BaseObject):
                         cy=hxg.c.y,
                         orientation="flat",
                         radius=self.hex_side,
-                        fill_stroke=tile_fill,
+                        fill=tile_fill,
+                        stroke=None,
                     )
                 # ---- * draw all features
                 if tile_features:

@@ -519,7 +519,7 @@ class HexShape(BaseShape):
         return direction
 
     def get_geometry(self):
-        """Calculate geometric settings of a Hexagon."""
+        """Calculate geometric settings of a Hexagon in points units."""
         # feedback(f"*** hex geom {self.radius=} {self.height=} {self.diameter=} {self.side=}")
         # feedback(f"*** hex geom {self.use_radius=} {self.use_height=}")
         # feedback(f"*** hex geom {self.use_diameter=} {self.use_side=} ")
@@ -1671,12 +1671,11 @@ class HexShape(BaseShape):
                 rotation_point=muPoint(centre[0], centre[1]),
             )
 
-    def draw_bubbles(
-        self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
-    ):
-        pass
+    # def draw_bubbles(
+    #     self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
+    # ):
+    #     pass
 
-    '''
     def draw_bubbles(
         self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None
     ):
@@ -1689,6 +1688,13 @@ class HexShape(BaseShape):
             centre: the centre Point of the Hex
             rotation: degrees anti-clockwise from horizontal "east"
         """
+        from protograf.protos import Dot
+
+        def ddot(pt, lbl=None):
+            ptx = self.points_to_value(pt[0]) - self.margin_left
+            pty = self.points_to_value(pt[1]) - self.margin_top
+            Dot(x=ptx, y=pty, fill_stroke="purple", label=lbl, label_size=7)
+
         if not self.bubbles:
             return
         dir_group = (
@@ -1705,45 +1711,98 @@ class HexShape(BaseShape):
         perbii_dict = self.calculate_perbii(centre=centre)
         # feedback(f"*** HEX {self.bubbles=} {self.orientation=} {bubbles_dirs=}")
 
-        bbl_offset = (
+        bbb_offset = (
             self.unit(self.bubbles_offset, label="bubbles offset")
             if self.bubbles_offset
-            else geo.half_flat
+            else 0.0
         )
-
+        bbb_diam = (
+            self.unit(self.bubbles_diameter, label="bubbles diameter")
+            if self.bubbles_diameter
+            else 0.5 * geo.side
+        )
+        if bbb_diam > geo.side:
+            feedback(
+                f'The bubbles diameter "{self.bubbles_diameter}" exceeds '
+                "the hex edge length.",
+                True,
+                True,
+            )
+        # print(f'***HEX {perbii_dict=} {bbb_offset=} {bbb_diam=}')
+        hex_cntr = geoms.fraction_along_line(
+            perbii_dict["nw"].point, perbii_dict["se"].point, 0.5
+        )
+        key_intersects = {}
         for key, a_perbii in perbii_dict.items():
+            actual_partial, intersects = False, []
             if self.bubbles and key not in bubbles_dirs:
                 continue
-            # points based on bubble height, width and inverted perbii angle (degrees)
-            spk_angle = 360.0 - a_perbii.angle
-            edge_pt = a_perbii.point
-
-            if spk_length < 0:
-                top_pt = geoms.point_on_circle(
-                    centre, geo.half_flat - abs(spk_length), spk_angle
-                )
+            if bbb_offset == 0:
+                bbb_cntr = a_perbii.point
+            elif bbb_offset < 0:
+                frac = abs(bbb_offset) / geo.half_flat
+                bbb_cntr = geoms.fraction_along_line(a_perbii.point, hex_cntr, frac)
             else:
-                # print(f'***HEX{spk_length=} {geo.half_flat=} {spk_width=} {edge_pt=}')
-                top_pt = geoms.point_on_circle(
-                    centre, spk_length + geo.half_flat, spk_angle
+                bbb_cntr = geoms.point_beyond_line(hex_cntr, a_perbii.point, bbb_offset)
+            if self.bubbles_partial:
+                # ddot(a_perbii.v1, key+'v'+str(0))
+                # ddot(a_perbii.v2, key+'v'+str(1))
+                # does hex edge intersect circle?
+                intersects = geoms.line_circle_intersections(
+                    p1=a_perbii.v1,
+                    p2=a_perbii.v2,
+                    center=bbb_cntr,
+                    radius=bbb_diam / 2.0,
                 )
-            left_pt = geoms.point_on_line(edge_pt, a_perbii.v1, spk_width / 2.0)
-            right_pt = geoms.point_on_line(edge_pt, a_perbii.v2, spk_width / 2.0)
-            # print(f"*** HEX {spk_angle=} {top_pt=} {left_pt=}, {right_pt=}")
-            cnv.draw_polyline([left_pt, top_pt, right_pt])
+                key_intersects[key] = intersects
+                # print(f'***HEX {key=} {bbb_diam=} {bbb_offset=} {bbb_cntr=} {intersects=}')
+                if len(intersects) == 2:
+                    actual_partial = True
+                    angle_width = geoms.circle_angle_points(
+                        bbb_cntr, bbb_diam / 2.0, intersects[1], intersects[0]
+                    )
+                    if bbb_offset < 0:
+                        cpt = (intersects[0].x, intersects[0].y)
+                        angl = angle_width + 360
+                        # print(f'***HEX {key=} {bbb_offset=} {cpt=} {angl=}')
+                    else:
+                        cpt = (intersects[1].x, intersects[1].y)
+                        angl = 360 - angle_width
+                    # ---- draw partial circle
+                    cnv.draw_sector(  # anti-clockwise from a pt; 90° default
+                        (bbb_cntr.x, bbb_cntr.y), cpt, angl, fullSector=False
+                    )
+                    # ddot(intersects[0], key+str(0))
+                    # ddot(intersects[1], key+str(1))
+
+            if not actual_partial:
+                # ---- draw full circle
+                cnv.draw_circle(bbb_cntr, bbb_diam / 2.0)
 
         self.set_canvas_props(
             index=ID,
-            closed=True,  # for triangle
             stroke=self.bubbles_stroke,
             fill=bubbles_fill,
+            transparency=self.bubbles_transparency,
             stroke_width=self.bubbles_stroke_width,
-            stroke_transparency=self.bubbles_transparency,
+            stroke_transparency=self.bubbles_stroke_transparency,
             stroke_ends=self.bubbles_ends,
             dashed=self.bubbles_dashed,
             dotted=self.bubbles_dotted,
         )
-    '''
+        if actual_partial and intersects and self.bubbles_chord:
+            # ---- draw chord lines
+            for key, intersect in key_intersects.items():
+                cnv.draw_line(intersect[0], intersect[1])
+            # set chord props
+            self.set_canvas_props(
+                stroke=self.stroke,
+                stroke_width=self.stroke_width,
+                stroke_transparency=self.stroke_transparency,
+                stroke_ends="square",  # else gap in thick lines
+                dashed=self.dashed,
+                dotted=self.dotted,
+            )
 
     def draw_spikes(
         self, cnv, ID, centre: Point, vertices: list, rotation: float | None = None

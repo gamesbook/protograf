@@ -180,7 +180,8 @@ XX18_EXISTING = {
     "32": {
         "fill": BROWN,
         "features": [
-            ("revenue", (270, 0.2), "70"),
+            ("city", "n ne se s sw nw"),
+            ("revenue", (270, 0.15), "70"),
             (text("London"), (90, 0.1)),
         ],
     },
